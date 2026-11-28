@@ -1,0 +1,278 @@
+<!-- ================= MODULE TWO ================= -->
+<div class="module-banner" id="m2"><div class="kicker">Module Two · p. 46</div><h2>Basics of Programming in C++</h2></div>
+
+<section class="unit" id="m2u1" data-toc="M2 U1 · Variables" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 1</div><h2>Variables in C++</h2>
+<div class="meta"><span class="pg">pp. 47–55</span><label class="studied"><input type="checkbox" data-unit="m2u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A variable is a labelled box in memory. The <strong>name</strong> (identifier) labels the box, and the <strong>value</strong> is what's inside. You must <strong>declare</strong> a variable (give its type and name) before using it, and you can <strong>initialise</strong> it with a starting value. Where you declare it decides its <strong>scope</strong>: where in the program it can be used <span class="pg">pp. 48–54</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Naming rules</strong> <span class="pg">p. 49</span>:
+  <ul>
+    <li>Use only letters, digits and underscore <code>_</code>.</li>
+    <li>Start with a letter or underscore, never a digit.</li>
+    <li>No spaces, punctuation or symbols such as <code>@ # $ - + '</code>.</li>
+    <li>Not a C++ keyword.</li>
+  </ul></li>
+<li><strong>Identifier ITQ</strong> <span class="pg">p. 50</span>:
+  <ul>
+    <li><strong>Valid:</strong> <code>MyFirstProgram</code>, <code>quiz7</code>, <code>ProgrammingLecture2</code>, <code>New_Student</code>.</li>
+    <li><strong>Invalid:</strong> <code>MIX-UP</code> (hyphen), <code>C++Program2</code> (+), <code>1FootEquals12Inches</code> and <code>4th</code> (start with a digit), <code>Mike'sFirstAttempt</code> (apostrophe), <code>Update Grade</code> (space).</li>
+  </ul></li>
+<li><strong>Keywords</strong> have special meanings and can't be identifiers. Table 1 <span class="pg">p. 51</span> lists them, e.g. <code>asm auto bool break case catch char class const delete do double else enum friend goto if int long namespace new private protected public return short signed sizeof static struct switch template this throw try typedef union unsigned virtual void volatile while</code>.</li>
+<li><strong>Keyword meanings (ITA)</strong> <span class="pg">pp. 51–52</span>:
+  <ul>
+    <li><code>friend</code>: lets a function or class see another class's private members.</li>
+    <li><code>register</code>: asks for fast storage.</li>
+    <li><code>signed</code>: the number can be positive or negative.</li>
+    <li><code>namespace</code>: groups names to avoid clashes.</li>
+    <li><code>class</code>: a blueprint for objects.</li>
+    <li><code>public</code> / <code>private</code>: visible outside / hidden inside a class.</li>
+    <li><code>template</code>: one piece of code for many types.</li>
+    <li><code>switch</code>: choose from many options.</li>
+    <li><code>throw</code>: raise an error.</li>
+  </ul></li>
+<li><strong>Declaration</strong>: <code>type name;</code> e.g. <code>int a, b, c;</code> or <code>unsigned short int NumberOfSisters;</code>. <strong>Initialisation</strong>: <code>type name = starting_value;</code> e.g. <code>int tax = 0; float height = 1.75; char grade = 'A';</code> <span class="pg">pp. 52–53</span>.</li>
+<li><strong>Scope</strong> <span class="pg">pp. 53–54</span>: a <strong>global</strong> variable is declared outside all functions and usable anywhere. A <strong>local</strong> variable is declared inside a function or block <code>{ }</code> and usable only there.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Variable</dt><dd>"a variable is a symbolic name assigned to a memory location where data can be stored and retrieved during program execution." <span class="pg">p. 48</span></dd></div>
+<div><dt>Identifier</dt><dd>"An identifier in C++ is the name you give to things you create in your program, like variables, functions, classes, or objects." <span class="pg">p. 49</span></dd></div>
+<div><dt>Keywords</dt><dd>"C++ keywords are special words that have specific meanings in the language. You cannot use them as variable names." <span class="pg">p. 50</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>Spotting valid and invalid identifiers; the naming rules; why a keyword can't be a variable name; declaration vs initialisation; global vs local scope <span class="pg">p. 55</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A variable stores data in memory while a program runs. An identifier is its name and must follow the naming rules. Keywords are reserved words with predefined meanings <span class="pg">p. 54</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 48–54 · Figures 2.1, 2.2, 2.4 and Table 1 (images) · SAQs and TMA p. 55.</div>
+</section>
+
+<section class="unit" id="m2u2" data-toc="M2 U2 · Data Types" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 2</div><h2>Data Types in C++</h2>
+<div class="meta"><span class="pg">pp. 56–64</span><label class="studied"><input type="checkbox" data-unit="m2u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A data type tells the computer what kind of value a variable holds, which sets <strong>how much memory</strong> it gets and <strong>which operations</strong> are allowed. C++ has three families: <strong>built-in</strong>, <strong>derived</strong> and <strong>user-defined</strong> (Figure 2.3) <span class="pg">pp. 57, 61</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>Family</th><th>Types</th><th>Notes and examples</th></tr>
+<tr><td><strong>Built-in</strong> <span class="pg">pp. 57–58</span></td><td><em>Integral:</em> <code>int</code>, <code>char</code>, <code>bool</code>, <code>short</code>, <code>long</code><br><em>Floating:</em> <code>float</code>, <code>double</code>, <code>long double</code><br><code>void</code></td><td><code>int</code> is typically 4 bytes; <code>char</code> 1 byte (ASCII/Unicode); <code>bool</code> true/false; <code>short</code> ~2 bytes; <code>long</code> 4 or 8 bytes; <code>float</code> 4 bytes (less precise); <code>double</code> 8 bytes (double precision); <code>long double</code> commonly 12 or 16 bytes; <code>void</code> means no value / no return type</td></tr>
+<tr><td><strong>Derived</strong> <span class="pg">pp. 58–59</span></td><td>Array, Function, Pointer, Reference</td><td><code>int numbers[5] = {1,2,3,4,5};</code> <code>int* ptr = &amp;num;</code> (a pointer stores an address; <code>*ptr</code> dereferences it) <code>int&amp; ref = num;</code> (an alias, with no new memory)</td></tr>
+<tr><td><strong>User-defined</strong> <span class="pg">pp. 59–60</span></td><td><code>struct</code>, <code>union</code>, <code>class</code>, <code>enum</code></td><td>A struct groups different types; a <strong>union shares one memory location</strong>, so only one member holds a value at a time; a class is the OOP blueprint; an enum is a set of named integer constants (<code>enum Colour {Red, Green, Blue};</code>)</td></tr>
+</table></div>
+<ul>
+<li><strong>Pointer vs reference (ITA)</strong> <span class="pg">p. 62</span>: a pointer stores an address and <em>can be reassigned</em>. A reference is an alias and <em>cannot be changed</em> to refer to another variable after initialisation.</li>
+<li><strong>Struct vs union (ITA)</strong> <span class="pg">p. 62</span>: in a struct each member has its own memory. In a union all members share the same memory.</li>
+<li><strong>Key components of a class (ITA)</strong>: data members, member functions and access specifiers <span class="pg">p. 62</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Data types</dt><dd>"In C++, data types tell the computer what kind of information a variable will hold." <span class="pg">p. 57</span></dd></div>
+<div><dt>Pointer</dt><dd>"A pointer is a variable that stores the memory address of another variable." <span class="pg">p. 59</span></dd></div>
+<div><dt>Reference</dt><dd>"A reference is an alias (alternative name) for an existing variable." <span class="pg">p. 59</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>int vs float vs double; built-in vs derived vs user-defined; pointer vs reference; struct vs union; writing a student struct; using void and references <span class="pg">pp. 63–64</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Built-in types: int, short, long, float, double, char, bool, void. Derived: arrays, functions, pointers, references. User-defined: struct, union, class, enum. The right type ensures proper memory and operations <span class="pg">p. 63</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 57–63 · Figure 2.3 p. 61 (image) · SAQs p. 63 · TMA p. 64.</div>
+</section>
+
+<section class="unit" id="m2u3" data-toc="M2 U3 · Constants &amp; Literals" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 3</div><h2>Constants, Character and String Literals</h2>
+<div class="meta"><span class="pg">pp. 65–70</span><label class="studied"><input type="checkbox" data-unit="m2u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A <strong>constant</strong> is a value that can't change once set: <code>const int MAX_SCORE = 100;</code>. A <strong>literal</strong> is a fixed value typed directly into the code, like <code>0</code>, <code>'A'</code> or <code>"Hello"</code> <span class="pg">p. 66</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Character literal</strong>: one character in <strong>single quotes</strong>, <code>'A'</code>. Each corresponds to an ASCII integer value <span class="pg">p. 66</span>.</li>
+<li><strong>String literal</strong>: a sequence of characters in <strong>double quotes</strong>, <code>"Hello world"</code>. It is stored as a character array ending with the <strong>null terminator <code>\0</code></strong>, which marks the end of the string <span class="pg">pp. 66–67</span>.</li>
+<li><strong>Escape sequences</strong> (Figure 2.5) <span class="pg">p. 67</span>: <code>\n</code> newline · <code>\r</code> carriage return · <code>\t</code> tab · <code>\v</code> vertical tab · <code>\b</code> backspace · <code>\f</code> form feed · <code>\a</code> alert (beep) · <code>\'</code> single quote · <code>\"</code> double quote · <code>\?</code> question mark · <code>\\</code> backslash.</li>
+<li><code>cout &lt;&lt; "Hello\nWorld";</code> prints <em>Hello</em> and <em>World</em> on separate lines <span class="pg">p. 67</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Constant</dt><dd>"A constant is a value that remains unchanged throughout the lifetime of the program." <span class="pg">p. 66</span></dd></div>
+<div><dt>Literal</dt><dd>"A literal is a notation used to represent a fixed value in the source code." <span class="pg">p. 66</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>The keyword for constants (<code>const</code>); character vs string literal; escape sequences and predicting output; the role of <code>\0</code> <span class="pg">pp. 68–70</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A constant is a fixed value declared with <code>const</code>. A literal is a direct value like 5, 'A' or "Hello". Character literals use single quotes and string literals double quotes. Escape sequences such as <code>\n</code> and <code>\t</code> begin with a backslash <span class="pg">p. 68</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 66–68 · Figure 2.5 p. 67 (image) · SAQs p. 69 · TMA pp. 69–70.</div>
+</section>
+
+<section class="unit" id="m2u4" data-toc="M2 U4 · Operators" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 4</div><h2>Operators in C++</h2>
+<div class="meta"><span class="pg">pp. 71–78</span><label class="studied"><input type="checkbox" data-unit="m2u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An operator is a symbol that acts on data (its <strong>operands</strong>), for example to add, compare, assign or combine conditions <span class="pg">p. 72</span>. Figure 2.6 groups them into nine kinds: assignment, mathematical, relational, logical, unary, shift, bitwise, ternary and comma.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>Kind</th><th>Operators</th><th>Remember</th></tr>
+<tr><td>Assignment</td><td><code>=</code></td><td>Stores the right-hand value in the left-hand variable. It is <em>not</em> comparison (<code>==</code>) <span class="pg">p. 72</span></td></tr>
+<tr><td>Arithmetic</td><td><code>+ - * / %</code></td><td><code>%</code> (modulus) gives the remainder: <code>10 % 3</code> = 1 <span class="pg">p. 73</span></td></tr>
+<tr><td>Relational</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td>Return true (1) or false (0) <span class="pg">pp. 73–74</span></td></tr>
+<tr><td>Logical</td><td><code>&amp;&amp; || !</code></td><td>&amp;&amp; needs both true; || needs at least one; ! reverses <span class="pg">pp. 74, 77</span></td></tr>
+<tr><td>Unary</td><td><code>++ -- -</code></td><td>Act on one variable: <code>++count</code> adds 1 <span class="pg">pp. 74–75</span></td></tr>
+<tr><td>Shift</td><td><code>&lt;&lt; &gt;&gt;</code></td><td>Move bits: left ×2, right ÷2. <code>4 &lt;&lt; 1</code> = 8 <span class="pg">p. 75</span></td></tr>
+<tr><td>Bitwise</td><td><code>&amp; | ^ ~</code></td><td>AND, OR, XOR (1 if bits differ), NOT (inverts) <span class="pg">p. 76</span></td></tr>
+<tr><td>Ternary</td><td><code>? :</code></td><td><code>max = (a &gt; b) ? a : b;</code> <span class="pg">p. 76</span></td></tr>
+<tr><td>Comma</td><td><code>,</code></td><td>Evaluates several expressions and keeps the <strong>last</strong>: <code>int x = (1 + 2, 3 + 4);</code> gives 7; <code>(2+3, 4+5)</code> gives 9 <span class="pg">pp. 76–77</span></td></tr>
+</table></div>
+<p class="note-extra">Textbook slips: the logical-operators table on p. 74 omits <code>||</code> (it appears in the ITA and summary), and some table captions are mislabelled ("Table 3: Arithmetic Operators" is actually the relational table).</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Operator</dt><dd>"an operator is a special symbol or keyword that performs an action on one or more pieces of data, called operands." <span class="pg">p. 72</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li><code>=</code> vs <code>==</code>; <code>%</code> vs <code>/</code>; predicting the comma operator's result; ternary min/max; shift results; a positive-and-less-than-100 check with logical operators <span class="pg">p. 78</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>C++ operators: assignment (=), arithmetic (+ - * / %), relational (== != &lt; &gt; &lt;= &gt;=), logical (&amp;&amp; || !), unary (++ -- -), shift (&lt;&lt; &gt;&gt;), bitwise (&amp; | ^ ~), ternary (? :) and comma (,) <span class="pg">p. 77</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 72–77 · Figure 2.6 p. 72 (image) · SAQs and TMA p. 78.</div>
+</section>
+
+<section class="unit" id="m2u5" data-toc="M2 U5 · Basic Input/Output" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 5</div><h2>Basic Input/Output in C++</h2>
+<div class="meta"><span class="pg">pp. 79–82</span><label class="studied"><input type="checkbox" data-unit="m2u5"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>cout</code> sends output to the screen using <code>&lt;&lt;</code>, and <code>cin</code> reads input from the keyboard using <code>&gt;&gt;</code>. Both come from the <code>&lt;iostream&gt;</code> header <span class="pg">pp. 79–80</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><code>cout</code> stands for "character output". <code>&lt;&lt;</code> is the <strong>insertion operator</strong>. Chain items: <code>cout &lt;&lt; "Your score is: " &lt;&lt; score;</code> <span class="pg">p. 80</span>.</li>
+<li><code>cin</code> applies the <strong>extraction operator</strong> <code>&gt;&gt;</code> and must be followed by the variable that will store the data: <code>int age; cin &gt;&gt; age;</code> <span class="pg">p. 80</span>.</li>
+<li>Read several values at once with <code>cin &gt;&gt; a &gt;&gt; b;</code> (ITA) <span class="pg">p. 81</span>.</li>
+</ul>
+<p class="note-extra"><span class="extra">Not in textbook</span> The SAQ and TMA ask how to read a whole sentence with spaces, which the unit doesn't explain. <code>cin &gt;&gt;</code> stops at the first space, so use <code>getline(cin, line);</code>. This function appears later in the manual in the file I/O module.</p>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>cin vs cout and their operators; the header file; a program that reads a name and age, or two integers and prints their sum and product <span class="pg">p. 82</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p><code>cout</code> displays values and messages; <code>cin</code> receives user input. Both belong to <code>&lt;iostream&gt;</code>, and chaining <code>&lt;&lt;</code> and <code>&gt;&gt;</code> allows multiple inputs or outputs in one statement <span class="pg">p. 81</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 80–81 · SAQs and TMA p. 82.</div>
+</section>
+
+<!-- ================= MODULE THREE ================= -->
+<div class="module-banner" id="m3"><div class="kicker">Module Three · p. 83</div><h2>Control Structure: Selection Statements</h2></div>
+
+<section class="unit" id="m3u1" data-toc="M3 U1 · Control Structures" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 1</div><h2>Introduction to Control Structures</h2>
+<div class="meta"><span class="pg">pp. 84–87</span><label class="studied"><input type="checkbox" data-unit="m3u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Control structures decide the order in which code runs, like traffic lights for instructions. Without them a program runs straight from top to bottom with no decisions or repetition <span class="pg">p. 85</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Three categories</strong> <span class="pg">p. 85</span>:
+  <ul>
+    <li><strong>Sequential:</strong> the default; instructions run in order.</li>
+    <li><strong>Selection:</strong> decision-making with <code>if</code>, <code>if-else</code>, <code>else-if</code>, <code>switch</code> and the ternary operator.</li>
+    <li><strong>Iteration:</strong> loops: <code>for</code>, <code>while</code>, <code>do-while</code>.</li>
+  </ul></li>
+<li>Example: a banking app allows a withdrawal only if the balance is sufficient <span class="pg">p. 85</span>.</li>
+<li>Without control structures a program would be "non-interactive and inflexible" (ITA) <span class="pg">p. 86</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The three categories; sequential vs selection <span class="pg">p. 87</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Control structures alter the flow of execution. Selection statements make decisions and include if, if-else, else-if, switch and the ternary operator <span class="pg">p. 86</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 85–86 · SAQs p. 87.</div>
+</section>
+
+<section class="unit" id="m3u2" data-toc="M3 U2 · IF Statement" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 2</div><h2>IF Statement</h2>
+<div class="meta"><span class="pg">pp. 88–91</span><label class="studied"><input type="checkbox" data-unit="m3u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>if</code> runs a block only when a Boolean condition is true. If it's false, the block is skipped <span class="pg">p. 89</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>if (condition) {
+    // runs only if condition is true
+}</code></pre>
+<ul>
+<li>Conditions use relational operators (<code>== != &lt; &gt; &lt;= &gt;=</code>) and logical operators (<code>&amp;&amp; || !</code>) <span class="pg">p. 89</span>.</li>
+<li>Always use braces <code>{}</code>, even for a single statement, to avoid errors <span class="pg">p. 89</span>.</li>
+<li><strong>Examples</strong> <span class="pg">pp. 89–90</span>: <code>if (age &gt;= 18)</code> prints "eligible to vote"; <code>if (password == "admin")</code> prints "Access granted"; <code>if (temperature &gt; 37.0)</code> prints "You have a fever".</li>
+<li><strong>Use cases</strong> <span class="pg">p. 90</span>: form validation, security, sensor warnings, finance approvals, games.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The syntax; what happens when the condition is false; a PIN check (1234); a password check ("admin123"); why braces matter <span class="pg">p. 91</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p><code>if</code> makes a single decision: it runs a block only if the condition is true, and the block is ignored if it's false <span class="pg">p. 91</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 89–90 · SAQs and TMA p. 91.</div>
+</section>
+
+<section class="unit" id="m3u3" data-toc="M3 U3 · Else If" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 3</div><h2>The Else If Construct</h2>
+<div class="meta"><span class="pg">pp. 92–96</span><label class="studied"><input type="checkbox" data-unit="m3u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>else if</code> tests several conditions <strong>in order</strong>. The <strong>first</strong> true one runs, and the rest of the chain is skipped. A final <code>else</code> catches everything else <span class="pg">p. 93</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int score = 75;
+if (score &gt;= 90)      cout &lt;&lt; "Grade A";
+else if (score &gt;= 80) cout &lt;&lt; "Grade B";
+else if (score &gt;= 70) cout &lt;&lt; "Grade C";   // ← this runs for 75
+else                  cout &lt;&lt; "Grade D or below";</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 94</p>
+<ul>
+<li>It is better than many separate <code>if</code> statements, which are all checked independently. The chain stops at the first match <span class="pg">p. 93</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 94</span>:
+  <ul>
+    <li>Put the most specific or likely conditions first.</li>
+    <li>Avoid overlapping conditions.</li>
+    <li>Use braces.</li>
+    <li>Add a catch-all <code>else</code>.</li>
+    <li>Consider <code>switch</code> if there are too many branches.</li>
+  </ul></li>
+<li>If nothing is true and there's no <code>else</code>, nothing runs (ITA) <span class="pg">p. 95</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Tracing which grade prints; positive/zero/negative; why a general condition (score &gt;= 0) placed first breaks the ladder <span class="pg">p. 96</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Use <code>else if</code> for more than two conditions. It runs the first true block, and <code>else</code> is the fallback <span class="pg">p. 95</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 93–95 · SAQs pp. 95–96 · TMA p. 96.</div>
+</section>
+
+<section class="unit" id="m3u4" data-toc="M3 U4 · Nested Selection" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 4</div><h2>Nested Selection Statements</h2>
+<div class="meta"><span class="pg">pp. 97–101</span><label class="studied"><input type="checkbox" data-unit="m3u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A nested selection puts one <code>if</code> inside another, so the inner condition is checked only if the outer one is true. It's like a guard who first checks your ID badge and then checks the guest list <span class="pg">p. 98</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>if (role == "admin") {
+    if (age &gt;= 18) cout &lt;&lt; "Access granted.";
+    else           cout &lt;&lt; "Admin too young.";
+} else cout &lt;&lt; "Access denied. Not an admin.";</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 98–99</p>
+<ul><li><strong>Best practices</strong> <span class="pg">p. 99</span>: limit nesting to 2–3 levels; indent consistently; avoid redundancy (logical operators can flatten nesting); comment nested blocks.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Tracing nested output; an employee with more than 5 years' experience; why deep nesting is discouraged; flattening with <code>&amp;&amp;</code> <span class="pg">pp. 100–101</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Nesting allows checks within checks. Each level adds complexity, so formatting and structure matter <span class="pg">p. 100</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 98–100 · SAQs p. 100 · TMA p. 101.</div>
+</section>
+
+<section class="unit" id="m3u5" data-toc="M3 U5 · Switch" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 5</div><h2>Switch Statement</h2>
+<div class="meta"><span class="pg">pp. 102–106</span><label class="studied"><input type="checkbox" data-unit="m3u5"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>switch</code> compares <strong>one</strong> variable against a list of constant <strong>case</strong> values and runs the matching block. It is a cleaner alternative to long <code>else if</code> chains for menus and similar choices <span class="pg">p. 103</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>switch (op) {
+    case '+': cout &lt;&lt; a + b; break;
+    case '-': cout &lt;&lt; a - b; break;
+    default:  cout &lt;&lt; "Invalid operator";
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 104</p>
+<ul>
+<li>The expression must be an <strong>integral or enumeration</strong> type <span class="pg">p. 104</span>.</li>
+<li><code>break</code> exits the switch. Without it, execution runs on into the next case, which is called <strong>fall-through</strong> <span class="pg">p. 103</span>.</li>
+<li><code>default</code> is the fallback, like <code>else</code>. It is optional but recommended <span class="pg">p. 103</span>.</li>
+<li>Avoid using switch with floating-point values or strings <span class="pg">p. 104</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>What a missing <code>break</code> does; allowed expression types; day-of-week (1–7) and bank-menu programs <span class="pg">pp. 105–106</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p><code>switch</code> handles multi-way branching on a single expression. Case labels match the value, <code>break</code> exits each case, and <code>default</code> is the fallback <span class="pg">p. 105</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 103–105 · SAQs p. 105 · TMA p. 106.</div>
+</section>
+
+<section class="unit" id="m3u6" data-toc="M3 U6 · Ternary Operator" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 6</div><h2>The Conditional Expression Operator (Ternary)</h2>
+<div class="meta"><span class="pg">pp. 107–110</span><label class="studied"><input type="checkbox" data-unit="m3u6"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>(condition) ? valueIfTrue : valueIfFalse</code> is a one-line <code>if-else</code> that <em>produces a value</em>. It is the only C++ operator with <strong>three operands</strong> <span class="pg">p. 108</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>string message = (age &gt;= 18) ? "Eligible to vote" : "Not eligible to vote";
+grade = (score &gt;= 50) ? "Pass" : "Fail";
+max = (x &gt; y) ? x : y;</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 108–109</p>
+<ul>
+<li>If the condition is false, it returns the expression <strong>after the colon</strong> (ITA) <span class="pg">p. 109</span>.</li>
+<li>Use it for simple one-line decisions. Avoid it for complex logic, where a full <code>if-else</code> is clearer <span class="pg">p. 108</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The syntax; converting an if-else; even/odd and larger-of-two programs <span class="pg">p. 110</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The format is <code>(condition) ? true_value : false_value</code>. It shortens conditional assignments and is best for simple decisions <span class="pg">p. 110</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 108–109 · SAQs and TMA p. 110.</div>
+</section>

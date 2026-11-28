@@ -1,0 +1,203 @@
+<!-- ================= MODULE ONE ================= -->
+<div class="module-banner" id="m1"><div class="kicker">Module One · p. 9</div><h2>Fundamentals of Digital Design</h2></div>
+
+<section class="unit" id="m1u1" data-toc="M1 U1 · Number Systems" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 1</div><h2>Introduction to Information Representation and Number Systems</h2>
+<div class="meta"><span class="pg">pp. 10–35</span><label class="studied"><input type="checkbox" data-unit="m1u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Computers work in <strong>binary</strong> (0 and 1) because circuits have two stable states (low and high voltage). Octal and hexadecimal are short ways to write long binary numbers. This unit covers converting between bases, binary arithmetic, negative numbers (sign-magnitude, 1's and 2's complement), BCD and floating point <span class="pg">pp. 11–33</span>.</p>
+<h3>Key points</h3>
+<div class="tbl"><table>
+<tr><th>System</th><th>Base</th><th>Digits</th></tr>
+<tr><td>Binary</td><td>2</td><td>0, 1 (leftmost bit = MSB, rightmost = LSB)</td></tr>
+<tr><td>Octal</td><td>8</td><td>0–7</td></tr>
+<tr><td>Decimal</td><td>10</td><td>0–9</td></tr>
+<tr><td>Hexadecimal</td><td>16</td><td>0–9 and A–F (A = 10 … F = 15)</td></tr>
+</table></div>
+<p class="small">The largest digit in any base is one less than the base <span class="pg">pp. 11–12</span>.</p>
+<ul>
+<li><strong>Conversions</strong> <span class="pg">pp. 13–15</span>:
+  <ul>
+    <li><strong>Decimal → binary:</strong> divide by 2 repeatedly and read the remainders in reverse. Example: 49₁₀ = 110001₂.</li>
+    <li><strong>Binary → decimal:</strong> multiply each bit by its place value and add. Example: 1101₂ = 8 + 4 + 0 + 1 = 13₁₀.</li>
+    <li><strong>Decimal → hex:</strong> divide by 16 repeatedly. Example: 4823₁₀ = 12D7₁₆ (remainder 13 = D).</li>
+    <li><strong>Hex → binary:</strong> each hex digit becomes 4 bits. Example: A046B₁₆ = 1010 0000 0100 0110 1011.</li>
+    <li><strong>Binary → octal:</strong> group the bits in threes from the right, padding zeros on the left. Example: 10010110₂ = 010 010 110 = 226₈. For hex, group in fours.</li>
+    <li><strong>Octal → binary:</strong> each digit becomes 3 bits. Example: 426₈ = 100 010 110.</li>
+  </ul></li>
+<li><strong>Worked examples</strong> <span class="pg">pp. 15–16</span>: 101101₂ = 45₁₀; 156₁₀ = 9C₁₆.</li>
+<li><strong>Why hex?</strong> <span class="pg">p. 13</span>: it is compact and readable because one hex digit groups 4 bits.</li>
+<li><strong>Binary arithmetic</strong> <span class="pg">pp. 16–20</span>:
+  <ul>
+    <li><strong>Addition:</strong> 1 + 1 = 10 (write 0, carry 1). Example: 1101 + 1011 = 11000.</li>
+    <li><strong>Subtraction:</strong> 0 − 1 = 1 with a borrow. Examples: 10101 − 01110 = 00111 (21 − 14 = 7); 1110 − 0101 = 1001.</li>
+    <li><strong>Multiplication:</strong> shift and add. Examples: 110 × 11 = 10010; 101 × 11 = 1111.</li>
+    <li><strong>Division:</strong> long division. Example: 1111100 ÷ 10 = 111110.</li>
+  </ul></li>
+<li><strong>Unsigned numbers</strong> <span class="pg">p. 20</span>: only non-negative values. An n-bit range is 0 to 2ⁿ − 1, so 0 to 15 for 4 bits.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Signed format (4-bit)</th><th>How to make −N</th><th>Zeros</th><th>Range</th><th>Example −5</th></tr>
+<tr><td>Sign-magnitude</td><td>Set the MSB (sign bit) to 1</td><td>Two (+0 = 0000, −0 = 1000)</td><td>−7 to +7</td><td>1101</td></tr>
+<tr><td>1's complement</td><td>Flip all bits</td><td>Two (+0 = 0000, −0 = 1111)</td><td>−7 to +7</td><td>1010</td></tr>
+<tr><td>2's complement</td><td>Flip all bits, then add 1</td><td>One (0000)</td><td>−8 to +7</td><td>1011</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 20–28</span></p>
+<ul>
+<li><strong>Sign-magnitude</strong> <span class="pg">pp. 22–23</span>: addition doesn't work directly (−5 + +5 gives 10010), so extra sign logic is needed. It is still used for the sign part of IEEE 754 floating point.</li>
+<li><strong>1's complement addition</strong> <span class="pg">p. 25</span>: add back any carry, called the <strong>end-around carry</strong>. Example: +4 + (−3) = 0100 + 1100 = 1 0000 → 0000 + 1 = 0001 (+1).</li>
+<li><strong>2's complement</strong> <span class="pg">pp. 26–29</span>:
+  <ul>
+    <li>It is the industry standard: add normally and ignore the overflow bit.</li>
+    <li>Example: 5 − 3 = 0101 + 1101 = 1 0010 → 0010 (+2).</li>
+    <li>Example: 1 − 2 = 0001 + 1110 = 1111 (−1).</li>
+    <li>The 2's complement of +7 is 1001.</li>
+  </ul></li>
+<li><strong>BCD (Binary Coded Decimal)</strong> <span class="pg">pp. 29–31</span>:
+  <ul>
+    <li>Each decimal digit gets its own 4 bits. Examples: 73 = 0111 0011 (pure binary is 1001001); 245 = 0010 0100 0101; 59 = 0101 1001.</li>
+    <li>Used in calculators, digital clocks, cash registers and financial values.</li>
+    <li><strong>Types:</strong> 8421 BCD (the most common), Excess-3 (adds 3 to each digit), packed BCD (two digits per byte), zoned BCD (old mainframes).</li>
+    <li><strong>Limitation:</strong> only 0000–1001 are valid, so 1010–1111 are invalid and 10101010 is not valid BCD.</li>
+  </ul></li>
+<li><strong>Floating point (IEEE 754)</strong> <span class="pg">pp. 31–34</span>:
+  <ul>
+    <li>Value = sign × mantissa × base<sup>exponent</sup>, like scientific notation.</li>
+    <li>The exponent is stored with a <strong>bias</strong> (127 for single precision), so negative powers need no extra sign bit.</li>
+    <li>The mantissa assumes a leading 1, called the <strong>hidden bit</strong>.</li>
+    <li>Example: 5.75 = 101.11 = 1.0111 × 2² → 0 | 10000001 | 01110000000000000000000.</li>
+    <li>Example: 0.625 = 0.101 = 1.01 × 2⁻¹ → 0 | 01111110 | 0100…0.</li>
+    <li><strong>Limitations:</strong> rounding errors (0.1 + 0.2 ≠ 0.3), about 7 decimal digits of precision in single precision, overflow and underflow.</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Format</th><th>Total</th><th>Sign</th><th>Exponent</th><th>Mantissa</th></tr>
+<tr><td>Single</td><td>32 bits</td><td>1</td><td>8 bits</td><td>23 bits</td></tr>
+<tr><td>Double</td><td>64 bits</td><td>1</td><td>11 bits</td><td>52 bits</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 32</span></p>
+<p class="note-extra">Textbook slips: the conversion labelled "e. Binary to decimal" on p. 14 is actually octal → decimal (17₈ = 15₁₀). Unit Activity 2 on p. 35 says "four signed number formats", but the unit teaches three.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>BCD</dt><dd>"BCD is a type of binary encoding for decimal numbers where each digit of a decimal number is represented separately by its 4-bit binary equivalent." <span class="pg">p. 29</span></dd></div>
+<div><dt>1's complement</dt><dd>"a negative number is obtained by inverting all the bits of its positive binary equivalent" <span class="pg">p. 24</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Converting between all four bases (e.g., 94₁₀); binary add, subtract and multiply; sign-magnitude vs 2's complement; 4-bit ranges; BCD of a number (e.g., 123); the IEEE 754 fields and bias <span class="pg">pp. 34–35</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Computers use binary, octal, decimal and hexadecimal, and conversion between them is fundamental. Signed and unsigned numbers are interpreted differently, BCD simplifies decimal display, and floating point covers a wide range of real numbers <span class="pg">p. 34</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 11–35.</div>
+</section>
+
+<section class="unit" id="m1u2" data-toc="M1 U2 · Boolean Algebra" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 2</div><h2>Boolean Algebra and Switching Theory</h2>
+<div class="meta"><span class="pg">pp. 36–48</span><label class="studied"><input type="checkbox" data-unit="m1u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p><strong>Boolean algebra</strong>, named after <strong>George Boole</strong>, is maths with only TRUE (1) and FALSE (0). Its laws let you simplify expressions, and logic gates are the physical form of those expressions. Fewer gates mean lower cost, lower power and less complexity <span class="pg">pp. 36–40</span>.</p>
+<h3>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Law</th><th>OR form</th><th>AND form</th></tr>
+<tr><td>Identity</td><td>A + 0 = A</td><td>A · 1 = A</td></tr>
+<tr><td>Null</td><td>A + 1 = 1</td><td>A · 0 = 0</td></tr>
+<tr><td>Idempotent</td><td>A + A = A</td><td>A · A = A</td></tr>
+<tr><td>Complement</td><td>A + A' = 1</td><td>A · A' = 0</td></tr>
+<tr><td>Commutative</td><td>A + B = B + A</td><td>AB = BA</td></tr>
+<tr><td>Associative</td><td>A + (B + C) = (A + B) + C</td><td>A(BC) = (AB)C</td></tr>
+<tr><td>Distributive</td><td>A + BC = (A + B)(A + C)</td><td>A(B + C) = AB + AC</td></tr>
+<tr><td>De Morgan</td><td>(A + B)' = A'B'</td><td>(AB)' = A' + B'</td></tr>
+<tr><td>Absorption</td><td>A + AB = A</td><td>A(A + B) = A</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 37, 50</span></p>
+<ul>
+<li><strong>De Morgan's theorems</strong> <span class="pg">p. 38</span>: they convert AND/OR expressions with NOTs into simpler equivalent forms, which is especially useful for NAND/NOR designs.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Gate</th><th>Output is 1 when…</th></tr>
+<tr><td>AND</td><td>all inputs are 1</td></tr>
+<tr><td>OR</td><td>at least one input is 1</td></tr>
+<tr><td>NOT</td><td>the input is 0 (it inverts)</td></tr>
+<tr><td>NAND</td><td>NOT of AND: any input is 0</td></tr>
+<tr><td>NOR</td><td>NOT of OR: all inputs are 0</td></tr>
+<tr><td>XOR</td><td>the inputs are different</td></tr>
+<tr><td>XNOR</td><td>the inputs are the same</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 38</span> · A 3-input gate has 2³ = 8 input combinations <span class="pg">p. 39</span>.</p>
+<ul>
+<li><strong>Switching function</strong> <span class="pg">p. 39</span>: a Boolean expression describing how a circuit behaves. It can be written as <strong>SOP</strong> (sum of products, e.g., A'B + AB') or <strong>POS</strong> (product of sums, e.g., (A + B)(A' + B')).</li>
+<li><strong>Canonical forms</strong> <span class="pg">pp. 40–43</span>:
+  <ul>
+    <li>A <strong>minterm</strong> is an AND term with every variable once. For 2 variables: m0 = A'B', m1 = A'B, m2 = AB', m3 = AB. n variables give 2ⁿ minterms.</li>
+    <li><strong>Canonical SOP</strong> = OR of the minterms where F = 1. Example: F = Σm(1, 2) = A'B + AB'.</li>
+    <li>A <strong>maxterm</strong> is an OR term with every variable once. For 2 variables: M0 = A + B, M1 = A + B', M2 = A' + B, M3 = A' + B'.</li>
+    <li><strong>Canonical POS</strong> = AND of the maxterms where F = 0. Example: F = 0 at rows 0 and 3 gives F = (A + B)(A' + B').</li>
+    <li>3-variable example: F = 1 at minterms 1, 2, 4 and 6 gives F = A'B'C + A'BC' + AB'C' + ABC'.</li>
+  </ul></li>
+<li><strong>Circuits from expressions</strong> <span class="pg">pp. 43–45</span>:
+  <ul>
+    <li><strong>Steps:</strong> (1) simplify, (2) identify the gates (· → AND, + → OR, ' → NOT), (3) draw from the inputs: NOTs first, then ANDs for products, then ORs for sums.</li>
+    <li>F = A'B + AB' needs 2 NOT, 2 AND and 1 OR gate. This is the <strong>XOR</strong> structure.</li>
+    <li>F = (A + B)(C + D') needs 1 NOT, 2 OR and 1 AND gate.</li>
+    <li>F = (AB)' + C needs AND → NOT → OR.</li>
+  </ul></li>
+<li><strong>Applications</strong> <span class="pg">p. 46</span>: control systems (elevators, vending machines), arithmetic circuits, error checking, ALUs and memory.</li>
+</ul>
+<p class="note-extra">Textbook error (pp. 37 and 40): it gives the absorption law as "B + AB' = B" and simplifies F = AB + A'B + AB' to just <strong>B</strong>. Both are wrong. A truth table shows B + AB' = <strong>A + B</strong>, and F = AB + A'B + AB' is 1 whenever A or B is 1, so <strong>F = A + B</strong>. <span class="extra">My correction, not from the textbook</span>. The correct absorption law, which the textbook itself gives on p. 50, is <strong>A + AB = A</strong>.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Logic gates</dt><dd>"Logic gates are physical implementations of Boolean operations. They are the building blocks of digital circuits." <span class="pg">p. 38</span></dd></div>
+<div><dt>Switching function</dt><dd>"A switching function is a Boolean expression that describes how a digital circuit behaves based on input combinations." <span class="pg">p. 39</span></dd></div>
+<div><dt>Minterm</dt><dd>"A minterm is a product (AND) term that includes all input variables, each appearing exactly once, either in true or complemented form." <span class="pg">p. 40</span></dd></div>
+<div><dt>Maxterm</dt><dd>"A maxterm is a sum (OR) term that includes all input variables, each appearing once, either in true or complemented form." <span class="pg">p. 41</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Stating the Boolean laws and De Morgan; gate truth tables; SOP vs POS; writing canonical SOP and POS from a truth table; drawing the circuit for F = A'B + AB' <span class="pg">p. 47</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Boolean algebra manipulates binary variables using identity, null, complement, associative and De Morgan laws. Gates perform Boolean operations, truth tables show every input case, and switching functions can be simplified for hardware <span class="pg">p. 47</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 37–48 · Figure 3.03 (gate symbols) p. 39.</div>
+</section>
+
+<section class="unit" id="m1u3" data-toc="M1 U3 · Minimisation" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 3</div><h2>Manipulation and Minimisation of Boolean Functions</h2>
+<div class="meta"><span class="pg">pp. 49–56</span><label class="studied"><input type="checkbox" data-unit="m1u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Simpler Boolean functions mean faster, cheaper, more efficient circuits. There are three tools: <strong>Boolean algebra</strong> for small expressions, <strong>Karnaugh maps</strong> (a visual grid) for up to 4–5 variables, and the <strong>Quine-McCluskey</strong> table method for larger functions and software <span class="pg">pp. 50–53</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Why simplify</strong> <span class="pg">p. 50</span>: fewer gates, less power, easier debugging, better performance.</li>
+<li><strong>Algebra examples</strong> <span class="pg">pp. 51–53</span>: AB + AB' = A(B + B') = <strong>A</strong>; AB + A'B = B(A + A') = <strong>B</strong>.</li>
+<li><strong>K-map structure</strong> <span class="pg">p. 51</span>:
+  <ul>
+    <li>2 variables: a 2×2 grid. 3 variables: 2×4. 4 variables: 4×4. 5 variables: two 4×4 grids.</li>
+    <li>Adjacent cells differ by only one variable, and each cell is one minterm.</li>
+  </ul></li>
+<li><strong>Grouping rules</strong> <span class="pg">p. 51</span>:
+  <ul>
+    <li>Group adjacent 1s in powers of 2 (1, 2, 4, 8…).</li>
+    <li>Groups must be rectangular, all 1s must be covered, and each group should be as large as possible.</li>
+    <li>Overlaps are allowed, and groups can wrap around the edges.</li>
+    <li>Larger groups give simpler expressions.</li>
+  </ul></li>
+<li><strong>K-map example</strong> <span class="pg">p. 52</span>: F(A, B) = Σm(1, 2). The two 1s are diagonal and can't be grouped, so F = A'B + AB' (XOR).</li>
+<li><strong>Don't-cares (X)</strong> <span class="pg">pp. 52, 54</span>: input combinations that never occur. Treat each X as 0 or 1, whichever makes bigger groups. Example: F(A, B, C) = Σ(1, 3, 7) + d(2, 5).
+  <ul>
+    <li>A <strong>completely specified</strong> function has a 0 or 1 for every input.</li>
+    <li>An <strong>incompletely specified</strong> function contains don't-cares.</li>
+    <li>Uses: input combinations that never occur, fault-tolerant systems, reserved FSM states.</li>
+  </ul></li>
+<li><strong>Quine-McCluskey steps</strong> <span class="pg">p. 53</span>:
+  <ol>
+    <li>List the minterms in binary.</li>
+    <li>Group them by the number of 1s.</li>
+    <li>Combine pairs that differ in one bit, replacing that bit with a dash (–).</li>
+    <li>Repeat until no more combinations are possible.</li>
+    <li>Identify the prime implicants (PIs) and essential prime implicants (EPIs).</li>
+    <li>Use a prime implicant chart to choose a minimal cover.</li>
+  </ol>
+  It works well for 5+ variables and suits computers.</li>
+<li><strong>Applications</strong> <span class="pg">p. 54</span>: processors, embedded systems, VLSI, logic synthesis and EDA tools.</li>
+</ul>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Karnaugh Map</dt><dd>"A K-map is a grid-like representation of truth tables, where adjacent cells differ by only one variable." <span class="pg">p. 51</span></dd></div>
+<div><dt>Essential Prime Implicant</dt><dd>"It is a prime implicant that covers at least one minterm not covered by any other implicant." <span class="pg">p. 55</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Goals of minimisation; K-map grouping rules; simplifying with a K-map; the Quine-McCluskey steps; don't-care conditions; K-map vs Q-M for more than 4 variables <span class="pg">p. 55</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Simplification reduces gate count. K-maps are visual and suit up to 4–5 variables, Quine-McCluskey is systematic and suits automation, and don't-cares give extra room to optimise <span class="pg">p. 55</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 50–56.</div>
+</section>

@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMC211 Practice Quiz</title>
+<meta name="description" content="50-question TMC211 Success Parameters quiz with instant feedback and explanations from the course textbook.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470; --border:#e2dfd6;
+  --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --good:#16794a; --good-soft:#e2f4ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a5b00; --warn-soft:#fdf1dc;
+  --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+    --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+    --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+  --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+  --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:0 0 6px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:11px 18px;border-radius:999px;font:600 15px var(--font);cursor:pointer;text-decoration:none;min-height:44px}
+.btn.small{padding:6px 12px;font-size:14px;min-height:34px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
+.tag.type{background:var(--surface-2);color:var(--muted)}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.score .s{background:var(--surface-2);border-radius:10px;padding:7px 6px;text-align:center;min-width:0}
+.score .s b{display:block;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.score .s span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.score .s.right b{color:var(--good)} .score .s.wrong b{color:var(--bad)}
+.score .s.pct b.ok{color:var(--good)} .score .s.pct b.low{color:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border)}
+.dot.r{background:var(--good);border-color:var(--good)}
+.dot.w{background:var(--bad);border-color:var(--bad)}
+.dot.cur{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:-10px 0 16px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.hist{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.hist th,.hist td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+.hist th{color:var(--muted);font-weight:600;font-size:13px}
+.histwrap{overflow-x:auto;margin-top:6px}
+.qtext{font-size:18.5px;font-weight:600;line-height:1.45;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:12px;padding:12px 14px;font:16px/1.45 var(--font);cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--surface-2);font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;border:2px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);color:var(--text);font:16px/1.5 var(--font)}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.neutral{background:var(--surface-2)}
+.fb h3{margin:0 0 6px;font-size:17px}
+.fb.good h3{color:var(--good)} .fb.bad h3{color:var(--bad)}
+.fb h4{margin:14px 0 4px;font-size:15px}
+.fb ul{margin:4px 0;padding-left:20px}
+.fb li{margin:4px 0}
+.src{font-size:13.5px;color:var(--muted);margin-top:10px}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text)}
+.extra{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result-big{font-size:46px;font-weight:800;line-height:1;margin:8px 0}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.units{display:grid;gap:8px;margin:12px 0}
+.urow{display:grid;grid-template-columns:1fr 54px;gap:4px 10px;align-items:center;font-size:14.5px}
+.urow .ub{grid-column:1/-1;height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.urow .ub span{display:block;height:100%}
+.revise{margin:8px 0;padding-left:20px}
+.revise li{margin:6px 0}
+.hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+kbd{font:12px var(--font);border:1px solid var(--border);border-radius:5px;padding:0 5px;background:var(--surface-2)}
+@media (max-width:520px){ .card{padding:18px 16px} .qtext{font-size:17.5px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <a class="btn small" href="summary.html">Study notes</a>
+</div></div>
+<div class="wrap"><div class="card" id="app" aria-live="polite"></div></div>
+
+<script>
+/* ===== Question bank: every answer is checked against the TMC211 textbook ===== */
+const UNITS = {
+  m1u1:"M1 U1 · Introduction to Success",
+  m1u2:"M1 U2 · Understanding Success",
+  m1u3:"M1 U3 · Biblical Examples of Success",
+  m1u4:"M1 U4 · The Place of Work",
+  m1u5:"M1 U5 · Place of Preparation",
+  m1u6:"M1 U6 · Place of Commitment",
+  m2u1:"M2 U1 · Purpose of Service",
+  m2u2:"M2 U2 · Place of Endowment (1)",
+  m2u3:"M2 U3 · Place of Endowment (2)"
+};
+const Q = [
+/* ---------- M1 U1 ---------- */
+{id:1,unit:"m1u1",type:"mcq",
+ q:"Who said: “Success is the sum of small efforts, repeated day in and day out”?",
+ options:[
+  {t:"Robert Collier",ok:true},
+  {t:"Myles Munroe",why:"Munroe said, “Success is not a comparison of what we have done with what others have done.”"},
+  {t:"David Oyedepo",why:"Oyedepo defined success as “satisfactory accomplishment, in the pursuit of a given purpose” (Unit 2)."},
+  {t:"Ralph Waldo Emerson",why:"Emerson’s definition is about laughing often, earning respect and leaving the world a better place (Unit 2)."}],
+ explain:"The textbook: “As Robert Collier rightly observed, ‘Success is the sum of small efforts, repeated day in and day out.’” This highlights that success is not a one-time event but a process of consistency and discipline.",
+ src:"M1 U1, p. 5"},
+{id:2,unit:"m1u1",type:"fill",
+ q:"Fill in the gap: Myles Munroe cautions, “Success is not a ________ of what we have done with what others have done.”",
+ answers:["comparison"], rejects:["competition"],
+ explain:"Munroe’s point is that true success is personal and purpose-driven, not competitive or externally defined. It must align with your calling or life assignment.",
+ src:"M1 U1, p. 5"},
+{id:3,unit:"m1u1",type:"mcq",
+ q:"According to Unit 1, when are you TRULY successful?",
+ options:[
+  {t:"When you complete your God-given assignment, living out the reason for which you were created",ok:true},
+  {t:"When you have achieved more than the people around you",why:"Munroe warns that success “is not a comparison” with others. The unit says success is “not competitive or externally defined”."},
+  {t:"When you have gained a lot of material wealth",why:"The biblical framework says success “is not merely material gain but living a purposeful life aligned with God’s will”."},
+  {t:"When you achieve a big result once",why:"Following Collier, the unit says success “is not a one-time event but a process of consistency and discipline”."}],
+ explain:"“Ultimately, success is best understood as the accomplishment of your set goals in alignment with divine purpose. You are truly successful when you complete your God-given assignment, living out the reason for which you were created.”",
+ src:"M1 U1, p. 5"},
+{id:4,unit:"m1u1",type:"mcq",
+ q:"What does the biblical framework for success emphasise?",
+ options:[
+  {t:"Faith, integrity and obedience to God’s principles",ok:true},
+  {t:"Wealth, status and power",why:"The unit contrasts biblical success with material success, “which focuses on wealth or status”."},
+  {t:"Luck, timing and connections",why:"None of these is part of the biblical framework in the textbook."},
+  {t:"Competition and comparison with others",why:"The unit rejects comparison as a measure of success (Myles Munroe)."}],
+ explain:"“The biblical framework for success emphasises faith, integrity, and obedience to God’s principles. Success is not merely material gain but living a purposeful life aligned with God’s will.”",
+ src:"M1 U1, p. 5; ITA p. 6"},
+{id:5,unit:"m1u1",type:"mcq",
+ q:"In the biblical framework, what does PROVERBS highlight, and what does JESUS teach?",
+ options:[
+  {t:"Proverbs: wisdom, diligence and humility. Jesus: love, service and stewardship.",ok:true},
+  {t:"Proverbs: love, service and stewardship. Jesus: wisdom, diligence and humility.",why:"This swaps the two lists."},
+  {t:"Proverbs: faith, integrity and obedience. Jesus: wealth and status.",why:"Faith, integrity and obedience describe the framework as a whole, and Jesus is never linked to wealth and status as goals."},
+  {t:"Proverbs: discipline, determination and dedication. Jesus: interest and commitment.",why:"Discipline, determination and dedication are the 3 Ds of work ethics (Unit 4). Interest and commitment are levels of engagement (Unit 6)."}],
+ explain:"“Proverbs highlights wisdom, diligence, and humility as keys to prosperity. Jesus teaches love, service, and stewardship. Ultimately, true success is glorifying God and positively impacting others through godly character.”",
+ src:"M1 U1, p. 5"},
+
+/* ---------- M1 U2 ---------- */
+{id:6,unit:"m1u2",type:"mcq",
+ q:"Which source defines success as “satisfactory accomplishment, in the pursuit of a given purpose”?",
+ options:[
+  {t:"David Oyedepo",ok:true},
+  {t:"Webster",why:"Webster: “Success is an achievement or a successful performance.”"},
+  {t:"American Heritage",why:"American Heritage: “the achievement of something desired, planned, or attempted.”"},
+  {t:"Ralph Waldo Emerson",why:"Emerson’s definition is about laughing often, earning respect and affection, and leaving the world a better place."}],
+ explain:"The textbook lists five definitions. Number 5 is “Success is satisfactory accomplishment, in the pursuit of a given purpose - David Oyedepo”.",
+ src:"M1 U2, p. 10"},
+{id:7,unit:"m1u2",type:"fill",
+ q:"Fill in the gap: “Success is ________ in nature. It is therefore not a destination but an adventure.”",
+ answers:["elastic"],
+ explain:"Under “Elasticity of Success”: “Success is elastic in nature. It is therefore not a destination but an adventure, but wherever the word ‘success’ applies, it emphasises accomplishment, realisation or satisfactory progress in a given venture.”",
+ src:"M1 U2, p. 10"},
+{id:8,unit:"m1u2",type:"mcq",
+ q:"A man becomes very rich by exploiting workers and bribing officials. Based on Unit 2, is this genuine success?",
+ options:[
+  {t:"No. Genuine success is a positive concept that promotes growth, integrity and the well-being of others.",ok:true},
+  {t:"Yes. Success is simply achieving any set goal.",why:"The textbook mentions this view but rejects it: such outcomes “contradict the deeper, more meaningful understanding of true success.”"},
+  {t:"Yes, as long as he celebrates it publicly",why:"Being celebrated openly is one characteristic, but success must also be godly, positive and beneficial to people. This fails those tests."},
+  {t:"No, because being rich is always wrong",why:"The textbook doesn’t condemn wealth. It condemns harmful or unethical ways of reaching goals."}],
+ explain:"The textbook notes some count “gaining wealth through exploitation” as success, but says these “contradict the deeper, more meaningful understanding of true success.” It continues: “Genuine success is inherently a positive concept. It aligns with values that promote growth, integrity, and the well-being of others.”",
+ src:"M1 U2, p. 9"},
+{id:9,unit:"m1u2",type:"mcq",
+ q:"Which biblical figure denied Jesus three times, yet saw that failure lead to humility, restoration and powerful leadership in the early Church?",
+ options:[
+  {t:"Peter",ok:true},
+  {t:"Joseph",why:"Joseph was betrayed and imprisoned, but rose through integrity and faith to lead in Egypt. He is the textbook’s example of success in adversity, not failure."},
+  {t:"King David",why:"David is remembered for “his heart after God” (Acts 13:22). He is not the example of denying Jesus."},
+  {t:"Paul",why:"Paul is used in Unit 3 for discovering divine purpose (Acts 22:10), not for denying Jesus."}],
+ explain:"“Biblically, even great men like Peter failed, denying Jesus three times (Luke 22:61-62), yet his failure led to humility, restoration, and powerful leadership in the early Church.” Failure can be a stepping stone to success.",
+ src:"M1 U2, p. 10; David p. 9"},
+{id:10,unit:"m1u2",type:"mcq",
+ q:"Which of these is NOT one of the nine characteristics of success in Unit 2?",
+ options:[
+  {t:"It is kept hidden to avoid envy",ok:true},
+  {t:"It stands the test of time",why:"This IS a characteristic: “Real success is enduring.”"},
+  {t:"It leaves legacies",why:"This IS a characteristic: “True success lives beyond the individual.”"},
+  {t:"It is tangible",why:"This IS a characteristic: success “produces visible, measurable outcomes.”"}],
+ explain:"The nine characteristics: it is godly, tangible, positive, celebrated openly, impacts positively, stands the test of time, leaves legacies, shows, and benefits people. Success “cannot remain hidden” and is “celebrated without shame”, so hiding it contradicts the list.",
+ src:"M1 U2, pp. 11–12"},
+{id:11,unit:"m1u2",type:"mcq",
+ q:"According to Unit 2, what led Joseph to rise as a leader in Egypt despite being betrayed and imprisoned?",
+ options:[
+  {t:"His integrity and faith",ok:true},
+  {t:"Good luck and timing",why:"Unit 3 stresses that success “is not a coincidence or the result of luck.”"},
+  {t:"Taking revenge on his brothers",why:"Nothing in the textbook links Joseph’s success to revenge."},
+  {t:"His father’s wealth",why:"The textbook credits his integrity and faith, not inherited wealth."}],
+ explain:"“Biblical figures such as Joseph illustrate this well—despite being betrayed and imprisoned, his integrity and faith led him to rise as a leader in Egypt, ultimately saving nations (Genesis 41).”",
+ src:"M1 U2, p. 9"},
+
+/* ---------- M1 U3 ---------- */
+{id:12,unit:"m1u3",type:"mcq",
+ q:"Which scripture challenges us to choose life and good over death and evil, showing that success begins with a conscious decision?",
+ options:[
+  {t:"Deuteronomy 30:19",ok:true},
+  {t:"Jeremiah 29:11",why:"Jeremiah 29:11 shows success is God’s plan for man. It isn’t the verse about choosing."},
+  {t:"Acts 22:10",why:"Acts 22:10 is Paul’s question “what shall I do, Lord?”, which is about divine purpose."},
+  {t:"Joshua 1:8",why:"Joshua 1:8 links success to meditating on and obeying God’s Word (Units 1–2)."}],
+ explain:"“Every success story is born out of a deliberate and conscious decision to succeed, as emphasised in Deuteronomy 30:19, which challenges us to choose life and good over death and evil.”",
+ src:"M1 U3, p. 15"},
+{id:13,unit:"m1u3",type:"mcq",
+ q:"Which is one of the textbook’s SPIRITUAL definitions of success?",
+ options:[
+  {t:"The continuous attainment of God’s set goals",ok:true},
+  {t:"Having a favourable outcome that brings satisfaction and fulfilment",why:"This is one of the GENERAL definitions (a), not a spiritual one."},
+  {t:"Attaining a desired goal that reflects personal or collective aspirations",why:"This is general definition (c)."},
+  {t:"To win the respect of intelligent people and the affection of children",why:"This is part of Emerson’s definition in Unit 2."}],
+ explain:"“Spiritually, success can be defined as a. The continuous attainment of God’s set goals b. The attainment of God’s plan and purpose for an individual.”",
+ src:"M1 U3, p. 15"},
+{id:14,unit:"m1u3",type:"mcq",
+ q:"Elijah’s brook at Cherith dried up before God sent him to Zarephath (1 Kings 17:1–16). What lesson does the textbook draw?",
+ options:[
+  {t:"God reveals His success plan in stages, so a closing door can mean you are on your way to your next level",ok:true},
+  {t:"God had forgotten Elijah",why:"The textbook asks, “Did God not know that the brook would dry up?” The point is that He did, and was moving Elijah on."},
+  {t:"You should give up when resources run out",why:"The opposite: “Don’t start crying because the brook dried. You are on your way to your Zarephath.”"},
+  {t:"Success comes by luck",why:"Unit 3 begins: “Success is not a coincidence or the result of luck.”"}],
+ explain:"“This success plan of God is revealed to man gradually. He does not unfold all his plans at once. He does so in stages.” And “Success at one step determines the next higher level until the ultimate is achieved.”",
+ src:"M1 U3, p. 15"},
+{id:15,unit:"m1u3",type:"mcq",
+ q:"Why does the textbook say material possessions are NOT the true markers of success?",
+ options:[
+  {t:"Otherwise many heroes of faith would count as failures, while obvious crooks would be called successful",ok:true},
+  {t:"Because material things are evil",why:"The textbook says these things “are good and often accompany success”. They just aren’t the true markers."},
+  {t:"Because successful people never have material things",why:"The textbook says material things “often accompany success”."},
+  {t:"Because the Bible forbids owning property",why:"The textbook says nothing like this."}],
+ explain:"“While these material things are good and often accompany success, they are not true markers of success. Otherwise, many celebrated heroes of faith will amount to miserable failures, while obvious crooks would be called successful.”",
+ src:"M1 U3, p. 16"},
+{id:16,unit:"m1u3",type:"fill",
+ q:"Fill in the gap: “Success begins when an individual realises that he is born for a ________.”",
+ answers:["purpose"],
+ explain:"“Success begins when an individual realises that he is born for a purpose.” God has a special design for each life before birth (Jeremiah 1:5), and your birth was not accidental.",
+ src:"M1 U3, p. 16"},
+{id:17,unit:"m1u3",type:"mcq",
+ q:"On the road to Damascus, Paul asked, “What shall I do, Lord?” (Acts 22:10). What does the textbook draw from this?",
+ options:[
+  {t:"Life is by appointment: something was already appointed for Paul to do",ok:true},
+  {t:"Success depends on where you were born",why:"The textbook says, “No matter the circumstances of your birth… your birth was not accidental.”"},
+  {t:"You should wait for others to define your purpose",why:"The lesson is to seek God’s purpose for your own life."},
+  {t:"Paul was mainly seeking wealth",why:"Paul’s “paramount question… was that of Divine purpose,” not wealth."}],
+ explain:"“Life is by appointment. Notice that even before Paul committed his life to Christ, something was already appointed for him to do.” Later he wrote that he had been set aside from his mother’s womb (Galatians 1:15).",
+ src:"M1 U3, pp. 16–17"},
+
+/* ---------- M1 U4 ---------- */
+{id:18,unit:"m1u4",type:"mcq",
+ q:"What is the main difference between WORK and a JOB?",
+ options:[
+  {t:"Work is a purpose-driven divine assignment that adds value and can exist without pay. A job is a role taken mainly to earn income.",ok:true},
+  {t:"A job adds value to society, while work is only for earning money",why:"This reverses the textbook. The motive for a job is “to create wealth and earn a living”, while work is “to add value”."},
+  {t:"Work and job mean exactly the same thing",why:"The unit has a whole table contrasting them."},
+  {t:"Work means only physical or manual labour",why:"Work involves “physical or mental effort”, and the unit lists secular, spiritual, professional and other kinds."}],
+ explain:"“Work is a divine assignment; it reflects purpose and can exist even without pay, while a job is a specific role or position undertaken to earn income. A person may lose a job but still have work.”",
+ src:"M1 U4, p. 20; ITA p. 26"},
+{id:19,unit:"m1u4",type:"mcq",
+ q:"In the Job vs Work table, which statement describes WORK?",
+ options:[
+  {t:"Nobody can sack you from what drives you",ok:true},
+  {t:"You can be sacked",why:"This is in the JOB column."},
+  {t:"One day you will retire even when not tired",why:"This is in the JOB column. With work, “You cannot retire from your passion and calling.”"},
+  {t:"You meet your job targets",why:"This is in the JOB column. With work, “You solve human problems.”"}],
+ explain:"The table: Job, you can be sacked; Work, “Nobody can sack you from what drives you.” Work is also where you get a reward, solve human problems, stay refreshed and are fulfilled.",
+ src:"M1 U4, p. 21"},
+{id:20,unit:"m1u4",type:"fill",
+ q:"Fill in the gap: The 3 Ds of work ethics are Discipline, Determination and ________.",
+ answers:["dedication"], rejects:["devotion","diligence"],
+ explain:"“Good Work Ethics: The 3 Ds of Work Ethics • Discipline • Determination • Dedication.”",
+ src:"M1 U4, p. 24"},
+{id:21,unit:"m1u4",type:"mcq",
+ q:"Which of these is listed as a HINDRANCE to work?",
+ options:[
+  {t:"A wrong mindset such as entitlement or a get-rich-quick mentality",ok:true},
+  {t:"Possibility mentality",why:"This is listed as a factor influencing a POSITIVE attitude to work."},
+  {t:"Teachable spirit/humility",why:"This is also a positive factor. Pride and arrogance are the hindrance."},
+  {t:"Capacity building",why:"This is a positive factor. Lack of skill/capacity is the hindrance."}],
+ explain:"Hindrances to work: laziness or procrastination; a wrong mindset (entitlement, get-rich-quick mentality); fear of failure; lack of vision; poor health or discouragement; negative peer influence; pride and arrogance; lack of skill/capacity; dishonesty/lack of integrity.",
+ src:"M1 U4, p. 24"},
+{id:22,unit:"m1u4",type:"mcq",
+ q:"Pilots, engineers, doctors and nurses do which KIND of work?",
+ options:[
+  {t:"Professional work",ok:true},
+  {t:"Secular work",why:"Secular work is in formal institutions such as banks, financial organisations and cinemas."},
+  {t:"Community work",why:"Community work is done by groups such as youth and women’s groups through sanitation, security and health programmes."},
+  {t:"Charity work",why:"Charity work is done by NGOs, blood donation programmes, orphanages and similar organisations."}],
+ explain:"“There is also professional work, which requires specialized training, knowledge, or expertise. Examples include pilots, engineers, doctors, and nurses.”",
+ src:"M1 U4, p. 23"},
+{id:23,unit:"m1u4",type:"mcq",
+ q:"The textbook says a major benefit of work is blessings, because “it is what we do that God blesses.” Which scripture does it cite?",
+ options:[
+  {t:"Psalm 1:3",ok:true},
+  {t:"Proverbs 22:29",why:"Proverbs 22:29 is about a man diligent in his business standing before kings. It’s quoted with Oyedepo’s words on hard work."},
+  {t:"Genesis 2:15",why:"Genesis 2:15 is Adam being assigned to work and tend the garden."},
+  {t:"John 5:17",why:"John 5:17 is “My father worketh, so do I.”"}],
+ explain:"“A major benefit of work is blessings. It is what we do that God blesses (Psalm 1:3).” The other benefits are prosperity, progress and development, healthy living and social status.",
+ src:"M1 U4, p. 25; also p. 19"},
+{id:24,unit:"m1u4",type:"mcq",
+ q:"In the list of biblical examples of work, which person was a TENTMAKER?",
+ options:[
+  {t:"Paul",ok:true},
+  {t:"Jesus",why:"Jesus was a carpenter before His public ministry (Mark 6:3)."},
+  {t:"David",why:"David was “The Shepherd Boy”."},
+  {t:"Jacob",why:"Jacob was “The agriculturist and livestock expert”."}],
+ explain:"“Paul was a tentmaker and taught the value of labor (Acts 18:3; 2 Thessalonians 3:10).”",
+ src:"M1 U4, p. 22"},
+
+/* ---------- M1 U5 ---------- */
+{id:25,unit:"m1u5",type:"mcq",
+ q:"Which sequence matches Dr David Oyedepo’s success philosophies?",
+ options:[
+  {t:"Committed → Creative → Productive → Successful → Impactful",ok:true},
+  {t:"Creative → Committed → Successful → Productive → Impactful",why:"This scrambles the order. You cannot be committed and not be creative, then creative and not productive, then productive and not successful."},
+  {t:"Successful → Productive → Creative → Committed → Impactful",why:"This runs the chain backwards. Commitment comes first."},
+  {t:"Impactful → Successful → Committed → Creative → Productive",why:"Impact comes last: you cannot keep expanding your successes and not be impactful."}],
+ explain:"The philosophies: “You cannot be committed and not be Creative”, “You cannot be Creative and not be Productive”, “You cannot be Productive and not be Successful”, and “You cannot continue to expand your Successes and not be Impactful”.",
+ src:"M1 U5, p. 29"},
+{id:26,unit:"m1u5",type:"fill",
+ q:"Fill in the gap: Alexander Graham Bell said, “Before anything else, ________ is the key to success.”",
+ answers:["preparation"],
+ explain:"“Before anything else, PREPARATION is the key to success” - Alexander Graham Bell. Preparation lays the foundation for any goal, through planning, gaining knowledge, building skills and anticipating challenges.",
+ src:"M1 U5, p. 29"},
+{id:27,unit:"m1u5",type:"mcq",
+ q:"What are the THREE core areas to focus on when preparing for success?",
+ options:[
+  {t:"The Field, your Niche, and being Fit",ok:true},
+  {t:"Family, Religion and Government",why:"These are three of the seven fields of global influence, not the areas of preparation."},
+  {t:"Interest, Commitment and Dedication",why:"These are the levels of engagement (Unit 6)."},
+  {t:"Discipline, Determination and Dedication",why:"These are the 3 Ds of work ethics (Unit 4)."}],
+ explain:"The ITA: “The three main areas are: The Field – understanding your environment or industry, Your Niche – discovering and developing your unique strengths, Being Fit – cultivating mental, spiritual, physical, and emotional readiness.”",
+ src:"M1 U5 ITA, p. 30"},
+{id:28,unit:"m1u5",type:"mcq",
+ q:"In preparation for success, what does “Your Niche” mean?",
+ options:[
+  {t:"Discovering and developing your unique strengths",ok:true},
+  {t:"Understanding your environment or industry",why:"That is “The Field”."},
+  {t:"Cultivating mental, spiritual, physical and emotional readiness",why:"That is “Being Fit”."},
+  {t:"Choosing one of the seven fields of influence to rule over",why:"The seven fields are where prepared leaders make an impact. They aren’t the definition of a niche."}],
+ explain:"“Your Niche – discovering and developing your unique strengths.”",
+ src:"M1 U5 ITA, p. 30"},
+{id:29,unit:"m1u5",type:"mcq",
+ q:"Which of these is NOT one of the seven fields of global influence?",
+ options:[
+  {t:"Sports",ok:true},
+  {t:"Media",why:"Media is one of the seven fields."},
+  {t:"Education",why:"Education is one of the seven fields."},
+  {t:"Family",why:"Family is one of the seven fields."}],
+ explain:"“The seven fields are Family, Religion, Government, Arts & Entertainment, Media, Education, and Economy/Business. They matter because they shape culture, values, and national direction, and need prepared leaders to drive positive change.”",
+ src:"M1 U5 ITA, p. 30; also M2 U3 p. 51"},
+{id:30,unit:"m1u5",type:"mcq",
+ q:"What order does Proverbs 24:27 give for preparation?",
+ options:[
+  {t:"Prepare your work outside and make it fit in the field, and afterwards build your house",ok:true},
+  {t:"Build your house first, then prepare your work",why:"The verse says to build your house “afterwards”, after preparing in the field."},
+  {t:"Rest first, then prepare when the opportunity comes",why:"The unit says preparation must come “before the opportunity or challenge arrives”."},
+  {t:"Find a partner, then build together",why:"This isn’t what the verse says."}],
+ explain:"“The Bible in Proverbs 24:27 admonishes us to prepare. PREPARE thy WORK without, and make it FIT for yourself in the FIELD; and afterwards BUILD YOUR HOUSE.”",
+ src:"M1 U5, p. 30"},
+
+/* ---------- M1 U6 ---------- */
+{id:31,unit:"m1u6",type:"mcq",
+ q:"Which is the LOWEST level of engagement?",
+ options:[
+  {t:"Interest",ok:true},
+  {t:"Commitment",why:"Commitment is the middle level, the minimum needed for success."},
+  {t:"Dedication",why:"Dedication (devotion) is the highest level."},
+  {t:"Devotion",why:"Devotion is another name for dedication, the highest level."}],
+ explain:"“Interest is the lowest level of engagement.” The ITA explains why: “Because it is based on emotions, fun, and curiosity. It lacks the stability, consistency, and responsibility required for long-term success.”",
+ src:"M1 U6, pp. 34, 37"},
+{id:32,unit:"m1u6",type:"fill",
+ q:"Fill in the gap: “The minimum level of engagement for success is ________.”",
+ answers:["commitment"],
+ explain:"“The minimum level of engagement for success is commitment. But there is another level…”, which is dedication, the highest level.",
+ src:"M1 U6, p. 35"},
+{id:33,unit:"m1u6",type:"mcq",
+ q:"What drives INTEREST?",
+ options:[
+  {t:"Emotion, fun and curiosity",ok:true},
+  {t:"Obligation, a legal requirement and a moral code not to break your word",why:"These are the motivations of COMMITMENT."},
+  {t:"Devotion and loyalty",why:"These are characteristics of DEDICATION."},
+  {t:"Discipline, determination and dedication",why:"These are the 3 Ds of work ethics (Unit 4)."}],
+ explain:"“Interest derives its motivation to pursue anything based on • Emotion • Fun • Curiosity.” Its challenge: “Its foundation is not solid (emotions, fun, and curiosity).”",
+ src:"M1 U6, p. 34"},
+{id:34,unit:"m1u6",type:"mcq",
+ q:"Which is a CHALLENGE of commitment?",
+ options:[
+  {t:"If the obligation or agreement is removed, you may leave",ok:true},
+  {t:"You will never take the way out, even when one is available",why:"This is a characteristic of DEDICATION, and a strength rather than a challenge."},
+  {t:"It thrives on flexibility and comfort",why:"This is a challenge of INTEREST."},
+  {t:"It is self-driven",why:"Being self-driven is a characteristic of DEDICATION."}],
+ explain:"Challenges of commitment: you may leave if the obligation is removed; you may not do more than agreed; you may hate the situation but go on anyway; you will require constant instructions; your position is based on logic.",
+ src:"M1 U6, p. 35"},
+{id:35,unit:"m1u6",type:"mcq",
+ q:"Abraham leaving home (Gen 12:4) and being ready to sacrifice Isaac (Gen 22:3) are examples of which level of engagement?",
+ options:[
+  {t:"Dedication",ok:true},
+  {t:"Interest",why:"The textbook’s examples of interest are Amnon and Ananias and Sapphira."},
+  {t:"Commitment",why:"The textbook’s examples of commitment are King Saul and Jonah."},
+  {t:"Endowment",why:"Endowment is God’s gift in a person (Module 2), not a level of engagement."}],
+ explain:"Dedication examples: “Abraham: Leaving home: Genesis 12: 4; Loyal to the Covenant: Genesis 14: 22-24; Ready to Sacrifice Isaac: Genesis 22: 3” and David.",
+ src:"M1 U6, p. 36"},
+{id:36,unit:"m1u6",type:"mcq",
+ q:"King Saul (1 Sam 9:5; 15:13–15) and Jonah (Jonah 4:2) are the textbook’s examples of which level of engagement?",
+ options:[
+  {t:"Commitment",ok:true},
+  {t:"Interest",why:"Interest examples are Amnon (2 Sam 13) and Ananias and Sapphira (Acts 5)."},
+  {t:"Dedication",why:"Dedication examples are Abraham and David."},
+  {t:"Servant leadership",why:"Servant leadership is Module 2, Unit 1, not a level of engagement."}],
+ explain:"“Examples of Commitment 1. King Saul • The missing donkeys: 1 Samuel 9:5 • Disobedience: 1 Samuel 15: 13-15 2. Jonah: Jonah 4: 2.” The summary groups “Saul and Jonah (commitment)”.",
+ src:"M1 U6, pp. 35, 37"},
+
+/* ---------- M2 U1 ---------- */
+{id:37,unit:"m2u1",type:"mcq",
+ q:"How does SERVANT leadership differ from traditional leadership?",
+ options:[
+  {t:"The leader’s main goal is to serve others: serve first, then lead",ok:true},
+  {t:"The leader focuses mainly on the success of the organisation or self",why:"This is how the textbook describes TRADITIONAL leadership, the contrast."},
+  {t:"The leader leads first and serves only when there is time",why:"Servant leadership is the reverse: serving first, then leading."},
+  {t:"The leader shows greatness through dominance",why:"The introduction says leadership is “often mistaken for dominance”, and Jesus redefined greatness as servanthood."}],
+ explain:"“Servant leadership is a leadership philosophy in which the main goal of the leader is to serve others. It emphasises serving first, then leading, in contrast to traditional leadership, where the leader’s focus is on the success of the organisation or self.”",
+ src:"M2 U1, pp. 40–41"},
+{id:38,unit:"m2u1",type:"mcq",
+ q:"“People don’t care how much you know until they know how much you care.” Which principle of servant leadership does this describe?",
+ options:[
+  {t:"Empathy",ok:true},
+  {t:"Foresight",why:"The foresight saying is “Leadership is not only about direction, but also about preparation.”"},
+  {t:"Stewardship",why:"The stewardship saying is “You are not the owner of the vision, but a steward of the purpose.”"},
+  {t:"Calling",why:"The calling saying is “True leaders are not driven by ambition, but by purpose.”"}],
+ explain:"Empathy is “the ability to understand and share the feelings of others.” Servant leaders listen deeply and connect on a human level, which builds trust and unity.",
+ src:"M2 U1, pp. 41–42"},
+{id:39,unit:"m2u1",type:"mcq",
+ q:"“You are not the owner of the vision, but a steward of the purpose.” Which principle does this describe?",
+ options:[
+  {t:"Stewardship",ok:true},
+  {t:"Healing",why:"The healing saying is “A servant leader sees potential where others see brokenness.”"},
+  {t:"Calling",why:"Calling is a deep inner conviction that compels you to serve."},
+  {t:"Empathy",why:"Empathy is understanding and sharing others’ feelings."}],
+ explain:"“Stewardship is about being a responsible caretaker of people, resources, time, and influence. A servant leader understands that leadership is not ownership but entrusted responsibility.”",
+ src:"M2 U1, p. 42"},
+{id:40,unit:"m2u1",type:"mcq",
+ q:"Before the exam period, a course rep studies past problems, anticipates students’ stress and arranges tutorials early to protect them. Which servant-leadership principle is this?",
+ options:[
+  {t:"Foresight",ok:true},
+  {t:"Healing",why:"Healing is helping people recover and thrive after being hurt. Here the rep is anticipating and preparing."},
+  {t:"Calling",why:"Calling is the inner conviction to serve, not the skill of anticipating outcomes."},
+  {t:"Stewardship",why:"Stewardship is caring for entrusted people and resources. The key skill here is seeing ahead."}],
+ explain:"“Foresight is the ability to see beyond the moment, to anticipate the outcomes of decisions, recognise patterns, and prepare for the future.” A servant leader uses it “to protect and empower those they serve”.",
+ src:"M2 U1, p. 41"},
+{id:41,unit:"m2u1",type:"mcq",
+ q:"Who benefits from true service, according to the textbook?",
+ options:[
+  {t:"The leader, the office and the community/people",ok:true},
+  {t:"The leader, the government and the church",why:"The textbook lists the leader, the office and the community."},
+  {t:"Only the people being served",why:"The textbook says the leader and the office benefit too."},
+  {t:"The leader and their family only",why:"The benefits reach the office and the whole community, not just the leader’s family."}],
+ explain:"The ITA: “True service benefits the leader (through personal growth and fulfilment), the office (by increasing credibility and impact), and the community (through upliftment and transformation).”",
+ src:"M2 U1, pp. 42–43"},
+{id:42,unit:"m2u1",type:"fill",
+ q:"Fill in the gap: Jesus redefined true greatness by teaching that the highest position is that of a ________ (Luke 22:25–26).",
+ answers:["servant"], rejects:["savant"],
+ explain:"“Jesus redefined true greatness by teaching that the highest position is that of a servant (Luke 22:25–26). This is the foundation of servant leadership.”",
+ src:"M2 U1, p. 40"},
+
+/* ---------- M2 U2 ---------- */
+{id:43,unit:"m2u2",type:"mcq",
+ q:"Which scripture shows that endowment is received from God as a FREE GIFT?",
+ options:[
+  {t:"John 3:27",ok:true},
+  {t:"Matthew 25:15",why:"Matthew 25:15 shows that everyone has an endowment (realization)."},
+  {t:"2 Timothy 1:6",why:"2 Timothy 1:6 (with Proverbs 12:27) shows endowment must be developed."},
+  {t:"1 Corinthians 12:21",why:"1 Corinthians 12:21 shows endowment differs from person to person (uniqueness)."}],
+ explain:"“It is received from God: John 3:27 (FREE GIFT).” The ITA adds that endowment “is not earned but received.”",
+ src:"M2 U2, pp. 46–47"},
+{id:44,unit:"m2u2",type:"mcq",
+ q:"Which of these does the textbook list as what success IS?",
+ options:[
+  {t:"Becoming who God says you are",ok:true},
+  {t:"Landing a dream job",why:"This is listed under “Success is not”."},
+  {t:"Graduating with a first-class honour",why:"This is listed under “Success is not”."},
+  {t:"Having many followers on social media",why:"“Number of followers on social media” is listed under “Success is not”."}],
+ explain:"Success is “the discovery and fulfilment of purpose; actualisation of God’s plan for your life; becoming who God says you are; attainment of God’s expectation for living.”",
+ src:"M2 U2, pp. 46–47"},
+{id:45,unit:"m2u2",type:"fill",
+ q:"Fill in the gap: “Endowment is God’s ________ in man to fulfil the purpose of God for his life here on earth.”",
+ answers:["gift","gifts"],
+ explain:"“Endowment refers to the idea that God has bestowed certain qualities, talents, or blessings upon individuals… In other words, endowment is God’s gift in man to fulfil the purpose of God for his life here on earth.”",
+ src:"M2 U2, p. 47"},
+{id:46,unit:"m2u2",type:"mcq",
+ q:"Which truth about endowment does the textbook link to Proverbs 18:16 and “deployment” (e.g., David)?",
+ options:[
+  {t:"Its effective use will lead to success",ok:true},
+  {t:"Everyone has it",why:"“Everyone has it” is linked to Matthew 25:15 (realization)."},
+  {t:"It differs from one person to another",why:"This is linked to 1 Corinthians 12:21 (uniqueness)."},
+  {t:"It is received from God",why:"This is linked to John 3:27 (free gift)."}],
+ explain:"“Its effective use will lead to success: Prov. 18:16 (DEPLOYMENT, e.g. David).”",
+ src:"M2 U2, p. 46"},
+
+/* ---------- M2 U3 ---------- */
+{id:47,unit:"m2u3",type:"mcq",
+ q:"In the “Finding my Endowment” framework, “I’m good with people, good with children, and good with money” belongs to which category?",
+ options:[
+  {t:"I am good WITH…: attributes you show physically",ok:true},
+  {t:"I am good AT…: actions you find replenishing and re-invigorating",why:"The “good at” example is speaking and teaching."},
+  {t:"I am good IN…: school subjects or a field you’re passionate about",why:"The “good in” example is studying computers."},
+  {t:"It isn’t part of the framework",why:"It is the textbook’s own example for “good with”."}],
+ explain:"“I am Good with… (This can be attributes you demonstrate & display physically. For example, I’m good with people, good with children, and good with money.)”",
+ src:"M2 U3, p. 53"},
+{id:48,unit:"m2u3",type:"mcq",
+ q:"Daniel’s interpretation of dreams (and likewise Joseph) is the textbook’s example of which role of endowment in success?",
+ options:[
+  {t:"Divine guidance (Jeremiah 33:3)",ok:true},
+  {t:"Generosity and stewardship (1 Peter 4:10)",why:"This role is about being a good steward of what you’ve received, not interpreting dreams."},
+  {t:"Perseverance and endurance (2 Cor 11:25)",why:"The textbook’s examples here are Paul, Job and the Apostles enduring hardship."},
+  {t:"Character and integrity (Psalm 78:72)",why:"This role is about honesty, integrity, humility and compassion."}],
+ explain:"Under Divine Guidance (Jeremiah 33:3): God is leading, teaching and directing, and “Example: Daniel’s interpretation of dreams was key to his success [Likewise, Joseph]”.",
+ src:"M2 U3, p. 51; ITA p. 53"},
+{id:49,unit:"m2u3",type:"mcq",
+ q:"According to the closing words of Unit 3, what actually brings success?",
+ options:[
+  {t:"Responding to the ability within you, that is, taking responsibility",ok:true},
+  {t:"Simply having an endowment, because success then comes automatically",why:"The textbook says the opposite: “Endowment is not automatic success.”"},
+  {t:"Comparing your gifts with other people’s",why:"Comparison is never the path to success in this course (see Myles Munroe, Unit 1)."},
+  {t:"Waiting for opportunities without developing your gifts",why:"Endowments must be “discovered, developed, and deployed”."}],
+ explain:"“Endowment is not automatic success; responding to the ability within you (that is, taking responsibility) is what brings success.”",
+ src:"M2 U3, p. 53; conclusion p. 54"},
+{id:50,unit:"m2u3",type:"fill",
+ q:"Fill in the gap: “Commitment gives birth to creativity. Creativity engenders ________, which in turn brings about success.”",
+ answers:["productivity"], rejects:["creativity"],
+ explain:"Under Faith and Trust (Proverbs 3:5–6): “Commitment gives birth to creativity. Creativity engenders productivity, which in turn brings about success and imparts.” This echoes Oyedepo’s philosophies in Unit 5.",
+ src:"M2 U3, p. 52"}
+];
+
+/* ===== Quiz engine ===== */
+const PASS = 50; // pass mark in %
+const KEY = 'tmc211-quiz-v1';
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} },
+  clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+};
+const HKEY = 'tmc211-quiz-history';
+const history = {
+  get(){ try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } },
+  add(r){ try{ const h=history.get(); h.unshift(r); localStorage.setItem(HKEY, JSON.stringify(h.slice(0,10))); }catch(e){} }
+};
+function historyHtml(){
+  const h = history.get(); if(!h.length) return '';
+  const best = h.filter(r=>r.total===Q.length).reduce((m,r)=>Math.max(m,r.pct), -1);
+  return `<h3 style="margin:22px 0 4px">Your attempts</h3>
+    ${best>=0?`<p class="muted" style="margin:0">Best full-quiz score: <strong>${best}%</strong></p>`:''}
+    <div class="histwrap"><table class="hist"><tr><th>When</th><th>Questions</th><th>Right</th><th>Wrong</th><th>Score</th></tr>
+    ${h.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(r.label.replace(' (shuffled)',''))}</td><td style="color:var(--good)">${r.right}</td><td style="color:var(--bad)">${r.total-r.right}</td><td><strong class="${r.pct>=PASS?'pass':'fail'}">${r.pct}%</strong></td></tr>`).join('')}
+    </table></div>`;
+}
+const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
+const app = document.getElementById('app');
+let S = null; // session: {order:[ids], i, results:{id:bool}, label, optOrder:{id:[idx]}}
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){
+  return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/[’'`"“”.,!?;:()\-_/]/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/^(the|a|an)\s+/,'');
+}
+// Edit distance where swapping two neighbouring letters counts as one typo
+function dist(a,b){
+  const m=a.length,n=b.length, d=[];
+  for(let i=0;i<=m;i++){ d[i]=[i]; } for(let j=0;j<=n;j++){ d[0][j]=j; }
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+    const c = a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function tolFor(len){ return len<=3 ? 0 : len<=7 ? 1 : len<=12 ? 2 : Math.ceil(len*0.15); }
+function fillCorrect(input, answers, rejects){
+  const x = norm(input); if(!x) return false;
+  const words = x.split(' ');
+  // words that are a small edit away but mean something different (e.g. "certainty" vs "uncertainty")
+  if ((rejects||[]).some(r=>{ const rr=norm(r); return x===rr || words.includes(rr); })) return false;
+  return answers.some(a=>{
+    const y = norm(a);
+    if (x===y) return true;
+    if (dist(x,y) <= tolFor(y.length)) return true;
+    // accept the answer inside a short phrase, e.g. "it is adopted"
+    if (words.length <= y.split(' ').length + 3){
+      const re = new RegExp('(^| )'+y.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
+      if (re.test(x)) return true;
+      if (y.indexOf(' ')<0) return words.some(w=> w.length>3 && dist(w,y) <= tolFor(y.length));
+    }
+    return false;
+  });
+}
+function save(){ if(S) store.set(S); }
+
+function startSession(ids, label){
+  S = {order: ids, i: 0, results: {}, label, optOrder: {}};
+  ids.forEach(id=>{ const q=byId[id]; if(q.type==='mcq') S.optOrder[id]=shuffle(q.options.map((_,k)=>k)); });
+  save(); renderQuestion();
+}
+
+function renderStart(){
+  const saved = store.get();
+  const canResume = saved && saved.order && saved.i < saved.order.length;
+  const counts = {mcq:0,fill:0}; Q.forEach(q=>counts[q.type]++);
+  app.innerHTML = `
+    <div class="tag">TMC211 · Success Parameters</div>
+    <h1 style="margin-top:10px">Practice quiz</h1>
+    <p class="muted">${Q.length} questions covering all 9 units of the textbook, one at a time with instant feedback.</p>
+    <div class="stats">
+      <div class="stat"><b>${counts.mcq}</b><span>Multiple choice</span></div>
+      <div class="stat"><b>${counts.fill}</b><span>Fill in the gap</span></div>
+    </div>
+    <ul>
+      <li><strong>Pass mark: ${PASS}%</strong> (${Math.ceil(Q.length*PASS/100)} of ${Q.length}).</li>
+      <li>Fill-in-the-gap answers accept small spelling, capital-letter and wording differences.</li>
+      <li>Many questions are scenarios that test how you apply the ideas. Every multiple-choice answer explains why each wrong option is wrong.</li>
+      <li>Every answer shows the textbook page it came from.</li>
+    </ul>
+    <div class="row" style="margin-top:16px">
+      ${canResume ? `<button class="btn primary" id="resume">Resume (question ${saved.i+1} of ${saved.order.length})</button><button class="btn" id="start">Start over</button>` : `<button class="btn primary" id="start">Start quiz</button>`}
+      <button class="btn" id="startShuf">Start shuffled</button>
+    </div>
+    <p class="hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> choose an option, <kbd>Enter</kbd> submits or goes to the next question.</p>
+    ${historyHtml()}`;
+  document.getElementById('start').onclick = ()=>startSession(Q.map(q=>q.id),'All questions');
+  document.getElementById('startShuf').onclick = ()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if (canResume) document.getElementById('resume').onclick = ()=>{ S = saved; renderQuestion(); };
+}
+
+function tally(){
+  const answered = S.order.filter(id=>id in S.results);
+  const right = answered.filter(id=>S.results[id]).length;
+  return {answered: answered.length, right, wrong: answered.length-right, left: S.order.length-answered.length,
+          pct: answered.length ? Math.round(100*right/answered.length) : null};
+}
+function scoreHtml(){
+  const t = tally();
+  const pctTxt = t.pct===null ? '–' : t.pct+'%';
+  const cls = t.pct===null ? '' : (t.pct>=PASS ? 'ok' : 'low');
+  const dots = S.order.map((id,k)=>{
+    const st = id in S.results ? (S.results[id] ? 'r' : 'w') : '';
+    return `<span class="dot ${st} ${k===S.i?'cur':''}" title="Question ${k+1}${st==='r'?': right':st==='w'?': wrong':''}"></span>`;
+  }).join('');
+  return `<div class="score" aria-label="Your score so far">
+      <div class="s right"><b>${t.right}</b><span>Right</span></div>
+      <div class="s wrong"><b>${t.wrong}</b><span>Wrong</span></div>
+      <div class="s"><b>${t.left}</b><span>To go</span></div>
+      <div class="s pct"><b class="${cls}">${pctTxt}</b><span>Score so far</span></div>
+    </div>
+    <div class="dots" aria-hidden="true">${dots}</div>
+    <div class="legend"><span><i style="background:var(--good)"></i>Right</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i style="background:var(--surface-2);border:1px solid var(--border)"></i>Not answered</span><span>Pass mark ${PASS}%</span></div>`;
+}
+function updateScore(){ const el=document.getElementById('score'); if(el) el.innerHTML = scoreHtml(); }
+
+function header(q){
+  const n = S.i+1, total = S.order.length;
+  const typeName = {mcq:'Multiple choice',fill:'Fill in the gap'}[q.type];
+  return `<div class="qhead"><span>Question ${n} of ${total}</span><span class="tag type">${typeName}</span></div>
+    <div id="score">${scoreHtml()}</div>
+    <div class="tag">${esc(UNITS[q.unit])}</div>
+    <div class="qtext">${esc(q.q)}</div>`;
+}
+
+function renderQuestion(){
+  if (S.i >= S.order.length) return renderResults();
+  const q = byId[S.order[S.i]];
+  if (q.type==='mcq'){
+    const order = S.optOrder[q.id] || q.options.map((_,k)=>k);
+    app.innerHTML = header(q) + `<div class="opts">${order.map((k,pos)=>`<button class="opt" data-k="${k}"><span class="k">${String.fromCharCode(65+pos)}</span><span>${esc(q.options[k].t)}</span></button>`).join('')}</div><div id="fb"></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMcq(q, +b.dataset.k));
+  } else {
+    app.innerHTML = header(q) + `<input type="text" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">
+      <div class="actions"><button class="btn primary" id="sub">Check answer</button></div><div id="fb"></div>`;
+    const inp=document.getElementById('fillIn'); inp.focus({preventScroll:true});
+    document.getElementById('sub').onclick=()=>answerFill(q, inp.value);
+  }
+  app.scrollIntoView({block:'start'});
+  scrollTo({top:0});
+}
+
+function nextBtn(){
+  const last = S.i === S.order.length-1;
+  return `<div class="actions"><button class="btn primary" id="next">${last?'See my results':'Next question →'}</button></div>`;
+}
+function bindNext(){ const b=document.getElementById('next'); b.onclick=()=>{ S.i++; save(); renderQuestion(); }; b.focus({preventScroll:true}); }
+function srcLine(q){ return `<div class="src">📍 Source: ${esc(q.src)} (TMC211 textbook page numbers)</div>`; }
+
+function answerMcq(q, k){
+  const correctK = q.options.findIndex(o=>o.ok);
+  const right = k===correctK;
+  S.results[q.id] = right; save(); updateScore();
+  app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===correctK) b.classList.add('correct'); else if(bk===k) b.classList.add('wrong'); });
+  const wrongs = (S.optOrder[q.id]||q.options.map((_,i)=>i)).filter(i=>i!==correctK);
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    ${right?'':`<p>You chose “${esc(q.options[k].t.replace(/\.$/,''))}”. The correct answer is <strong>“${esc(q.options[correctK].t.replace(/\.$/,''))}”</strong>.</p>`}
+    <h4>Why this is correct</h4><p>${esc(q.explain)}</p>
+    <h4>Why the other options are wrong</h4>
+    <ul>${wrongs.map(i=>`<li><strong>${esc(q.options[i].t)}</strong>: ${esc(q.options[i].why)}</li>`).join('')}</ul>
+    ${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function answerFill(q, val){
+  if(!val.trim()){ document.getElementById('fillIn').focus(); return; }
+  const right = fillCorrect(val, q.answers, q.rejects);
+  S.results[q.id] = right; save(); updateScore();
+  const inp=document.getElementById('fillIn'); inp.disabled=true; inp.style.borderColor = right?'var(--good)':'var(--bad)';
+  document.getElementById('sub').remove();
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    <p>${right?'You wrote':'You wrote'} “${esc(val)}”. ${right && norm(val)!==norm(q.answers[0]) ? 'Accepted. ' : ''}The textbook answer is <strong>“${esc(q.answers[0])}”</strong>.</p>
+    <h4>Why</h4><p>${esc(q.explain)}</p>${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function renderResults(){
+  const ids = S.order, total = ids.length;
+  const correct = ids.filter(id=>S.results[id]).length;
+  const pct = Math.round(100*correct/total);
+  const passed = pct >= PASS;
+  const per = {};
+  ids.forEach(id=>{ const u=byId[id].unit; per[u]=per[u]||{c:0,t:0}; per[u].t++; if(S.results[id]) per[u].c++; });
+  const missed = ids.filter(id=>!S.results[id]);
+  if (!S.recorded){ history.add({at: Date.now(), label: S.label, right: correct, total, pct}); S.recorded = true; }
+  const weak = Object.keys(UNITS).filter(u=>per[u] && per[u].c<per[u].t)
+    .sort((a,b)=>(per[a].c/per[a].t)-(per[b].c/per[b].t));
+  app.innerHTML = `
+    <div class="tag">${esc(S.label)} · results</div>
+    <div class="result-big ${passed?'pass':'fail'}">${pct}%</div>
+    <div class="score" style="margin-top:12px">
+      <div class="s right"><b>${correct}</b><span>Right</span></div>
+      <div class="s wrong"><b>${total-correct}</b><span>Wrong</span></div>
+      <div class="s"><b>${total}</b><span>Questions</span></div>
+      <div class="s pct"><b class="${passed?'ok':'low'}">${pct}%</b><span>Final score</span></div>
+    </div>
+    <p style="font-size:18px;margin:0"><strong>${correct} of ${total}</strong> correct · Pass mark <strong>${PASS}%</strong> · <strong class="${passed?'pass':'fail'}">${passed?'PASSED':'NOT YET PASSED'}</strong></p>
+    <h3 style="margin-top:22px">Score by unit</h3>
+    <div class="units">${Object.keys(UNITS).filter(u=>per[u]).map(u=>{ const r=per[u].c/per[u].t; const col=r>=.5?'var(--good)':'var(--bad)'; return `<div class="urow"><span>${esc(UNITS[u])}</span><b style="text-align:right">${per[u].c}/${per[u].t}</b><div class="ub"><span style="width:${(100*r).toFixed(0)}%;background:${col}"></span></div></div>`; }).join('')}</div>
+    <h3>Topics to revise</h3>
+    ${weak.length? `<ol class="revise">${weak.map(u=>`<li><a href="summary.html#${u}">${esc(UNITS[u])}</a>: ${per[u].t-per[u].c} missed<br><span class="muted" style="font-size:14px">${ids.filter(id=>byId[id].unit===u && !S.results[id]).map(id=>'Q'+(Q.indexOf(byId[id])+1)+' ('+esc(byId[id].src.split(';')[0])+')').join(' · ')}</span></li>`).join('')}</ol>` : `<p>Nothing missed. Excellent work! 🎉</p>`}
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="retryMissed" ${missed.length?'':'disabled'}>Retry the ${missed.length} I missed (shuffled)</button>
+      <button class="btn" id="retryAll">Retry all ${Q.length} (shuffled)</button>
+    </div>
+    <p class="hint">Question numbers (Q1–Q${Q.length}) refer to the quiz's original order.</p>
+    ${historyHtml()}`;
+  document.getElementById('retryAll').onclick=()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if(missed.length) document.getElementById('retryMissed').onclick=()=>startSession(shuffle(missed),'Missed questions (shuffled)');
+  store.set(Object.assign({}, S, {i: S.order.length}));
+}
+
+document.addEventListener('keydown',e=>{
+  if (/^[1-4]$/.test(e.key)){
+    const b = app.querySelectorAll('.opt:not(:disabled)')[+e.key-1]; if (b){ b.click(); e.preventDefault(); }
+  } else if (e.key==='Enter'){
+    const nx=document.getElementById('next'); if(nx){ nx.click(); e.preventDefault(); return; }
+    const sb=document.getElementById('sub'); if(sb && e.target.id==='fillIn'){ sb.click(); e.preventDefault(); }
+  }
+});
+renderStart();
+</script>
+</body>
+</html>

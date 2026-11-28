@@ -1,0 +1,175 @@
+<!-- ================= MODULE TWO ================= -->
+<div class="module-banner" id="m2"><div class="kicker">Module Two · p. 57</div><h2>Logic Circuits and Physical Properties</h2></div>
+
+<section class="unit" id="m2u1" data-toc="M2 U1 · Physical Properties of Gates" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 1</div><h2>Physical Properties of Logic Gates</h2>
+<div class="meta"><span class="pg">pp. 58–64</span><label class="studied"><input type="checkbox" data-unit="m2u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Real gates are built from transistors, resistors and capacitors, so they have limits. They can take only so many inputs (<strong>fan-in</strong>), drive only so many outputs (<strong>fan-out</strong>), and take time to respond (<strong>propagation delay</strong>). <strong>Tri-state</strong> outputs and <strong>buffers</strong> help many devices share one bus <span class="pg">pp. 59–61</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Fan-in</strong> <span class="pg">p. 59</span>: the number of inputs a gate can accept (a 3-input AND has fan-in 3). Higher fan-in adds delay, power, complexity and noise sensitivity.</li>
+<li><strong>Fan-out</strong> <span class="pg">pp. 59–60</span>:
+  <ul>
+    <li>The maximum number of gate inputs one output can drive without degrading the signal.</li>
+    <li><strong>Fan-out = output current capability ÷ input current requirement.</strong> Example: 8 mA ÷ 1 mA = 8.</li>
+    <li>Exceeding it weakens signals and causes logic errors.</li>
+  </ul></li>
+<li><strong>Propagation delay</strong> <span class="pg">p. 60</span>:
+  <ul>
+    <li>Measured in nanoseconds (ns).</li>
+    <li><strong>tpdHL</strong> is the high-to-low delay; <strong>tpdLH</strong> is the low-to-high delay.</li>
+    <li>Unaccounted delays can latch wrong data in sequential circuits.</li>
+  </ul></li>
+<li><strong>Timing diagrams</strong> <span class="pg">p. 60</span>: show input and output signals over time. They reveal synchronisation issues, <strong>glitches</strong> or race conditions, and flip-flop setup and hold times.</li>
+<li><strong>Tri-state logic</strong> <span class="pg">pp. 60–61</span>:
+  <ul>
+    <li>A third output state, <strong>high-impedance (Hi-Z)</strong>, in addition to HIGH and LOW.</li>
+    <li>It lets many devices share a bus without contention, controlled by an enable or output-enable (OE) signal.</li>
+    <li>Truth table: Enable = 1 → Output = Input; Enable = 0 → Output = Z.</li>
+  </ul></li>
+<li><strong>Buffers</strong> <span class="pg">p. 61</span>:
+  <ul>
+    <li>Output the same logic level as the input, with more current drive.</li>
+    <li><strong>Purpose:</strong> strengthen weak signals, isolate stages, drive large fan-out.</li>
+    <li><strong>Types:</strong> non-inverting, inverting (NOT), tri-state.</li>
+  </ul></li>
+<li><strong>Practical design</strong> <span class="pg">p. 62</span>:
+  <ul>
+    <li>Cascading gates compounds delay.</li>
+    <li>Signal integrity: use buffers, PCB layout and impedance matching.</li>
+    <li>More fan-in and fan-out means more power.</li>
+    <li>Misaligned clocks cause setup and hold violations and metastability.</li>
+  </ul></li>
+</ul>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Fan-in</dt><dd>"Fan-in refers to the number of inputs a logic gate can accept." <span class="pg">p. 59</span></dd></div>
+<div><dt>Fan-out</dt><dd>"Fan-out is the maximum number of gate inputs that the output of a single gate can drive without significant degradation of signal quality" <span class="pg">p. 59</span></dd></div>
+<div><dt>Propagation delay</dt><dd>"Propagation delay is the time taken for a signal to travel from a gate's input to its output." <span class="pg">p. 60</span></dd></div>
+<div><dt>Buffers</dt><dd>"Buffers are logic gates that output the same logic level as the input, but with increased current drive capability." <span class="pg">p. 61</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Define fan-in and fan-out and calculate fan-out; propagation delay (tpdHL, tpdLH); tri-state and the Hi-Z state on shared buses; when to use a buffer <span class="pg">pp. 63–64</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Fan-in is the number of inputs, fan-out the number of inputs an output can drive, and propagation delay the time from input to output change. Timing diagrams show signal changes, tri-state allows shared buses, and buffers improve signal strength <span class="pg">p. 63</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 59–64.</div>
+</section>
+
+<section class="unit" id="m2u2" data-toc="M2 U2 · Combinational Circuits" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 2</div><h2>Combinational Circuit Design</h2>
+<div class="meta"><span class="pg">pp. 65–72</span><label class="studied"><input type="checkbox" data-unit="m2u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>A <strong>combinational circuit</strong>'s output depends only on its present inputs: no memory and no feedback. The key building blocks are multiplexers (many in → one out), demultiplexers (one in → many out), decoders, encoders, adders and subtractors <span class="pg">pp. 66–70</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Features</strong> <span class="pg">p. 66</span>:
+  <ul>
+    <li>Output depends only on the present input.</li>
+    <li>Fast and easily designed.</li>
+    <li>No feedback, time-independent, and can't store any state.</li>
+    <li>Built from logic gates; used for arithmetic and Boolean operations.</li>
+  </ul></li>
+<li><strong>Applications</strong> <span class="pg">p. 67</span>: ALUs, encryption and decryption, data multiplexing, traffic light control.</li>
+<li><strong>Advantages</strong> <span class="pg">p. 67</span>: simplicity, real-time operation, deterministic behaviour.</li>
+<li><strong>Disadvantages</strong> <span class="pg">p. 68</span>: limited functionality (no memory), lack of flexibility, complexity in large designs.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Device</th><th>Structure</th><th>Job</th><th>Uses</th></tr>
+<tr><td>Multiplexer (MUX)</td><td>2ⁿ inputs, n select lines, 1 output</td><td>Routes one chosen input to the output</td><td>Data selection, signal routing, ALUs</td></tr>
+<tr><td>Demultiplexer (DEMUX)</td><td>1 input, n select lines, 2ⁿ outputs</td><td>Sends the input to one chosen output</td><td>Data distribution, memory addressing</td></tr>
+<tr><td>Decoder</td><td>n inputs → up to 2ⁿ outputs</td><td>Activates only one output for each binary code</td><td>Instruction decoding, memory access, digital clocks</td></tr>
+<tr><td>Encoder</td><td>2ⁿ inputs → n outputs</td><td>Turns the active input into binary (the reverse of a decoder)</td><td>Keyboard encoding, priority encoders</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 68–69</span></p>
+<ul>
+<li><strong>Examples</strong> <span class="pg">pp. 68–69</span>:
+  <ul>
+    <li>A 4-to-1 MUX has 4 inputs (I0–I3), 2 select lines (S1, S0) and 1 output. S1S0 = 10 selects I2.</li>
+    <li>A 1-to-4 DEMUX has 1 input, 2 select lines and 4 outputs.</li>
+    <li>A 3-to-8 decoder turns a 3-bit input into one of 8 outputs.</li>
+    <li>An 8-to-3 encoder turns I5 into 101.</li>
+  </ul></li>
+<li><strong>Adders</strong> <span class="pg">p. 70</span>:
+  <ul>
+    <li>A <strong>half adder</strong> adds two bits A and B. Its truth table: 1 + 1 gives Sum 0, Carry 1.</li>
+    <li>A <strong>full adder</strong> adds three bits: A, B and Carry-In (Cin).</li>
+  </ul>
+  <span class="extra">From the truth table (not stated in the text): half-adder Sum = A XOR B, Carry = AB.</span></li>
+<li><strong>Subtractors</strong> <span class="pg">p. 70</span>: a <strong>half subtractor</strong> subtracts one bit from another; a <strong>full subtractor</strong> also takes a borrow input.</li>
+<li><strong>Comparators</strong> <span class="pg">p. 71</span>: "Compare binary values and provide relational outputs".</li>
+<li><strong>Case study</strong> <span class="pg">p. 71</span>: a calculator uses full adders, encoders for input, a MUX to route operations, and a decoder to activate outputs.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</table></div>
+<p class="small">Half adder truth table <span class="pg">p. 70</span></p>
+<p class="note-extra">Textbook slip: the "Tutor-Marked Assignment" on p. 72 is a list of reference books, not questions. Comparators are named in the intro and summary but not explained in the unit.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Multiplexer</dt><dd>"A multiplexer is a digital switch that selects binary information from one of many input lines and directs it to a single output line." <span class="pg">p. 68</span></dd></div>
+<div><dt>Decoder</dt><dd>"A decoder translates binary information from n input lines to a maximum of 2ⁿ unique output lines." <span class="pg">p. 69</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Features of combinational circuits; MUX/DEMUX structure and truth tables; encoder vs decoder; half and full adder; half subtractor <span class="pg">p. 72</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>A MUX routes one of many inputs to one output, and a DEMUX the reverse. Decoders turn binary into one-hot outputs and encoders the reverse. Adders and subtractors do arithmetic <span class="pg">p. 71</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 66–72.</div>
+</section>
+
+<section class="unit" id="m2u3" data-toc="M2 U3 · Programmable Logic Devices" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 3</div><h2>Programmable Logic Devices Overview</h2>
+<div class="meta"><span class="pg">pp. 73–81</span><label class="studied"><input type="checkbox" data-unit="m2u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Instead of wiring fixed gates, <strong>programmable devices</strong> let engineers set the hardware's function with software. This unit covers ROM and RAM, PLAs, PALs and CPLDs, and <strong>FPGAs</strong>, which are large, reprogrammable chips used for prototyping and AI acceleration <span class="pg">pp. 74–79</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>ROM</strong> <span class="pg">p. 74</span>:
+  <ul>
+    <li><strong>Non-volatile:</strong> keeps data without power.</li>
+    <li>Stores firmware for boot loaders and embedded systems.</li>
+    <li><strong>Programmable variants:</strong> PROM, EPROM, EEPROM.</li>
+  </ul></li>
+<li><strong>RAM</strong> <span class="pg">p. 74</span>:
+  <ul>
+    <li><strong>Volatile:</strong> temporary storage while processing.</li>
+    <li><strong>SRAM:</strong> fast, uses flip-flops, used for CPU cache, more expensive.</li>
+    <li><strong>DRAM:</strong> slower, uses capacitors, needs refreshing, used for main memory.</li>
+  </ul></li>
+<li><strong>PLA</strong> <span class="pg">p. 74</span>:
+  <ul>
+    <li>A programmable AND array followed by a programmable OR array.</li>
+    <li>More flexible than ROM for logic because it generates only the required minterms.</li>
+  </ul></li>
+<li><strong>PLDs</strong> <span class="pg">p. 75</span>:
+  <ul>
+    <li><strong>SPLDs</strong> include PAL (Programmable Array Logic) and PLA.</li>
+    <li><strong>CPLDs</strong> put multiple SPLDs on one chip and suit medium-complexity logic.</li>
+    <li>"PALs are easier to program but less flexible than PLAs."</li>
+  </ul></li>
+<li><strong>FPGA</strong> <span class="pg">p. 77</span>:
+  <ul>
+    <li>A large-scale PLD made of configurable logic blocks (<strong>CLBs</strong>), I/O blocks and interconnects.</li>
+    <li><strong>Architecture:</strong> logic blocks, interconnects, I/O blocks, memory elements.</li>
+    <li>Highly flexible, parallel and reprogrammable, which makes it ideal for prototyping.</li>
+  </ul></li>
+<li><strong>Applications</strong> <span class="pg">p. 78</span>: embedded systems (ROM firmware, RAM); DSP filters (FPGA); industrial automation (PLA, CPLD); communication base stations (FPGA).</li>
+<li><strong>Advantages</strong> <span class="pg">p. 78</span>: customisable and reprogrammable, faster time-to-market, lower redesign cost.</li>
+<li><strong>Limitations</strong> <span class="pg">p. 78</span>: costly in large volumes, need special tools and skills, slower than dedicated <strong>ASICs</strong>.</li>
+<li><strong>Trends</strong> <span class="pg">p. 79</span>:
+  <ul>
+    <li>High-level synthesis tools (Xilinx Vivado, Intel Quartus).</li>
+    <li>SoC FPGAs with ARM and GPU cores.</li>
+    <li>Low-power designs for IoT.</li>
+    <li>AI acceleration using DSP blocks.</li>
+  </ul></li>
+</ul>
+<p class="note-extra">Textbook contradiction: the PAL vs PLA table on pp. 76–77 says PAL has programmable AND and OR arrays and is more flexible, while PLA has a fixed OR array and is less flexible. That contradicts the unit's own pp. 74–75, which say a PLA has "a programmable AND array followed by a programmable OR array" and "PALs are easier to program but less flexible than PLAs". <span class="extra">Standard digital-design texts agree with pp. 74–75: a PAL has a programmable AND array and a fixed OR array.</span> The quiz follows pp. 74–75. The worked examples on pp. 75–76 also wrongly say AC' is common to both equations.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>PLDs</dt><dd>"PLDs are general-purpose digital logic devices that can be programmed to perform a wide range of logic functions." <span class="pg">p. 75</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>ROM vs RAM; SRAM vs DRAM; PLA vs ROM; the components of an FPGA; classification of PLDs (SPLD, CPLD); advantages and limitations <span class="pg">pp. 80–81</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>ROM stores permanent data and RAM is temporary. PLAs generate custom logic functions, PLDs (PAL, GAL, CPLD) are programmable logic, and FPGAs are massively flexible reprogrammable hardware <span class="pg">p. 80</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 74–81 · Figures pp. 75–77.</div>
+</section>

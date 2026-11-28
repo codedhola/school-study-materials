@@ -1,0 +1,270 @@
+<!-- ================= MODULE SEVEN ================= -->
+<div class="module-banner" id="m7"><div class="kicker">Module Seven · p. 173</div><h2>Object-Oriented Programming (OOP)</h2></div>
+
+<section class="unit" id="m7u1" data-toc="M7 U1 · Introduction to OOP" data-mod="Module Seven">
+<header><div class="kicker">Module 7 · Unit 1</div><h2>Introduction to Object-Oriented Programming</h2>
+<div class="meta"><span class="pg">pp. 174–178</span><label class="studied"><input type="checkbox" data-unit="m7u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>OOP organises software around <strong>objects</strong> (things with data and behaviours) rather than around step-by-step actions. A phone has data (brand, battery level) and behaviours (call, message). The <strong>class</strong> is the blueprint and the <strong>object</strong> is an instance built from it <span class="pg">pp. 174–175</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>"Six pillars" <span class="pg">pp. 175–176</span></th><th>Meaning</th><th>Book's analogy</th></tr>
+<tr><td><strong>Class</strong></td><td>A blueprint defining data and methods. It stores no actual data itself</td><td>A house blueprint</td></tr>
+<tr><td><strong>Object</strong></td><td>An actual instance with real values. <strong>No memory is allocated until an object is created</strong></td><td>The real house built from the blueprint</td></tr>
+<tr><td><strong>Encapsulation</strong></td><td>Keeping data and the methods that use it together in the object, and restricting direct access (private data, public methods)</td><td>A vending machine</td></tr>
+<tr><td><strong>Abstraction</strong></td><td>Showing only essential features and hiding complex details</td><td>Driving a car without knowing the engine</td></tr>
+<tr><td><strong>Inheritance</strong></td><td>A child (derived) class reuses the attributes and behaviours of a parent (base) class</td><td>A child inherits traits; <code>Dog</code> from <code>Animal</code></td></tr>
+<tr><td><strong>Polymorphism</strong></td><td>"Many forms": one interface, multiple implementations. <strong>Compile-time</strong> = function overloading; <strong>runtime</strong> = method overriding</td><td>"Run" a race, a business or a program</td></tr>
+</table></div>
+<ul>
+<li><strong>OOP vs procedural (ITA)</strong>: procedural focuses on functions and flow, while OOP focuses on objects and classes <span class="pg">p. 177</span>.</li>
+<li>The summary names the four key concepts as <strong>encapsulation, abstraction, inheritance and polymorphism</strong> <span class="pg">p. 177</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Defining the six pillars; compile-time vs runtime polymorphism; how encapsulation secures code; a Student class diagram <span class="pg">pp. 177–178</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>OOP organises code into objects created from classes. Its key concepts are encapsulation, abstraction, inheritance and polymorphism, and it mirrors real life for clarity and flexibility <span class="pg">p. 177</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 175–177.</div>
+</section>
+
+<section class="unit" id="m7u2" data-toc="M7 U2 · Class Declaration" data-mod="Module Seven">
+<header><div class="kicker">Module 7 · Unit 2</div><h2>Classes Declaration</h2>
+<div class="meta"><span class="pg">pp. 179–183</span><label class="studied"><input type="checkbox" data-unit="m7u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A class is a <strong>user-defined data type</strong> that groups data members and member functions, like a cookie mould: each cookie (object) has the same shape but its own ingredients <span class="pg">p. 180</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>class BankAccount {
+private:
+    double balance;                          // hidden
+public:
+    void deposit(double amount) { balance += amount; }
+    double getBalance() { return balance; }
+};                                           // ← semicolon required!</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 181</p>
+<ul>
+<li>Declare with the keyword <code>class</code>. The declaration <strong>ends with a semicolon</strong>, and forgetting it causes a compilation error (ITA) <span class="pg">pp. 180, 182</span>.</li>
+<li><strong>public</strong> members can be accessed from outside the class. <strong>private</strong> members can be accessed only by the class's own functions <span class="pg">p. 181</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Class</dt><dd>"A class is a user-defined data type in C++. It groups data members (variables) and member functions (methods) that operate on the data." <span class="pg">p. 180</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Class syntax and the semicolon; public vs private; a Book class; a Rectangle with private length and width and public area <span class="pg">p. 183</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A class is a blueprint, declared with <code>class</code> and ending with a semicolon. Access specifiers (public, private) control access to its data and methods <span class="pg">p. 182</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 180–183.</div>
+</section>
+
+<section class="unit" id="m7u3" data-toc="M7 U3 · Class Members &amp; Methods" data-mod="Module Seven">
+<header><div class="kicker">Module 7 · Unit 3</div><h2>Class Members and Methods</h2>
+<div class="meta"><span class="pg">pp. 184–188</span><label class="studied"><input type="checkbox" data-unit="m7u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A class has two kinds of members. <strong>Data members</strong> are variables that hold the object's state. <strong>Member functions (methods)</strong> are the actions the object can perform <span class="pg">p. 185</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li>Methods display information, perform calculations, update data and communicate with other parts of the program <span class="pg">p. 185</span>.</li>
+<li>A method can be defined <strong>inside</strong> the class, or <strong>declared inside and defined outside</strong> using the <strong>scope resolution operator <code>::</code></strong>, which keeps the class clean when bodies are long <span class="pg">p. 186</span>:</li>
+</ul>
+<pre><code>class Circle { public: float radius; float area(); };
+float Circle::area() { return 3.14 * radius * radius; }</code></pre>
+<ul>
+<li><strong>Best practices</strong> <span class="pg">p. 186</span>: keep data members private with public access functions; use meaningful names; keep functions short.</li>
+<li>Members are accessed through an object with the <strong>dot operator (.)</strong> (ITA) <span class="pg">p. 187</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The two kinds of members; inside vs outside definitions (<code>::</code>); Car, Employee and Book classes <span class="pg">pp. 187–188</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Data members hold attributes and member functions define behaviour. Public members are accessible outside the class, private ones aren't, and the dot operator accesses members <span class="pg">p. 187</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 185–188.</div>
+</section>
+
+<section class="unit" id="m7u4" data-toc="M7 U4 · Dot Operator" data-mod="Module Seven">
+<header><div class="kicker">Module 7 · Unit 4</div><h2>Dot Operator in C++</h2>
+<div class="meta"><span class="pg">pp. 189–193</span><label class="studied"><input type="checkbox" data-unit="m7u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>The dot operator connects an object to its members: <code>objectName.memberName</code>. It works like a key that opens a car's features: <code>myCar.colour</code>, <code>myCar.startEngine()</code> <span class="pg">pp. 189–190</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>Book b1;
+b1.title = "Learn C++";   // access a data member
+b1.pages = 200;
+b1.displayDetails();      // call a member function</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 191</p>
+<ul>
+<li>Use <code>.</code> with <strong>object variables</strong>. For <strong>pointers</strong>, use the arrow <code>-&gt;</code> <span class="pg">p. 191</span>.</li>
+<li><strong>Private members cannot be accessed directly</strong> with the dot operator. Use public getter/setter functions (ITA) <span class="pg">p. 192</span>.</li>
+<li>Calling <code>show()</code> on object <code>emp1</code>: <code>emp1.show();</code> (ITA) <span class="pg">p. 192</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li><code>.</code> vs <code>-&gt;</code>; whether private members can be accessed; Movie and Laptop classes <span class="pg">pp. 192–193</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The dot operator accesses an object's members, to read or update variables and to call methods <span class="pg">p. 192</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 190–192.</div>
+</section>
+
+<!-- ================= MODULE EIGHT ================= -->
+<div class="module-banner" id="m8"><div class="kicker">Module Eight · p. 194</div><h2>Object-Oriented Programming II</h2></div>
+
+<section class="unit" id="m8u1" data-toc="M8 U1 · Constructors" data-mod="Module Eight">
+<header><div class="kicker">Module 8 · Unit 1</div><h2>Constructors</h2>
+<div class="meta"><span class="pg">pp. 195–200</span><label class="studied"><input type="checkbox" data-unit="m8u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A constructor is a special member function that runs <strong>automatically when an object is created</strong>, setting it up, like the first-time setup on a new phone. You never call it yourself <span class="pg">p. 195</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Rules</strong> <span class="pg">p. 196</span>: it has the <strong>same name as the class</strong>; <strong>no return type, not even void</strong>; it is called automatically on creation.</li>
+<li><strong>Why use them</strong> <span class="pg">p. 196</span>: automatic initialisation, overloading possibilities, cleaner code.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Type <span class="pg">pp. 196–198</span></th><th>Signature</th><th>Use</th></tr>
+<tr><td>Default</td><td><code>Student()</code></td><td>No parameters; sets default values</td></tr>
+<tr><td>Parameterised</td><td><code>Student(string n, int a)</code></td><td>Objects with specific values: <code>Student s1("Alice", 19);</code></td></tr>
+<tr><td>Copy</td><td><code>Student(const Student &amp;s)</code></td><td>Initialises a new object by copying another</td></tr>
+</table></div>
+<ul>
+<li><strong>Constructor overloading</strong> <span class="pg">p. 198</span>: several constructors with different parameter lists, e.g. <code>Book()</code> sets "Untitled" and 0 pages, while <code>Book(string t, int p)</code> takes values.</li>
+<li><strong>Why no return type? (ITA)</strong> "they are called for setup, not computation" <span class="pg">p. 199</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Constructor</dt><dd>"A constructor is a special member function that is automatically called whenever an object of a class is created." <span class="pg">p. 195</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Constructor rules; the three types; overloading; BankAccount with default (balance 0) and parameterised constructors <span class="pg">p. 200</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Constructors initialise objects automatically. They share the class name and have no return type. C++ supports default, parameterised and copy constructors, and they can be overloaded <span class="pg">p. 199</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 196–200.</div>
+</section>
+
+<section class="unit" id="m8u2" data-toc="M8 U2 · Destructors" data-mod="Module Eight">
+<header><div class="kicker">Module 8 · Unit 2</div><h2>Destructors</h2>
+<div class="meta"><span class="pg">pp. 201–205</span><label class="studied"><input type="checkbox" data-unit="m8u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A destructor runs <strong>automatically when an object is destroyed</strong> and cleans up (frees memory, closes files), like cleaning up after a party. Without cleanup you get <strong>memory leaks</strong> <span class="pg">p. 201</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Property <span class="pg">p. 203</span></th><th>Destructor</th></tr>
+<tr><td>Name</td><td>Same as the class, prefixed with a tilde <code>~</code>: <code>~Book()</code></td></tr>
+<tr><td>Return type</td><td>None (not even void)</td></tr>
+<tr><td>Parameters</td><td>None</td></tr>
+<tr><td>Overloading</td><td><strong>Not allowed</strong></td></tr>
+<tr><td>Called automatically</td><td>Yes, when the object is destroyed</td></tr>
+</table></div>
+<ul>
+<li><strong>When it is called</strong> <span class="pg">p. 204</span>: at the end of the program for global objects; when a local object goes out of scope; when an object is <code>delete</code>d.</li>
+<li><strong>Purpose</strong> <span class="pg">p. 203</span>: free dynamic memory (from <code>new</code>); close files or connections; clean up temporary data; prevent memory leaks.</li>
+<li>If you don't write one, C++ provides a default destructor, "but it might not free dynamic memory if you allocated it with new" (ITA) <span class="pg">p. 204</span>.</li>
+<li><code>Book myBook;</code> prints "Book object created." then "Book object destroyed." <span class="pg">p. 202</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Destructor syntax (<code>~</code>); why it can't be overloaded; when it is called; constructor vs destructor; a Logger or FileManager class <span class="pg">p. 205</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Destructors clean up when an object is destroyed. They have the class name with <code>~</code>, take no parameters and can't be overloaded <span class="pg">pp. 204–205</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 202–205.</div>
+</section>
+
+<section class="unit" id="m8u3" data-toc="M8 U3 · Friend Functions" data-mod="Module Eight">
+<header><div class="kicker">Module 8 · Unit 3</div><h2>Friend Functions</h2>
+<div class="meta"><span class="pg">pp. 206–211</span><label class="studied"><input type="checkbox" data-unit="m8u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A friend function is <strong>not a member</strong> of the class but is allowed to access its <strong>private and protected</strong> members, like a trusted guest allowed into locked rooms <span class="pg">p. 206</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>class Box {
+private: int length;
+public:  Box() { length = 0; }
+         friend void printLength(Box b);   // declared inside with 'friend'
+};
+void printLength(Box b) { cout &lt;&lt; b.length; }   // defined outside, like a normal function</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 207–208</p>
+<ul>
+<li><strong>Why use one</strong> <span class="pg">p. 207</span>: to operate on <strong>two classes at once</strong>; for <strong>operator overloading</strong> (+, &lt;&lt;, &gt;&gt;); as a "trusted helper".</li>
+<li><strong>Two classes</strong> <span class="pg">pp. 208–209</span>: a forward declaration <code>class B;</code>, then <code>friend void display(A, B);</code> inside both classes.</li>
+<li><strong>Features</strong> <span class="pg">p. 209</span>: keyword <code>friend</code>; declared inside and defined outside; can access private members; is <strong>not</strong> a member; <strong>can</strong> be overloaded; usually takes objects as arguments.</li>
+<li>One function <strong>can be a friend to multiple classes</strong> (ITA) <span class="pg">p. 210</span>.</li>
+<li><strong>Best practice</strong>: use them sparingly, because they bend encapsulation <span class="pg">p. 209</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Friend function</dt><dd>"A friend function is a function that is not a member of a class but still has access to the class's private and protected members." <span class="pg">p. 207</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Friend vs member function; syntax; why to use them carefully; a Rectangle area friend; Student and Teacher with one friend <span class="pg">p. 211</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A friend function is not part of the class but can access its private data. It is declared inside with <code>friend</code> and defined outside, and it helps with operator overloading and inter-class work <span class="pg">p. 210</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 207–211.</div>
+</section>
+
+<section class="unit" id="m8u4" data-toc="M8 U4 · Array of Objects" data-mod="Module Eight">
+<header><div class="kicker">Module 8 · Unit 4</div><h2>Array of Objects</h2>
+<div class="meta"><span class="pg">pp. 212–217</span><label class="studied"><input type="checkbox" data-unit="m8u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Just as an array holds many ints, an array of objects holds many objects of the same class, such as a list of students. Each one is reached by index and keeps its own data <span class="pg">pp. 212–213</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>Student students[3];                 // ClassName objectArray[size];
+for (int i = 0; i &lt; 3; i++) students[i].inputData();
+for (int i = 0; i &lt; 3; i++) students[i].displayData();</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 213–214</p>
+<ul>
+<li><strong>Why use them</strong> <span class="pg">p. 213</span>: to manage many similar objects, use loops for all of them, and reduce repetition.</li>
+<li>Declaring 5 Book objects: <code>Book books[5];</code>. The second student's name is <code>students[1].name</code> (ITA) <span class="pg">p. 215</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 215</span>: use loops; use constructors to initialise; check array bounds; organise logic into functions.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Declaring and accessing object arrays; 4 Books; 5 Employees showing salaries above 50,000 <span class="pg">p. 216</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>An array of objects holds multiple objects of one class, accessed by index and usually processed with loops <span class="pg">p. 216</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 213–216.</div>
+</section>
+
+<!-- ================= MODULE NINE ================= -->
+<div class="module-banner" id="m9"><div class="kicker">Module Nine · p. 218</div><h2>Function and Operator Overloading</h2></div>
+
+<section class="unit" id="m9u1" data-toc="M9 U1 · Function Overloading" data-mod="Module Nine">
+<header><div class="kicker">Module 9 · Unit 1</div><h2>Function Overloading</h2>
+<div class="meta"><span class="pg">pp. 219–223</span><label class="studied"><input type="checkbox" data-unit="m9u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Function overloading means several functions share <strong>one name</strong> but have <strong>different parameter lists</strong>, just as "play" means different things in different contexts. The compiler picks the right one from the <strong>function signature</strong> <span class="pg">pp. 219–220</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li>Overloaded versions must differ in the <strong>number, type or order</strong> of parameters <span class="pg">p. 220</span>.</li>
+<li><strong>They cannot differ only by return type</strong>: <code>int show(); double show();</code> is <strong>invalid</strong> <span class="pg">pp. 220–221</span>.</li>
+<li>Valid: <code>void print(int i); void print(double d); void print(string s);</code> <span class="pg">p. 221</span>.</li>
+<li><strong>Benefits</strong> <span class="pg">p. 220</span>: cleaner code, readability, fewer names to remember. It also works inside classes, e.g. <code>Printer::display(int)</code> and <code>display(string)</code> <span class="pg">p. 221</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Function overloading</dt><dd>"a feature in C++ that allows multiple functions to have the same name but with different: Number of parameters; Types of parameters; Order of parameters" <span class="pg">p. 220</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Valid vs invalid overloads (return type only); overloaded <code>multiply()</code>; an <code>area()</code> for circle, rectangle and triangle <span class="pg">p. 223</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Function overloading uses one name for different tasks. The versions must differ by parameters, not return type <span class="pg">p. 222</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 220–223.</div>
+</section>
+
+<section class="unit" id="m9u2" data-toc="M9 U2 · Operator Overloading" data-mod="Module Nine">
+<header><div class="kicker">Module 9 · Unit 2</div><h2>Operator Overloading</h2>
+<div class="meta"><span class="pg">pp. 224–228</span><label class="studied"><input type="checkbox" data-unit="m9u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Operator overloading gives operators like <code>+</code> or <code>==</code> a meaning for <strong>your own classes</strong>, so that, for example, <code>p1 + p2</code> adds two Points. Your objects then behave like built-in types <span class="pg">pp. 224–225</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>class Point {
+public:
+    int x, y;
+    Point(int a, int b) { x = a; y = b; }
+    Point operator+(Point p) { return Point(x + p.x, y + p.y); }   // keyword 'operator'
+};</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 225</p>
+<ul>
+<li><strong>Syntax</strong>: the keyword <code>operator</code> followed by the symbol <span class="pg">p. 225</span>.</li>
+<li><strong>Can be overloaded</strong> <span class="pg">p. 226</span>: arithmetic, relational, assignment (<code>= += -=</code>), unary (<code>++ --</code>), and others such as <code>[] () -&gt; new delete</code>.</li>
+<li><strong>Cannot be overloaded</strong> <span class="pg">p. 226</span>: <strong><code>::</code>, <code>.</code>, <code>.*</code>, <code>sizeof</code>, <code>typeid</code></strong>. These are "tied to core syntax and behaviour of the language" (ITA) <span class="pg">p. 226</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 226</span>: use member or friend functions; keep operations logical (don't make <code>+</code> subtract); stay consistent with built-in behaviour.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Which operators can't be overloaded; overloading <code>+</code> for Distance, Time or Complex; <code>==</code>/<code>!=</code> for Money <span class="pg">pp. 227–228</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Operator overloading gives new meanings to operators for user-defined types. Use it when it improves clarity and keeps expected behaviour <span class="pg">p. 227</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 225–228.</div>
+</section>
+
+<section class="unit" id="m9u3" data-toc="M9 U3 · Exception Handling" data-mod="Module Nine">
+<header><div class="kicker">Module 9 · Unit 3</div><h2>Exception Handling</h2>
+<div class="meta"><span class="pg">pp. 229–234</span><label class="studied"><input type="checkbox" data-unit="m9u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An exception is a <strong>runtime error</strong> that interrupts the normal flow, such as dividing by zero or opening a missing file. Instead of crashing, C++ lets you <strong>try</strong> risky code, <strong>throw</strong> when something goes wrong, and <strong>catch</strong> and handle it. The book compares it to a fire alarm: the room is <em>try</em>, raising the alarm is <em>throw</em>, and the fire service is <em>catch</em> <span class="pg">pp. 229–230</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>try {
+    if (b == 0) throw "Cannot divide by zero!";
+    cout &lt;&lt; a / b;
+} catch (const char* msg) {
+    cout &lt;&lt; "Error: " &lt;&lt; msg &lt;&lt; endl;
+} catch (...) {                         // catch-all
+    cout &lt;&lt; "Unknown error occurred!";
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 231–232</p>
+<ul>
+<li><strong>Examples of exceptions</strong> <span class="pg">p. 230</span>: dividing by zero, an invalid array index, a missing file, letters entered instead of numbers.</li>
+<li><strong>You can throw different types</strong> <span class="pg">p. 231</span>: <code>throw 404;</code>, <code>throw "Invalid access!";</code>, <code>throw runtime_error("File not found");</code>.</li>
+<li>The catch type must <strong>match</strong> the thrown type. Use multiple catch blocks, or <code>catch (...)</code> for anything <span class="pg">p. 232</span>.</li>
+<li>If <strong>no catch matches</strong>, "The program terminates" (ITA) <span class="pg">p. 233</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 232</span>: use exceptions only for serious or unexpected errors; clean up resources; don't use them for normal flow; prefer specific catches; keep try blocks short.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Exception</dt><dd>"An exception is an event that occurs during program execution and disrupts the normal flow of instructions." <span class="pg">p. 230</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The roles of try, throw and catch; an uncaught exception; specific vs generic catch; a division-by-zero program; a missing file <span class="pg">pp. 233–234</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Exceptions are runtime errors handled with try, throw and catch. Match the catch type to the thrown type. Good handling means a better user experience and safer applications <span class="pg">p. 233</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 230–234.</div>
+</section>

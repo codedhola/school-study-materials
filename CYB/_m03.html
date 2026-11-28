@@ -1,0 +1,85 @@
+<!-- ================= MODULE FIVE ================= -->
+<div class="module-banner" id="m5"><div class="kicker">Module Five · p. 85</div><h2>Incidence Management</h2></div>
+
+<section class="unit" id="m5u1" data-toc="M5 U1 · Incidence Discovery" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 1</div><h2>Incidence Discovery</h2>
+<div class="meta"><span class="pg">pp. 86–93</span><label class="studied"><input type="checkbox" data-unit="m5u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An <strong>incident</strong> is anything that disrupts IT services and business continuity. You discover incidents through <strong>people</strong> (trained staff who report problems), <strong>technology</strong> and <strong>detection tools</strong> that watch the network (IDS/IPS) and individual computers (HIDS) <span class="pg">pp. 87–91</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Incident management</strong> <span class="pg">p. 87</span>:
+  <ul>
+    <li>It manages disruptions and restores services within agreed <strong>SLAs</strong> (service level agreements).</li>
+    <li>It runs from a user reporting an issue to the service desk resolving it.</li>
+    <li><strong>Stages:</strong> collect information (self-service forms) → <strong>categorise and prioritise</strong> → diagnose → resolve, with SLA alerts and escalations.</li>
+  </ul></li>
+<li><strong>Categories of incidents (ITA)</strong> <span class="pg">p. 92</span>: brand abuse; data loss or theft; inappropriate usage and fraud; unauthorised access; denial of service; malicious code attack. Incidents can belong to more than one category.</li>
+<li><strong>Methods to detect incidents</strong> <span class="pg">p. 89</span>:
+  <ul>
+    <li>People are the weakest link but also the best detectors, so turn them into a "<strong>human firewall</strong>".</li>
+    <li>Give staff three ways to report: a phone number for emergencies, an email address for informal reports, and a web form for formal reports.</li>
+  </ul></li>
+<li><strong>Endpoint protection</strong> <span class="pg">p. 89</span>: an endpoint is any device connected to the network (laptop, smartphone), and each one is a potential entry point.</li>
+<li><strong>Network perspective</strong> <span class="pg">p. 90</span>: an IPS such as a <strong>Snort</strong> network IDS sensor on the internet uplink, plus existing logs (server access logs, operational logs, firewall logs) to spot unusual traffic.</li>
+<li><strong>Host perspective</strong> <span class="pg">p. 91</span>:
+  <ul>
+    <li>Antivirus alone isn't enough against <strong>polymorphic</strong> malware, which changes with the host's behaviour and defeats static signatures. Use advanced endpoint protection, but still keep antivirus.</li>
+    <li><strong>HIDS features:</strong> local monitoring; signature and anomaly detection; log analysis; <strong>file integrity monitoring</strong>; alerting and reporting; response capabilities.</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th></th><th>IDS (Intrusion Detection System)</th><th>IPS (Intrusion Prevention System)</th></tr>
+<tr><td>Does</td><td>Monitors traffic and <strong>detects and alerts</strong> on possible intrusions</td><td>Detects and then <strong>stops</strong> incidents by dropping packets or terminating sessions</td></tr>
+<tr><td>Nature (ITA, p. 92)</td><td>"a passive monitoring system"</td><td>"an active control system"</td></tr>
+</table></div>
+<p>IDS and IPS are built into <strong>next-generation firewalls (NGFW)</strong>. A <strong>HIDS</strong> watches a single host (system calls, file access, processes), while a <strong>NIDS</strong> watches network traffic <span class="pg">pp. 90–91</span>.</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>IT incident</dt><dd>"An IT incident is any disruption to an organisation's IT services that affects anything from a single user or the entire business." <span class="pg">p. 87</span></dd></div>
+<div><dt>Incident management</dt><dd>"Incident management is the process of managing IT service disruptions and restoring services within the agreed service level agreements (SLAs)." <span class="pg">p. 87</span></dd></div>
+<div><dt>Host-based intrusion detection system (HIDS)</dt><dd>"a security tool that monitors and analyses the activity of a single computer or server to detect malicious activity." <span class="pg">p. 91</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>IDS vs IPS; HIDS and its features; five common incident types; incident management and SLAs; examples of IDSs (e.g., Snort) <span class="pg">p. 93</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>This unit covered incident definitions, detecting and identifying incidents, incident categories, detection methods, technology, endpoint protection, and network- and host-based detection tools <span class="pg">p. 92</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 87–93 · Figures pp. 88, 91.</div>
+</section>
+
+<section class="unit" id="m5u2" data-toc="M5 U2 · Incident Management Cycle" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 2</div><h2>Incident Management Cycle</h2>
+<div class="meta"><span class="pg">pp. 94–103</span><label class="studied"><input type="checkbox" data-unit="m5u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>The <strong>incident response lifecycle</strong> has four phases: get ready, spot and study the attack, contain it, remove it and recover, then learn lessons. Response teams (CERT/CSIRT) work by the model <strong>protect, detect, respond</strong> <span class="pg">pp. 95–101</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="flow"><span>1. Preparation</span><i>→</i><span>2. Detection &amp; Analysis</span><i>→</i><span>3. Containment, Eradication &amp; Recovery</span><i>→</i><span>4. Post-Incident Activity</span></div>
+<div class="tbl wide"><table>
+<tr><th>Phase</th><th>What happens</th></tr>
+<tr><td><strong>1. Preparation</strong> <span class="pg">pp. 95–96</span></td><td>A formal <strong>risk assessment</strong> finds your risk appetite; you develop an <strong>Incident Response Plan (IRP)</strong> following <strong>NIST</strong> guidelines; build resilient IT infrastructure; run team exercises; review the IRP periodically</td></tr>
+<tr><td><strong>2. Detection and Analysis</strong> <span class="pg">pp. 96–97</span></td><td>Alerts and monitoring; cyber threat intelligence (CTI); a cyber compromise assessment; gathering and prioritising information; forensic preservation. Example: in the <strong>Target</strong> attack, hackers had access for months before detection</td></tr>
+<tr><td><strong>3. Containment, Eradication and Recovery</strong> <span class="pg">pp. 97–98</span></td><td>Identify the incident type, contain and remove threats, restore systems (with planned downtime). Often the first phase poorly prepared firms act on</td></tr>
+<tr><td><strong>4. Post-Incident Activity</strong> <span class="pg">p. 98</span></td><td>Lessons learned: How did it occur? How can recurrence be prevented? What can be strengthened? How can monitoring improve? How can containment be streamlined? Has the business been affected?</td></tr>
+</table></div>
+<ul>
+<li>74% of companies say best practices for incident prevention are their top cybersecurity priority <span class="pg">p. 95</span>.</li>
+<li><strong>CERT</strong> <span class="pg">pp. 98–99</span>:
+  <ul>
+    <li>A group of security experts responsible for protection against, detection of and response to incidents.</li>
+    <li>The first, <strong>CERT/CC</strong>, was formed in <strong>late 1988 at Carnegie Mellon University</strong>, Pittsburgh.</li>
+    <li>Other names for such teams: <strong>CSIRT</strong>, <strong>IRT</strong>.</li>
+  </ul></li>
+<li><strong>Protect, detect, respond</strong> (the universal model) <span class="pg">pp. 99–101</span>:
+  <ul>
+    <li><strong>Protect:</strong> proactive measures such as an IR plan, risk assessments, asset inventory, vulnerability scanning and IDS, awareness training, patch management and playbooks.</li>
+    <li><strong>Detect:</strong> defensive architecture (routers, firewalls, IDS/IPS, a <strong>SOC</strong>). Baseline the network: what normal traffic, protocols and devices look like, using a Software Asset Management (SAM) programme.</li>
+    <li><strong>Respond:</strong> receive the report, analyse it, set a strategy to regain control, then recover. NIST's terms are "<strong>contain, eradicate and recover</strong>".</li>
+  </ul></li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Incident response</dt><dd>"Incident response in cybersecurity is a structured process that organisations follow to detect, analyse, contain, and recover from cyberattacks or security breaches." <span class="pg">p. 95</span></dd></div>
+<div><dt>CERT</dt><dd>"A Computer Emergency Response Team (CERT) is a group of information security experts responsible for the protection against, detection of and response to an organisation's cybersecurity incidents." <span class="pg">p. 98</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The four lifecycle phases in order; protect, detect, respond; the role of a CERT; five post-incident questions (TMA) <span class="pg">pp. 102–103</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The incident response lifecycle runs through preparation, detection and analysis, containment, eradication and recovery, and post-incident activity <span class="pg">p. 102</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 95–103.</div>
+</section>

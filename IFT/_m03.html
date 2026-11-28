@@ -1,0 +1,179 @@
+<!-- ================= MODULE THREE ================= -->
+<div class="module-banner" id="m3"><div class="kicker">Module Three · p. 82</div><h2>Sequential Circuit Design</h2></div>
+
+<section class="unit" id="m3u1" data-toc="M3 U1 · Sequential Circuit Basics" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 1</div><h2>Sequential Circuit Basics</h2>
+<div class="meta"><span class="pg">pp. 83–99</span><label class="studied"><input type="checkbox" data-unit="m3u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>A <strong>sequential circuit</strong>'s output depends on its present inputs <em>and</em> on what happened before, so it needs memory. Latches and flip-flops store bits, and a <strong>clock</strong> tells everything when to change. Counters, registers and state machines are all sequential <span class="pg">pp. 84–97</span>.</p>
+<h3>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>Combinational</th><th>Sequential</th></tr>
+<tr><td>Output depends only on the current input</td><td>Output depends on the current input and the current state (previous output)</td></tr>
+<tr><td>No memory element needed; no feedback</td><td>Memory element needed to save the feedback state</td></tr>
+<tr><td>No clock; time-independent</td><td>Needs a clock; triggered</td></tr>
+<tr><td>Built from logic gates; faster</td><td>Built from flip-flops; slower</td></tr>
+<tr><td>Easier to design</td><td>Harder to design</td></tr>
+<tr><td>Uses: ALU, MUX/DEMUX, comparators, encoders/decoders</td><td>Uses: memory, counters, shift registers, traffic lights, FSMs</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 84–85</span> · Digital watch: combinational circuits calculate the time, and sequential circuits tick and store it <span class="pg">p. 84</span>.</p>
+<ul>
+<li><strong>Latches vs flip-flops</strong> <span class="pg">p. 86</span>:
+  <ul>
+    <li><strong>Latches</strong> store 1 bit and are <strong>level-triggered</strong> (respond while enable is active). Examples: SR, D. They are more sensitive to noise.</li>
+    <li><strong>Flip-flops</strong> are <strong>edge-triggered</strong> (capture data only on a rising or falling clock edge) and are preferred in synchronous designs.</li>
+  </ul></li>
+<li><strong>Clocks</strong> <span class="pg">p. 87</span>:
+  <ul>
+    <li>A periodic square wave with rising and falling edges.</li>
+    <li><strong>Synchronous systems</strong> use one global clock and are easier to design.</li>
+    <li><strong>Asynchronous systems</strong> have no global clock; they are faster and more power-efficient but harder to manage.</li>
+  </ul></li>
+<li><strong>Flip-flop basics</strong> <span class="pg">p. 87</span>: it can be built from four NAND or four NOR gates, has two opposite outputs (Q and Q'), and is also called a <strong>bistable multivibrator</strong>.</li>
+<li><strong>Preset (PR) and clear (CLR)</strong> <span class="pg">pp. 88–91</span>: they set the initial state at power-on. PR = CLR = 1 means normal operation; PR = 0 sets Q = 1; CLR = 0 resets; PR = CLR = 0 is invalid.</li>
+<li><strong>Race-around condition</strong> <span class="pg">p. 91</span>: in a JK flip-flop with J = K = 1 held high, the output keeps toggling.</li>
+<li><strong>Converting flip-flops</strong> <span class="pg">p. 93</span>:
+  <ol>
+    <li>Draw the truth table of the required flip-flop.</li>
+    <li>Write the sub-flip-flop inputs from the excitation table.</li>
+    <li>Use K-maps to get the excitation functions.</li>
+    <li>Draw the logic diagram.</li>
+  </ol></li>
+<li><strong>Applications</strong> <span class="pg">pp. 95–96</span>: counters, frequency dividers, shift and storage registers, switch bounce elimination, data storage and transfer, memory.</li>
+<li><strong>Why D is popular</strong> <span class="pg">p. 96</span>: a single input that avoids invalid conditions.</li>
+<li><strong>Timing</strong> <span class="pg">pp. 96–97</span>:
+  <ul>
+    <li><strong>Setup time:</strong> the input must be stable before the clock edge.</li>
+    <li><strong>Hold time:</strong> it must stay stable after the edge.</li>
+    <li><strong>Clock skew:</strong> the clock arrives at different flip-flops at different times.</li>
+    <li>Violations cause <strong>metastability</strong>.</li>
+  </ul></li>
+<li><strong>Design steps</strong> <span class="pg">p. 97</span>: define the behaviour → state diagram or table → choose the flip-flop → derive next-state and output logic → implement. Example: a 101 detector with three states.</li>
+<li><strong>Mealy vs Moore</strong> <span class="pg">p. 98</span>: in a Mealy machine the output depends on state <em>and</em> input; in a Moore machine it depends only on state.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Flip-flop</th><th>Behaviour</th><th>Characteristic equation</th></tr>
+<tr><td>SR</td><td>S = 1 sets; R = 1 resets; S = R = 1 is invalid</td><td>Q<sub>N+1</sub> = Q<sub>N</sub>R' + SR'</td></tr>
+<tr><td>JK</td><td>Like SR, but J = K = 1 toggles</td><td>Q<sub>N+1</sub> = JQ'<sub>N</sub> + K'Q<sub>N</sub></td></tr>
+<tr><td>D</td><td>Q takes the value of D on the clock edge</td><td>Q<sub>N+1</sub> = D <span class="extra">equation left blank in the textbook; standard result</span></td></tr>
+<tr><td>T</td><td>T = 0 holds; T = 1 toggles</td><td>Q<sub>N+1</sub> = Q'<sub>N</sub>T + Q<sub>N</sub>T' = Q<sub>N</sub> XOR T</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 89–93</span></p>
+<div class="tbl"><table>
+<tr><th>Q<sub>N</sub>→Q<sub>N+1</sub></th><th>S</th><th>R</th><th>J</th><th>K</th><th>D</th><th>T</th></tr>
+<tr><td>0 → 0</td><td>0</td><td>X</td><td>0</td><td>X</td><td>0</td><td>0</td></tr>
+<tr><td>0 → 1</td><td>1</td><td>0</td><td>1</td><td>X</td><td>1</td><td>1</td></tr>
+<tr><td>1 → 0</td><td>0</td><td>1</td><td>X</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1 → 1</td><td>X</td><td>0</td><td>X</td><td>0</td><td>1</td><td>0</td></tr>
+</table></div>
+<p class="small">Excitation table (figure) <span class="pg">p. 93</span></p>
+<p class="note-extra">Textbook slips: the D flip-flop case descriptions on pp. 91–92 mix up "active" and "inactive" for PR and CLR, and the second conversion table on p. 95 ("SR to D") is headed "SR to JK". "Storage Resistor" on p. 95 should read "storage register".</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Flip-flop</dt><dd>"The flip-flop is a circuit that maintains a state until directed by input to change the state." <span class="pg">p. 87</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Combinational vs sequential; latches vs flip-flops; SR, JK, D and T behaviour and equations; the excitation table; setup and hold time; synchronous vs asynchronous; design steps <span class="pg">pp. 98–99</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Sequential logic stores and processes data over time. Flip-flops and latches retain state, clocks coordinate changes, and setup, hold and skew are critical. They are used in registers, counters and FSMs <span class="pg">p. 98</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 84–99 · Flip-flop circuit and truth table figures pp. 88–95.</div>
+</section>
+
+<section class="unit" id="m3u2" data-toc="M3 U2 · Flip-Flops and Timing" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 2</div><h2>Flip-Flops and Timing Diagrams</h2>
+<div class="meta"><span class="pg">pp. 100–105</span><label class="studied"><input type="checkbox" data-unit="m3u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Flip-flops are <strong>bistable</strong>: they sit in one of two states and store one bit. This unit covers how each type behaves, the timing rules they need (setup, hold, delay, skew), how to read timing diagrams, and problems such as <strong>metastability</strong> and switch bounce <span class="pg">pp. 101–104</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Bistable and edge-triggered</strong> <span class="pg">p. 101</span>: a flip-flop holds 0 or 1 until changed and changes only on clock transitions, unlike level-sensitive latches. Flip-flops can be positive or negative edge-triggered <span class="pg">p. 102</span>.</li>
+<li><strong>Types</strong> <span class="pg">p. 101</span>:
+  <ul>
+    <li><strong>SR:</strong> S = 1, R = 0 sets; S = 0, R = 1 resets; S = R = 1 is invalid.</li>
+    <li><strong>D (Data or Delay):</strong> removes the invalid state; Q = D on the edge.</li>
+    <li><strong>JK:</strong> a modified SR with no invalid state. J = 1, K = 0 sets; J = 0, K = 1 resets; J = K = 1 toggles.</li>
+    <li><strong>T:</strong> a JK with J and K tied together. T = 1 toggles; T = 0 holds.</li>
+  </ul></li>
+<li><strong>Timing parameters</strong> <span class="pg">p. 102</span>:
+  <ul>
+    <li><strong>Setup time (Tsetup):</strong> the minimum stable time <em>before</em> the edge.</li>
+    <li><strong>Hold time (Thold):</strong> the minimum stable time <em>after</em> the edge.</li>
+    <li><strong>Propagation delay (tPD):</strong> from the triggering edge to the output change.</li>
+    <li><strong>Clock skew:</strong> the difference in the clock's arrival time at different components.</li>
+  </ul></li>
+<li><strong>Timing diagrams</strong> <span class="pg">pp. 102–103</span>: time on the horizontal axis. A D output follows D on the edge; a T output toggles on each pulse when T = 1; a JK output toggles or holds.</li>
+<li><strong>Applications</strong> <span class="pg">p. 103</span>:
+  <ul>
+    <li><strong>Data storage:</strong> D flip-flops in registers and pipelines.</li>
+    <li><strong>Frequency division:</strong> T flip-flops <strong>divide the clock by two</strong>.</li>
+    <li><strong>Edge detection.</strong></li>
+  </ul></li>
+<li><strong>FSMs</strong> <span class="pg">p. 103</span>: flip-flops remember the present state, and transition logic picks the next state.</li>
+<li><strong>Metastability</strong> <span class="pg">pp. 103–104</span>: an uncertain output caused by setup or hold violations, reduced with <strong>synchronizer</strong> flip-flops.</li>
+<li><strong>Debouncing</strong> <span class="pg">pp. 103–104</span>: mechanical switches bounce, and flip-flop debounce circuits filter out the bounces.</li>
+</ul>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Flip-flop (bistable)</dt><dd>"A flip-flop is a bistable device that can hold a logic state (0 or 1) until changed by a control input." <span class="pg">p. 101</span></dd></div>
+<div><dt>Clock skew</dt><dd>"The difference in arrival time of the clock signal at different components." <span class="pg">p. 102</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>JK behaviour; setup vs hold time; reading a timing diagram; metastability and its prevention; T flip-flop as a divide-by-2 <span class="pg">p. 105</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Flip-flops store binary states and are edge-triggered. The types are SR, D, JK and T. Key timing parameters are setup, hold, propagation delay and clock skew, and timing diagrams show how signals relate <span class="pg">p. 104</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 101–105.</div>
+</section>
+
+<section class="unit" id="m3u3" data-toc="M3 U3 · Sequential Design and Analysis" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 3</div><h2>Sequential Circuit Design and Analysis</h2>
+<div class="meta"><span class="pg">pp. 106–111</span><label class="studied"><input type="checkbox" data-unit="m3u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>To design a sequential circuit, you describe its <strong>states</strong> (as a diagram or table), give each state a binary code, pick flip-flops and simplify the logic. Typical products are sequence detectors and counters <span class="pg">pp. 107–109</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Moore vs Mealy</strong> <span class="pg">p. 107</span>:
+  <ul>
+    <li><strong>Moore:</strong> output depends only on the current state. Tends to have more states but simpler output logic.</li>
+    <li><strong>Mealy:</strong> output depends on the current state and current input. More compact but can have glitch-prone outputs.</li>
+  </ul></li>
+<li><strong>State diagram vs state table</strong> <span class="pg">p. 107</span>:
+  <ul>
+    <li><strong>Diagram:</strong> circles for states, arrows for transitions. Gives a visual overview.</li>
+    <li><strong>Table:</strong> lists present state, inputs, next state and outputs. Better for implementation and simulation.</li>
+  </ul></li>
+<li><strong>Design procedure</strong> <span class="pg">pp. 107–108</span>:
+  <ol>
+    <li>Understand the requirements.</li>
+    <li>Draw the state diagram.</li>
+    <li>Construct the state table.</li>
+    <li>Assign states.</li>
+    <li>Select flip-flops (D, JK or T).</li>
+    <li>Derive the excitation table.</li>
+    <li>Simplify the logic (K-maps).</li>
+    <li>Implement and simulate.</li>
+  </ol></li>
+<li><strong>State reduction and assignment</strong> <span class="pg">p. 108</span>:
+  <ul>
+    <li><strong>Reduction</strong> merges equivalent states, so fewer flip-flops and gates are needed.</li>
+    <li><strong>Assignment</strong> gives each state a unique binary code. <strong>Gray codes</strong> are often used to minimise transitions.</li>
+  </ul></li>
+<li><strong>Sequence detectors</strong> <span class="pg">p. 108</span>: detect a pattern such as "1011" in a bit stream, with overlapping or non-overlapping detection. Uses: digital locks, protocol recognition, intrusion detection.</li>
+<li><strong>Debugging</strong> <span class="pg">p. 109</span>:
+  <ul>
+    <li><strong>Techniques:</strong> simulation (Logisim, Quartus, Vivado), test benching, waveform analysis.</li>
+    <li><strong>Common issues:</strong> race conditions from poor state assignment, glitches from asynchronous inputs, incorrect clocking.</li>
+    <li>Race conditions are prevented by proper state assignment and avoiding simultaneous state changes.</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Counter</th><th>How it works</th></tr>
+<tr><td>Asynchronous (ripple)</td><td>Flip-flops trigger one another in turn; slower and prone to timing errors</td></tr>
+<tr><td>Synchronous</td><td>All flip-flops share a common clock; faster and more reliable</td></tr>
+<tr><td>Up/Down</td><td>Counts up or down</td></tr>
+<tr><td>Ring</td><td>A circular shift register with one hot bit</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 108–109</span></p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Sequence detector</dt><dd>"A circuit that detects a specific binary sequence from a stream of input bits." <span class="pg">p. 108</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Mealy vs Moore; design steps; state reduction and assignment; designing a sequence detector (e.g., 1101); synchronous vs asynchronous counters <span class="pg">p. 110</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Sequential circuits use memory and depend on past states. Mealy and Moore machines differ in how outputs are generated, state reduction and assignment simplify logic, and detectors and counters are widely used <span class="pg">p. 110</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 107–111.</div>
+</section>

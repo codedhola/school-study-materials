@@ -1,0 +1,1103 @@
+<!-- ================= MODULE ONE ================= -->
+<div class="module-banner" id="m1"><div class="kicker">Module One · p. 14</div><h2>Programming Paradigms</h2></div>
+
+<section class="unit" id="m1u1" data-toc="M1 U1 · Programming Paradigms" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 1</div><h2>Introduction to Programming Paradigms</h2>
+<div class="meta"><span class="pg">pp. 15–19</span><label class="studied"><input type="checkbox" data-unit="m1u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A programming paradigm is a <em>style</em> of programming: a way of organising code to solve problems. Some languages follow one style, and others (like C++ and Python) support several <span class="pg">pp. 16–17</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Paradigm <span class="pg">p. 16</span></th><th>Idea</th><th>Example languages</th></tr>
+<tr><td>Imperative</td><td>A sequence of tasks in order; focuses on <em>how</em> to execute</td><td>C</td></tr>
+<tr><td>Procedural</td><td>A subtype of imperative; code organised into procedures/functions</td><td>C, Pascal</td></tr>
+<tr><td>Declarative</td><td>Declare <em>what</em> you want, not how</td><td>SQL, Prolog</td></tr>
+<tr><td>Structured</td><td>A clear flow of control with loops, conditionals and subroutines; avoids <code>goto</code></td><td>C, Ada</td></tr>
+<tr><td>Functional</td><td>Based on mathematical functions; what to solve, not how</td><td>Haskell, Lisp</td></tr>
+<tr><td>Object-oriented</td><td>Organises design around data (objects) rather than functions and logic</td><td>Java, Python, C++</td></tr>
+<tr><td>Event-driven</td><td>Responds to events or user actions</td><td>JavaScript, Visual Basic</td></tr>
+<tr><td>Logic-based</td><td>Uses formal logic to express computations</td><td>Prolog</td></tr>
+</table></div>
+<p><strong>Multi-paradigm languages (ITA)</strong> <span class="pg">p. 17</span>: Python (OOP, procedural, functional); JavaScript (OOP, functional, event-driven); Scala (OOP, functional); <strong>C++ (procedural and object-oriented)</strong>; Ruby.</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Programming paradigm</dt><dd>"Programming paradigms are ways to classify programming languages based on their style and approach to problem solving." <span class="pg">p. 16</span></dd></div></dl>
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul><li>Writing SQL to "get all students with CGPA above 4.5" is declarative: you state what you want, and the database decides how to get it.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on the SAQs and TMA</p>
+<ul><li>Defining a paradigm; imperative vs declarative; matching paradigms to languages.</li><li>Two paradigms that C++ supports (procedural and OOP) <span class="pg">p. 19</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Paradigms are styles of writing and organising programs. Imperative and procedural give step-by-step instructions, structured emphasises orderly control flow, functional avoids changing state, event-driven reacts to actions, and OOP is based on objects <span class="pg">p. 18</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 16–18 · SAQs p. 18 · TMA p. 19 · Answers from p. 260.</div>
+</section>
+
+<section class="unit" id="m1u2" data-toc="M1 U2 · Imperative Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 2</div><h2>Imperative Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 20–24</span><label class="studied"><input type="checkbox" data-unit="m1u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Imperative programming means telling the computer <strong>exactly how</strong> to do a task, one step after another, like a cake recipe: preheat, mix, pour, bake <span class="pg">pp. 21–22</span>. Variables hold the program's state, which changes as the steps run.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Features</strong> <span class="pg">p. 21</span>: (1) a <strong>sequence of instructions</strong> executed step by step; (2) <strong>state changes</strong>, meaning variable values update as the program runs; (3) <strong>control structures</strong>: loops to repeat and conditionals to decide.</li>
+<li>It is "the most common way to program", is supported by C, Java and Python, and "gives the programmer complete control" <span class="pg">pp. 21–22</span>.</li>
+<li>In an imperative program the computer "follows the first instruction given and continues step-by-step" (ITA) <span class="pg">p. 22</span>.</li>
+</ul>
+<pre><code>int x = 5;       // declare x, set to 5
+x = x + 2;       // change state: x is now 7
+if (x &gt; 5) {     // control structure
+    printf("x is greater than 5");
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 21</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Imperative programming</dt><dd>"It is focused on how to perform tasks through a sequence of steps." <span class="pg">p. 21</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>The three features; what loops and conditionals do; writing a short imperative program (e.g., adding two numbers, or a teenager check for ages 13–19) <span class="pg">pp. 23–24</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Imperative programming focuses on how a task is done: a sequence of instructions using variables, loops and conditionals. It is the most widely used style <span class="pg">p. 23</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 21–23 · SAQs p. 23 · TMA p. 24.</div>
+</section>
+
+<section class="unit" id="m1u3" data-toc="M1 U3 · Procedural Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 3</div><h2>Procedural Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 25–28</span><label class="studied"><input type="checkbox" data-unit="m1u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Procedural programming is imperative programming organised into <strong>procedures (functions)</strong>: small, named blocks that each do one job and can be called whenever needed <span class="pg">p. 26</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li>"Imperative programming is the bigger idea… Procedural programming is a type of imperative programming that organises the instructions into reusable procedures or functions." <span class="pg">p. 26</span></li>
+<li><strong>Key features</strong> <span class="pg">p. 26</span>: functions/procedures; step-by-step execution; code reuse; <strong>top-down design</strong> (start from the main idea and break it into small steps).</li>
+<li><strong>Advantages</strong> <span class="pg">p. 26</span>: easy to read; easy to test and fix (find the problem in one function); reusable code; good for beginners.</li>
+</ul>
+<pre><code>void greet() { cout &lt;&lt; "Hello!" &lt;&lt; endl; }
+int main() { greet(); return 0; }   // greet() is a procedure</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 26</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Procedural programming</dt><dd>"Procedural programming is a way of writing programs using procedures or functions." <span class="pg">p. 26</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>Procedural vs imperative; features and advantages; writing a simple C++ function that prints your name <span class="pg">p. 27</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Procedural programming is a type of imperative programming that breaks a program into procedures or functions, making code easier to read, reuse and fix. C++ supports it <span class="pg">p. 27</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 26–27 · SAQs p. 27.</div>
+</section>
+
+<section class="unit" id="m1u4" data-toc="M1 U4 · Structure-Oriented Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 4</div><h2>Structure-Oriented Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 29–34</span><label class="studied"><input type="checkbox" data-unit="m1u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Structured programming breaks a big problem into smaller and smaller pieces, like solving a puzzle or building with LEGO. It uses clean building blocks instead of jumping around the code with <code>goto</code> <span class="pg">pp. 29–30</span>. It works well, but becomes hard to manage in very large programs.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Building blocks</strong> <span class="pg">p. 30</span>: <strong>sequence</strong> (steps one after another), <strong>selection</strong> (<code>if</code>, <code>switch</code>), <strong>loops</strong> (<code>for</code>, <code>while</code>) and <strong>modularisation</strong> (small functions). The ITA names the three basic ones: <strong>sequence, selection and loop</strong> <span class="pg">p. 32</span>.</li>
+<li><strong>Features</strong> <span class="pg">p. 30</span>: code in blocks following a clear path; loops, conditions and functions instead of <code>goto</code>; tasks broken into simple functions; easy to test, debug and maintain.</li>
+<li><code>goto</code> is discouraged because it "can make the code messy and hard to follow" (ITA) <span class="pg">p. 32</span>.</li>
+<li><strong>Problems with structured programming</strong> <span class="pg">p. 31</span>: (a) large programs still get too complicated; (b) methods don't match real life, because data and actions are separated (a car has colour <em>and</em> drives); (c) it's hard to create your own data types (not extensible); (d) too many functions can change the same shared (global) data. Figure 1.1 <span class="pg">p. 32</span> shows every procedure reaching every global data item freely.</li>
+</ul>
+<p><strong>Example</strong> <span class="pg">pp. 30–31</span>: a shop sells an item for N7.99. <code>getCustomerDetails(); calculateBill(); printInvoice();</code> Each function does one task.</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Structure-oriented programming</dt><dd>"focuses on breaking big problems into smaller problems, and then into even smaller ones, until the final steps are so simple they're easy to code." <span class="pg">p. 30</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>The three control structures; why <code>goto</code> is avoided; two limitations for large projects; the N7.99 billing program (TMA) <span class="pg">p. 33</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Structured programming breaks problems into smaller tasks using sequence, selection and loops. It keeps code neat, but has downsides with large programs and real-life objects, which leads to OOP <span class="pg">p. 33</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 30–32 · Figure 1.1 p. 32 · SAQs and TMA p. 33.</div>
+</section>
+
+<section class="unit" id="m1u5" data-toc="M1 U5 · Event-Driven Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 5</div><h2>Event-Driven Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 35–38</span><label class="studied"><input type="checkbox" data-unit="m1u5"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An event-driven program waits for something to happen (a click, a key press, a message) and then reacts, like a vending machine that does nothing until you insert a coin <span class="pg">p. 35</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li>Used in GUIs, mobile apps and games. Code is organised into <strong>event handlers</strong> <span class="pg">p. 36</span>.</li>
+<li><strong>Three parts</strong> <span class="pg">p. 36</span>: the <strong>event source</strong> (generates the event, e.g., a button); the <strong>event listener</strong> (waits for a specific event); the <strong>event handler</strong> (code that runs when it happens).</li>
+<li><strong>Examples of events</strong>: clicking a button, moving the mouse, typing, receiving a message from another program.</li>
+<li><em>Note:</em> the answer key <span class="pg">p. 266</span> gives the three components differently: <strong>events</strong>, <strong>event handlers</strong> and the <strong>main event loop</strong>, which keeps the program running and listening. Know both versions.</li>
+<li><strong>Challenges</strong> <span class="pg">p. 36</span>: hard to follow, because events can happen in any order; debugging is tricky across many handlers.</li>
+<li><strong>Main distinguishing feature (ITA)</strong>: "centred around reacting to events, rather than following a fixed sequence of instructions" <span class="pg">p. 37</span>.</li>
+</ul>
+<p class="note-extra">Textbook slip: the "Benefits" list on p. 36 gives the right headings (Responsive, Modular, Flexible) but explanations copied from the procedural unit. The summary gives the real point: event-driven programming "improves responsiveness and flexibility but can be harder to debug" <span class="pg">p. 37</span>.</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Event-driven programming</dt><dd>"a style of programming where the flow of the program is determined by events." <span class="pg">p. 35</span></dd></div></dl>
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul><li>In a calculator app, clicking "Add" is an event. The program listens for it, adds the numbers and shows the result <span class="pg">p. 36</span>.</li><li>A messaging app (the TMA asks about WhatsApp) shows a new message the moment the "message received" event fires <span class="pg">p. 38</span>.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The three components; the role of an event handler; two disadvantages; real-world examples.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Event-driven programs respond to events like clicks and key presses through an event source, listener and handler. They are used in apps, GUIs and games <span class="pg">p. 37</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 35–37 · SAQs p. 37 · TMA p. 38.</div>
+</section>
+
+<section class="unit" id="m1u6" data-toc="M1 U6 · Object-Oriented Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 6</div><h2>Object-Oriented Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 39–45</span><label class="studied"><input type="checkbox" data-unit="m1u6"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>OOP models a program as <strong>objects</strong>, things with data (attributes) and actions (behaviours), like a car with a colour that can drive. A <strong>class</strong> is the blueprint, and objects are the things built from it <span class="pg">pp. 39–40</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Fundamental idea</strong> <span class="pg">pp. 41–42</span>: combine data and the functions that operate on it into one unit, an <strong>object</strong>. Its member functions are "the only way to access its data", so the data is hidden and safe (<strong>encapsulation and data hiding</strong>). Calling a member function is "sending a message to the object".</li>
+<li><strong>Four building blocks</strong> <span class="pg">p. 42</span>: <strong>objects</strong> (attributes and behaviours), <strong>classes</strong> (the blueprint), <strong>instance variables</strong> (each object's own data, e.g., <code>car1.colour = "red"</code>), and <strong>methods</strong> (actions such as <code>bark()</code>).</li>
+<li><strong>Advantages</strong> <span class="pg">p. 43</span>: reusability (through inheritance), modularity, scalability, maintainability. <strong>Limitations</strong> <span class="pg">pp. 43–44</span>: complex at first, may over-design simple programs, more memory for objects.</li>
+<li>The summary's key terms <span class="pg">p. 45</span>: <strong>encapsulation</strong> hides details; <strong>inheritance</strong> reuses existing code; <strong>polymorphism</strong> lets functions work flexibly across different objects.</li>
+</ul>
+<h4>Procedure-oriented (POP) vs object-oriented (OOP): the table on p. 43</h4>
+<div class="tbl wide"><table>
+<tr><th></th><th>POP</th><th>OOP</th></tr>
+<tr><td>Divided into</td><td>Functions</td><td>Objects</td></tr>
+<tr><td>Importance</td><td>Functions and sequence of actions, not data</td><td>Data, because it works like the real world</td></tr>
+<tr><td>Approach</td><td><strong>Top-down</strong></td><td><strong>Bottom-up</strong></td></tr>
+<tr><td>Access specifiers</td><td>None</td><td>Public, Private, Protected</td></tr>
+<tr><td>Data moving</td><td>Moves freely from function to function</td><td>Objects communicate through member functions</td></tr>
+<tr><td>Expansion</td><td>Adding new data and functions is not easy</td><td>Easy to add new data and functions</td></tr>
+<tr><td>Data access</td><td>Most functions share global data freely</td><td>Data can be kept public or private</td></tr>
+<tr><td>Data hiding</td><td>No proper way, so less secure</td><td>Provides data hiding, so more secure</td></tr>
+<tr><td>Overloading</td><td>Not possible</td><td>Function and operator overloading</td></tr>
+<tr><td>Examples</td><td>C, VB, FORTRAN, Pascal</td><td>C++, Java, VB.NET, C#.NET</td></tr>
+</table></div>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Object-oriented programming</dt><dd>"a programming paradigm that organises software design around data, or objects, rather than functions and logic." <span class="pg">p. 39</span></dd></div>
+<div><dt>Class</dt><dd>"A class is like a blueprint for an object." <span class="pg">p. 40</span></dd></div>
+</dl>
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+<li><strong>Hockey game</strong> <span class="pg">p. 43</span>: the object is a hockey player. Characteristics: position, height, weight, salary, goals. Responsibilities: pass, shoot, skate.</li>
+<li><strong>Virus simulation (ITA)</strong> <span class="pg">p. 44</span>: the object is a patient. Characteristics: virus population, immunity (%). Responsibility: take drugs.</li>
+</ul>
+<pre><code>class Car { public: string colour; int speed;
+  void drive() { cout &lt;&lt; "The car is driving." &lt;&lt; endl; } };
+Car myCar; myCar.colour = "Red"; myCar.drive();</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 40</p>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>Class vs object; encapsulation, inheritance, polymorphism; the POP vs OOP table (top-down vs bottom-up, access specifiers); a simple <code>Book</code> class (TMA) <span class="pg">p. 45</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>OOP focuses on objects that hold both data and behaviour. Classes are blueprints and objects are instances. Encapsulation hides details, inheritance reuses code, and polymorphism adds flexibility <span class="pg">p. 45</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 39–44 · Figures 1.2 p. 41 and POP/OOP table p. 43 (images) · SAQs and TMA p. 45.</div>
+</section>
+
+<!-- ================= MODULE TWO ================= -->
+<div class="module-banner" id="m2"><div class="kicker">Module Two · p. 46</div><h2>Basics of Programming in C++</h2></div>
+
+<section class="unit" id="m2u1" data-toc="M2 U1 · Variables" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 1</div><h2>Variables in C++</h2>
+<div class="meta"><span class="pg">pp. 47–55</span><label class="studied"><input type="checkbox" data-unit="m2u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A variable is a labelled box in memory. The <strong>name</strong> (identifier) labels the box, and the <strong>value</strong> is what's inside. You must <strong>declare</strong> a variable (give its type and name) before using it, and you can <strong>initialise</strong> it with a starting value. Where you declare it decides its <strong>scope</strong>: where in the program it can be used <span class="pg">pp. 48–54</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Naming rules</strong> <span class="pg">p. 49</span>:
+  <ul>
+    <li>Use only letters, digits and underscore <code>_</code>.</li>
+    <li>Start with a letter or underscore, never a digit.</li>
+    <li>No spaces, punctuation or symbols such as <code>@ # $ - + '</code>.</li>
+    <li>Not a C++ keyword.</li>
+  </ul></li>
+<li><strong>Identifier ITQ</strong> <span class="pg">p. 50</span>:
+  <ul>
+    <li><strong>Valid:</strong> <code>MyFirstProgram</code>, <code>quiz7</code>, <code>ProgrammingLecture2</code>, <code>New_Student</code>.</li>
+    <li><strong>Invalid:</strong> <code>MIX-UP</code> (hyphen), <code>C++Program2</code> (+), <code>1FootEquals12Inches</code> and <code>4th</code> (start with a digit), <code>Mike'sFirstAttempt</code> (apostrophe), <code>Update Grade</code> (space).</li>
+  </ul></li>
+<li><strong>Keywords</strong> have special meanings and can't be identifiers. Table 1 <span class="pg">p. 51</span> lists them, e.g. <code>asm auto bool break case catch char class const delete do double else enum friend goto if int long namespace new private protected public return short signed sizeof static struct switch template this throw try typedef union unsigned virtual void volatile while</code>.</li>
+<li><strong>Keyword meanings (ITA)</strong> <span class="pg">pp. 51–52</span>:
+  <ul>
+    <li><code>friend</code>: lets a function or class see another class's private members.</li>
+    <li><code>register</code>: asks for fast storage.</li>
+    <li><code>signed</code>: the number can be positive or negative.</li>
+    <li><code>namespace</code>: groups names to avoid clashes.</li>
+    <li><code>class</code>: a blueprint for objects.</li>
+    <li><code>public</code> / <code>private</code>: visible outside / hidden inside a class.</li>
+    <li><code>template</code>: one piece of code for many types.</li>
+    <li><code>switch</code>: choose from many options.</li>
+    <li><code>throw</code>: raise an error.</li>
+  </ul></li>
+<li><strong>Declaration</strong>: <code>type name;</code> e.g. <code>int a, b, c;</code> or <code>unsigned short int NumberOfSisters;</code>. <strong>Initialisation</strong>: <code>type name = starting_value;</code> e.g. <code>int tax = 0; float height = 1.75; char grade = 'A';</code> <span class="pg">pp. 52–53</span>.</li>
+<li><strong>Scope</strong> <span class="pg">pp. 53–54</span>: a <strong>global</strong> variable is declared outside all functions and usable anywhere. A <strong>local</strong> variable is declared inside a function or block <code>{ }</code> and usable only there.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Variable</dt><dd>"a variable is a symbolic name assigned to a memory location where data can be stored and retrieved during program execution." <span class="pg">p. 48</span></dd></div>
+<div><dt>Identifier</dt><dd>"An identifier in C++ is the name you give to things you create in your program, like variables, functions, classes, or objects." <span class="pg">p. 49</span></dd></div>
+<div><dt>Keywords</dt><dd>"C++ keywords are special words that have specific meanings in the language. You cannot use them as variable names." <span class="pg">p. 50</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>Spotting valid and invalid identifiers; the naming rules; why a keyword can't be a variable name; declaration vs initialisation; global vs local scope <span class="pg">p. 55</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A variable stores data in memory while a program runs. An identifier is its name and must follow the naming rules. Keywords are reserved words with predefined meanings <span class="pg">p. 54</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 48–54 · Figures 2.1, 2.2, 2.4 and Table 1 (images) · SAQs and TMA p. 55.</div>
+</section>
+
+<section class="unit" id="m2u2" data-toc="M2 U2 · Data Types" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 2</div><h2>Data Types in C++</h2>
+<div class="meta"><span class="pg">pp. 56–64</span><label class="studied"><input type="checkbox" data-unit="m2u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A data type tells the computer what kind of value a variable holds, which sets <strong>how much memory</strong> it gets and <strong>which operations</strong> are allowed. C++ has three families: <strong>built-in</strong>, <strong>derived</strong> and <strong>user-defined</strong> (Figure 2.3) <span class="pg">pp. 57, 61</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>Family</th><th>Types</th><th>Notes and examples</th></tr>
+<tr><td><strong>Built-in</strong> <span class="pg">pp. 57–58</span></td><td><em>Integral:</em> <code>int</code>, <code>char</code>, <code>bool</code>, <code>short</code>, <code>long</code><br><em>Floating:</em> <code>float</code>, <code>double</code>, <code>long double</code><br><code>void</code></td><td><code>int</code> is typically 4 bytes; <code>char</code> 1 byte (ASCII/Unicode); <code>bool</code> true/false; <code>short</code> ~2 bytes; <code>long</code> 4 or 8 bytes; <code>float</code> 4 bytes (less precise); <code>double</code> 8 bytes (double precision); <code>long double</code> commonly 12 or 16 bytes; <code>void</code> means no value / no return type</td></tr>
+<tr><td><strong>Derived</strong> <span class="pg">pp. 58–59</span></td><td>Array, Function, Pointer, Reference</td><td><code>int numbers[5] = {1,2,3,4,5};</code> <code>int* ptr = &amp;num;</code> (a pointer stores an address; <code>*ptr</code> dereferences it) <code>int&amp; ref = num;</code> (an alias, with no new memory)</td></tr>
+<tr><td><strong>User-defined</strong> <span class="pg">pp. 59–60</span></td><td><code>struct</code>, <code>union</code>, <code>class</code>, <code>enum</code></td><td>A struct groups different types; a <strong>union shares one memory location</strong>, so only one member holds a value at a time; a class is the OOP blueprint; an enum is a set of named integer constants (<code>enum Colour {Red, Green, Blue};</code>)</td></tr>
+</table></div>
+<ul>
+<li><strong>Pointer vs reference (ITA)</strong> <span class="pg">p. 62</span>: a pointer stores an address and <em>can be reassigned</em>. A reference is an alias and <em>cannot be changed</em> to refer to another variable after initialisation.</li>
+<li><strong>Struct vs union (ITA)</strong> <span class="pg">p. 62</span>: in a struct each member has its own memory. In a union all members share the same memory.</li>
+<li><strong>Key components of a class (ITA)</strong>: data members, member functions and access specifiers <span class="pg">p. 62</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Data types</dt><dd>"In C++, data types tell the computer what kind of information a variable will hold." <span class="pg">p. 57</span></dd></div>
+<div><dt>Pointer</dt><dd>"A pointer is a variable that stores the memory address of another variable." <span class="pg">p. 59</span></dd></div>
+<div><dt>Reference</dt><dd>"A reference is an alias (alternative name) for an existing variable." <span class="pg">p. 59</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>int vs float vs double; built-in vs derived vs user-defined; pointer vs reference; struct vs union; writing a student struct; using void and references <span class="pg">pp. 63–64</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Built-in types: int, short, long, float, double, char, bool, void. Derived: arrays, functions, pointers, references. User-defined: struct, union, class, enum. The right type ensures proper memory and operations <span class="pg">p. 63</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 57–63 · Figure 2.3 p. 61 (image) · SAQs p. 63 · TMA p. 64.</div>
+</section>
+
+<section class="unit" id="m2u3" data-toc="M2 U3 · Constants &amp; Literals" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 3</div><h2>Constants, Character and String Literals</h2>
+<div class="meta"><span class="pg">pp. 65–70</span><label class="studied"><input type="checkbox" data-unit="m2u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A <strong>constant</strong> is a value that can't change once set: <code>const int MAX_SCORE = 100;</code>. A <strong>literal</strong> is a fixed value typed directly into the code, like <code>0</code>, <code>'A'</code> or <code>"Hello"</code> <span class="pg">p. 66</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Character literal</strong>: one character in <strong>single quotes</strong>, <code>'A'</code>. Each corresponds to an ASCII integer value <span class="pg">p. 66</span>.</li>
+<li><strong>String literal</strong>: a sequence of characters in <strong>double quotes</strong>, <code>"Hello world"</code>. It is stored as a character array ending with the <strong>null terminator <code>\0</code></strong>, which marks the end of the string <span class="pg">pp. 66–67</span>.</li>
+<li><strong>Escape sequences</strong> (Figure 2.5) <span class="pg">p. 67</span>: <code>\n</code> newline · <code>\r</code> carriage return · <code>\t</code> tab · <code>\v</code> vertical tab · <code>\b</code> backspace · <code>\f</code> form feed · <code>\a</code> alert (beep) · <code>\'</code> single quote · <code>\"</code> double quote · <code>\?</code> question mark · <code>\\</code> backslash.</li>
+<li><code>cout &lt;&lt; "Hello\nWorld";</code> prints <em>Hello</em> and <em>World</em> on separate lines <span class="pg">p. 67</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Constant</dt><dd>"A constant is a value that remains unchanged throughout the lifetime of the program." <span class="pg">p. 66</span></dd></div>
+<div><dt>Literal</dt><dd>"A literal is a notation used to represent a fixed value in the source code." <span class="pg">p. 66</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>The keyword for constants (<code>const</code>); character vs string literal; escape sequences and predicting output; the role of <code>\0</code> <span class="pg">pp. 68–70</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A constant is a fixed value declared with <code>const</code>. A literal is a direct value like 5, 'A' or "Hello". Character literals use single quotes and string literals double quotes. Escape sequences such as <code>\n</code> and <code>\t</code> begin with a backslash <span class="pg">p. 68</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 66–68 · Figure 2.5 p. 67 (image) · SAQs p. 69 · TMA pp. 69–70.</div>
+</section>
+
+<section class="unit" id="m2u4" data-toc="M2 U4 · Operators" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 4</div><h2>Operators in C++</h2>
+<div class="meta"><span class="pg">pp. 71–78</span><label class="studied"><input type="checkbox" data-unit="m2u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An operator is a symbol that acts on data (its <strong>operands</strong>), for example to add, compare, assign or combine conditions <span class="pg">p. 72</span>. Figure 2.6 groups them into nine kinds: assignment, mathematical, relational, logical, unary, shift, bitwise, ternary and comma.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>Kind</th><th>Operators</th><th>Remember</th></tr>
+<tr><td>Assignment</td><td><code>=</code></td><td>Stores the right-hand value in the left-hand variable. It is <em>not</em> comparison (<code>==</code>) <span class="pg">p. 72</span></td></tr>
+<tr><td>Arithmetic</td><td><code>+ - * / %</code></td><td><code>%</code> (modulus) gives the remainder: <code>10 % 3</code> = 1 <span class="pg">p. 73</span></td></tr>
+<tr><td>Relational</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td>Return true (1) or false (0) <span class="pg">pp. 73–74</span></td></tr>
+<tr><td>Logical</td><td><code>&amp;&amp; || !</code></td><td>&amp;&amp; needs both true; || needs at least one; ! reverses <span class="pg">pp. 74, 77</span></td></tr>
+<tr><td>Unary</td><td><code>++ -- -</code></td><td>Act on one variable: <code>++count</code> adds 1 <span class="pg">pp. 74–75</span></td></tr>
+<tr><td>Shift</td><td><code>&lt;&lt; &gt;&gt;</code></td><td>Move bits: left ×2, right ÷2. <code>4 &lt;&lt; 1</code> = 8 <span class="pg">p. 75</span></td></tr>
+<tr><td>Bitwise</td><td><code>&amp; | ^ ~</code></td><td>AND, OR, XOR (1 if bits differ), NOT (inverts) <span class="pg">p. 76</span></td></tr>
+<tr><td>Ternary</td><td><code>? :</code></td><td><code>max = (a &gt; b) ? a : b;</code> <span class="pg">p. 76</span></td></tr>
+<tr><td>Comma</td><td><code>,</code></td><td>Evaluates several expressions and keeps the <strong>last</strong>: <code>int x = (1 + 2, 3 + 4);</code> gives 7; <code>(2+3, 4+5)</code> gives 9 <span class="pg">pp. 76–77</span></td></tr>
+</table></div>
+<p class="note-extra">Textbook slips: the logical-operators table on p. 74 omits <code>||</code> (it appears in the ITA and summary), and some table captions are mislabelled ("Table 3: Arithmetic Operators" is actually the relational table).</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Operator</dt><dd>"an operator is a special symbol or keyword that performs an action on one or more pieces of data, called operands." <span class="pg">p. 72</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li><code>=</code> vs <code>==</code>; <code>%</code> vs <code>/</code>; predicting the comma operator's result; ternary min/max; shift results; a positive-and-less-than-100 check with logical operators <span class="pg">p. 78</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>C++ operators: assignment (=), arithmetic (+ - * / %), relational (== != &lt; &gt; &lt;= &gt;=), logical (&amp;&amp; || !), unary (++ -- -), shift (&lt;&lt; &gt;&gt;), bitwise (&amp; | ^ ~), ternary (? :) and comma (,) <span class="pg">p. 77</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 72–77 · Figure 2.6 p. 72 (image) · SAQs and TMA p. 78.</div>
+</section>
+
+<section class="unit" id="m2u5" data-toc="M2 U5 · Basic Input/Output" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 5</div><h2>Basic Input/Output in C++</h2>
+<div class="meta"><span class="pg">pp. 79–82</span><label class="studied"><input type="checkbox" data-unit="m2u5"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>cout</code> sends output to the screen using <code>&lt;&lt;</code>, and <code>cin</code> reads input from the keyboard using <code>&gt;&gt;</code>. Both come from the <code>&lt;iostream&gt;</code> header <span class="pg">pp. 79–80</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><code>cout</code> stands for "character output". <code>&lt;&lt;</code> is the <strong>insertion operator</strong>. Chain items: <code>cout &lt;&lt; "Your score is: " &lt;&lt; score;</code> <span class="pg">p. 80</span>.</li>
+<li><code>cin</code> applies the <strong>extraction operator</strong> <code>&gt;&gt;</code> and must be followed by the variable that will store the data: <code>int age; cin &gt;&gt; age;</code> <span class="pg">p. 80</span>.</li>
+<li>Read several values at once with <code>cin &gt;&gt; a &gt;&gt; b;</code> (ITA) <span class="pg">p. 81</span>.</li>
+</ul>
+<p class="note-extra"><span class="extra">Not in textbook</span> The SAQ and TMA ask how to read a whole sentence with spaces, which the unit doesn't explain. <code>cin &gt;&gt;</code> stops at the first space, so use <code>getline(cin, line);</code>. This function appears later in the manual in the file I/O module.</p>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>cin vs cout and their operators; the header file; a program that reads a name and age, or two integers and prints their sum and product <span class="pg">p. 82</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p><code>cout</code> displays values and messages; <code>cin</code> receives user input. Both belong to <code>&lt;iostream&gt;</code>, and chaining <code>&lt;&lt;</code> and <code>&gt;&gt;</code> allows multiple inputs or outputs in one statement <span class="pg">p. 81</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 80–81 · SAQs and TMA p. 82.</div>
+</section>
+
+<!-- ================= MODULE THREE ================= -->
+<div class="module-banner" id="m3"><div class="kicker">Module Three · p. 83</div><h2>Control Structure: Selection Statements</h2></div>
+
+<section class="unit" id="m3u1" data-toc="M3 U1 · Control Structures" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 1</div><h2>Introduction to Control Structures</h2>
+<div class="meta"><span class="pg">pp. 84–87</span><label class="studied"><input type="checkbox" data-unit="m3u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Control structures decide the order in which code runs, like traffic lights for instructions. Without them a program runs straight from top to bottom with no decisions or repetition <span class="pg">p. 85</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Three categories</strong> <span class="pg">p. 85</span>:
+  <ul>
+    <li><strong>Sequential:</strong> the default; instructions run in order.</li>
+    <li><strong>Selection:</strong> decision-making with <code>if</code>, <code>if-else</code>, <code>else-if</code>, <code>switch</code> and the ternary operator.</li>
+    <li><strong>Iteration:</strong> loops: <code>for</code>, <code>while</code>, <code>do-while</code>.</li>
+  </ul></li>
+<li>Example: a banking app allows a withdrawal only if the balance is sufficient <span class="pg">p. 85</span>.</li>
+<li>Without control structures a program would be "non-interactive and inflexible" (ITA) <span class="pg">p. 86</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The three categories; sequential vs selection <span class="pg">p. 87</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Control structures alter the flow of execution. Selection statements make decisions and include if, if-else, else-if, switch and the ternary operator <span class="pg">p. 86</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 85–86 · SAQs p. 87.</div>
+</section>
+
+<section class="unit" id="m3u2" data-toc="M3 U2 · IF Statement" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 2</div><h2>IF Statement</h2>
+<div class="meta"><span class="pg">pp. 88–91</span><label class="studied"><input type="checkbox" data-unit="m3u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>if</code> runs a block only when a Boolean condition is true. If it's false, the block is skipped <span class="pg">p. 89</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>if (condition) {
+    // runs only if condition is true
+}</code></pre>
+<ul>
+<li>Conditions use relational operators (<code>== != &lt; &gt; &lt;= &gt;=</code>) and logical operators (<code>&amp;&amp; || !</code>) <span class="pg">p. 89</span>.</li>
+<li>Always use braces <code>{}</code>, even for a single statement, to avoid errors <span class="pg">p. 89</span>.</li>
+<li><strong>Examples</strong> <span class="pg">pp. 89–90</span>: <code>if (age &gt;= 18)</code> prints "eligible to vote"; <code>if (password == "admin")</code> prints "Access granted"; <code>if (temperature &gt; 37.0)</code> prints "You have a fever".</li>
+<li><strong>Use cases</strong> <span class="pg">p. 90</span>: form validation, security, sensor warnings, finance approvals, games.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The syntax; what happens when the condition is false; a PIN check (1234); a password check ("admin123"); why braces matter <span class="pg">p. 91</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p><code>if</code> makes a single decision: it runs a block only if the condition is true, and the block is ignored if it's false <span class="pg">p. 91</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 89–90 · SAQs and TMA p. 91.</div>
+</section>
+
+<section class="unit" id="m3u3" data-toc="M3 U3 · Else If" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 3</div><h2>The Else If Construct</h2>
+<div class="meta"><span class="pg">pp. 92–96</span><label class="studied"><input type="checkbox" data-unit="m3u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>else if</code> tests several conditions <strong>in order</strong>. The <strong>first</strong> true one runs, and the rest of the chain is skipped. A final <code>else</code> catches everything else <span class="pg">p. 93</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int score = 75;
+if (score &gt;= 90)      cout &lt;&lt; "Grade A";
+else if (score &gt;= 80) cout &lt;&lt; "Grade B";
+else if (score &gt;= 70) cout &lt;&lt; "Grade C";   // ← this runs for 75
+else                  cout &lt;&lt; "Grade D or below";</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 94</p>
+<ul>
+<li>It is better than many separate <code>if</code> statements, which are all checked independently. The chain stops at the first match <span class="pg">p. 93</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 94</span>:
+  <ul>
+    <li>Put the most specific or likely conditions first.</li>
+    <li>Avoid overlapping conditions.</li>
+    <li>Use braces.</li>
+    <li>Add a catch-all <code>else</code>.</li>
+    <li>Consider <code>switch</code> if there are too many branches.</li>
+  </ul></li>
+<li>If nothing is true and there's no <code>else</code>, nothing runs (ITA) <span class="pg">p. 95</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Tracing which grade prints; positive/zero/negative; why a general condition (score &gt;= 0) placed first breaks the ladder <span class="pg">p. 96</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Use <code>else if</code> for more than two conditions. It runs the first true block, and <code>else</code> is the fallback <span class="pg">p. 95</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 93–95 · SAQs pp. 95–96 · TMA p. 96.</div>
+</section>
+
+<section class="unit" id="m3u4" data-toc="M3 U4 · Nested Selection" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 4</div><h2>Nested Selection Statements</h2>
+<div class="meta"><span class="pg">pp. 97–101</span><label class="studied"><input type="checkbox" data-unit="m3u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A nested selection puts one <code>if</code> inside another, so the inner condition is checked only if the outer one is true. It's like a guard who first checks your ID badge and then checks the guest list <span class="pg">p. 98</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>if (role == "admin") {
+    if (age &gt;= 18) cout &lt;&lt; "Access granted.";
+    else           cout &lt;&lt; "Admin too young.";
+} else cout &lt;&lt; "Access denied. Not an admin.";</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 98–99</p>
+<ul><li><strong>Best practices</strong> <span class="pg">p. 99</span>: limit nesting to 2–3 levels; indent consistently; avoid redundancy (logical operators can flatten nesting); comment nested blocks.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Tracing nested output; an employee with more than 5 years' experience; why deep nesting is discouraged; flattening with <code>&amp;&amp;</code> <span class="pg">pp. 100–101</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Nesting allows checks within checks. Each level adds complexity, so formatting and structure matter <span class="pg">p. 100</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 98–100 · SAQs p. 100 · TMA p. 101.</div>
+</section>
+
+<section class="unit" id="m3u5" data-toc="M3 U5 · Switch" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 5</div><h2>Switch Statement</h2>
+<div class="meta"><span class="pg">pp. 102–106</span><label class="studied"><input type="checkbox" data-unit="m3u5"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>switch</code> compares <strong>one</strong> variable against a list of constant <strong>case</strong> values and runs the matching block. It is a cleaner alternative to long <code>else if</code> chains for menus and similar choices <span class="pg">p. 103</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>switch (op) {
+    case '+': cout &lt;&lt; a + b; break;
+    case '-': cout &lt;&lt; a - b; break;
+    default:  cout &lt;&lt; "Invalid operator";
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 104</p>
+<ul>
+<li>The expression must be an <strong>integral or enumeration</strong> type <span class="pg">p. 104</span>.</li>
+<li><code>break</code> exits the switch. Without it, execution runs on into the next case, which is called <strong>fall-through</strong> <span class="pg">p. 103</span>.</li>
+<li><code>default</code> is the fallback, like <code>else</code>. It is optional but recommended <span class="pg">p. 103</span>.</li>
+<li>Avoid using switch with floating-point values or strings <span class="pg">p. 104</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>What a missing <code>break</code> does; allowed expression types; day-of-week (1–7) and bank-menu programs <span class="pg">pp. 105–106</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p><code>switch</code> handles multi-way branching on a single expression. Case labels match the value, <code>break</code> exits each case, and <code>default</code> is the fallback <span class="pg">p. 105</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 103–105 · SAQs p. 105 · TMA p. 106.</div>
+</section>
+
+<section class="unit" id="m3u6" data-toc="M3 U6 · Ternary Operator" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 6</div><h2>The Conditional Expression Operator (Ternary)</h2>
+<div class="meta"><span class="pg">pp. 107–110</span><label class="studied"><input type="checkbox" data-unit="m3u6"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>(condition) ? valueIfTrue : valueIfFalse</code> is a one-line <code>if-else</code> that <em>produces a value</em>. It is the only C++ operator with <strong>three operands</strong> <span class="pg">p. 108</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>string message = (age &gt;= 18) ? "Eligible to vote" : "Not eligible to vote";
+grade = (score &gt;= 50) ? "Pass" : "Fail";
+max = (x &gt; y) ? x : y;</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 108–109</p>
+<ul>
+<li>If the condition is false, it returns the expression <strong>after the colon</strong> (ITA) <span class="pg">p. 109</span>.</li>
+<li>Use it for simple one-line decisions. Avoid it for complex logic, where a full <code>if-else</code> is clearer <span class="pg">p. 108</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The syntax; converting an if-else; even/odd and larger-of-two programs <span class="pg">p. 110</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The format is <code>(condition) ? true_value : false_value</code>. It shortens conditional assignments and is best for simple decisions <span class="pg">p. 110</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 108–109 · SAQs and TMA p. 110.</div>
+</section>
+
+<!-- ================= MODULE FOUR ================= -->
+<div class="module-banner" id="m4"><div class="kicker">Module Four · p. 111</div><h2>Control Structure: Iterations</h2></div>
+
+<section class="unit" id="m4u1" data-toc="M4 U1 · While Loop" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 1</div><h2>While Loop</h2>
+<div class="meta"><span class="pg">pp. 112–115</span><label class="studied"><input type="checkbox" data-unit="m4u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A <code>while</code> loop repeats a block <strong>as long as</strong> its condition is true. It checks the condition <strong>before</strong> each run (it is <strong>entry-controlled</strong>), so if the condition is false at the start, the body never runs <span class="pg">p. 113</span>. It suits repetitions whose number isn't known in advance.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int i = 1;
+while (i &lt;= 5) {
+    cout &lt;&lt; "Number: " &lt;&lt; i &lt;&lt; endl;
+    i++;   // update, or the loop never ends
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 113</p>
+<ul>
+<li><strong>Infinite loop</strong>: forgetting to update the condition (no increment or input change) makes the loop run forever (ITA) <span class="pg">p. 114</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 114</span>: update the condition variables; keep conditions clear; initialise control variables before the loop; avoid side effects in conditions; keep the body focused; test edge cases; comment the purpose.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Entry-controlled; what happens if the condition starts false; infinite loops; guess-the-number and sum-until-0 programs <span class="pg">p. 115</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A while loop repeats code as long as its condition is true. It is entry-controlled and suits repetition that depends on runtime conditions. Updating the loop variable prevents infinite loops <span class="pg">p. 115</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 113–115.</div>
+</section>
+
+<section class="unit" id="m4u2" data-toc="M4 U2 · Do-While Loop" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 2</div><h2>Do-While Loop</h2>
+<div class="meta"><span class="pg">pp. 116–120</span><label class="studied"><input type="checkbox" data-unit="m4u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>do-while</code> runs the body <strong>first</strong> and checks the condition <strong>afterwards</strong> (it is a <strong>post-test</strong> loop), so it always runs <strong>at least once</strong>. The book's memory aid: <em>while</em> is "Check before you enter"; <em>do-while</em> is "Enter first, check after" <span class="pg">p. 117</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int number;
+do {
+    cout &lt;&lt; "Enter a number greater than 0: ";
+    cin &gt;&gt; number;
+} while (number &lt;= 0);   // note the semicolon</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 117</p>
+<ul>
+<li>Ideal for <strong>menu-driven programs, input validation and retry systems</strong> (ITA) <span class="pg">p. 118</span>.</li>
+<li>If the condition is false on the first check, the body has <em>still</em> run once (ITA) <span class="pg">p. 118</span>.</li>
+<li>Menu example: show 1. Start, 2. Help, 3. Exit and repeat <code>while (choice != 3)</code> <span class="pg">p. 117</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>while vs do-while; how many times the body runs; a menu or password loop ("letmein") <span class="pg">p. 119</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The do-while loop is a post-test loop that runs at least once before checking its condition. It is ideal for menus, retries and input validation <span class="pg">p. 119</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 117–119.</div>
+</section>
+
+<section class="unit" id="m4u3" data-toc="M4 U3 · For Loop" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 3</div><h2>For Loop</h2>
+<div class="meta"><span class="pg">pp. 121–125</span><label class="studied"><input type="checkbox" data-unit="m4u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>The <code>for</code> loop puts <strong>initialisation, condition and update</strong> on one line. It is the natural choice when you know <strong>how many times</strong> to repeat (definite iteration). It is entry-controlled <span class="pg">pp. 121–122</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>for (initialization; condition; update) { ... }
+for (int i = 1; i &lt;= 5; i++) cout &lt;&lt; i &lt;&lt; " ";   // 1 2 3 4 5
+for (int i = 0; i &lt; 3; i++)  cout &lt;&lt; i &lt;&lt; " ";   // 0 1 2  (ITA)</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 122–124</p>
+<ul>
+<li><strong>Order of execution</strong> <span class="pg">p. 122</span>: initialisation happens <em>once</em>; the condition is checked before each run; the update runs after each run.</li>
+<li><strong>for vs while (ITA)</strong>: use <code>for</code> when the number of repetitions is known in advance and <code>while</code> when it isn't <span class="pg">p. 124</span>.</li>
+<li><strong>Shopping cart example</strong> <span class="pg">p. 123</span>: a loop runs 5 times, adding each price to <code>total</code> with <code>total += price;</code>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 124</span>: descriptive names; declare the counter inside the loop; don't modify the loop variable in the body; make sure the loop can end.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The three components; predicting output; even numbers 1–20; counting down 10 to 1; factorial; multiplication table <span class="pg">p. 125</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The for loop is ideal for fixed iterations, with initialisation, condition and update in one line. It is useful for counting and for iterating over arrays <span class="pg">p. 125</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 122–125.</div>
+</section>
+
+<section class="unit" id="m4u4" data-toc="M4 U4 · Break &amp; Continue" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 4</div><h2>Break and Continue Statements</h2>
+<div class="meta"><span class="pg">pp. 126–130</span><label class="studied"><input type="checkbox" data-unit="m4u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>break</code> <strong>leaves the loop immediately</strong>. <code>continue</code> <strong>skips the rest of this round</strong> and goes on to the next one <span class="pg">p. 126</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>for (int i = 1; i &lt;= 10; i++) {
+    if (i % 2 == 0) continue;   // skip even numbers
+    cout &lt;&lt; i &lt;&lt; " ";           // prints 1 3 5 7 9
+}
+for (int i = 1; i &lt;= 5; i++) { if (i == 3) continue; cout &lt;&lt; i &lt;&lt; " "; }  // 1 2 4 5</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 128–129</p>
+<ul>
+<li><strong>break</strong> is used for searching (stop when found), exiting on error and menu "Exit". In the example, a loop allows up to 100 inputs but stops early when the user enters 0 <span class="pg">p. 127</span>.</li>
+<li><strong>continue</strong> is used to skip invalid input, ignore some values and filter data <span class="pg">p. 127</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 128</span>: use them with a clear purpose; comment why; be cautious in deep nesting; keep loop conditions meaningful.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Predicting output with continue and break; printing 1–10 but skipping 5; skipping multiples of 4 up to 50; average until a negative number <span class="pg">pp. 129–130</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p><code>break</code> ends the loop immediately, and <code>continue</code> skips the current iteration. Both are powerful but should be used with caution and clarity <span class="pg">p. 129</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 127–130.</div>
+</section>
+
+<!-- ================= MODULE FIVE ================= -->
+<div class="module-banner" id="m5"><div class="kicker">Module Five · p. 131</div><h2>Introduction to Functions</h2></div>
+
+<section class="unit" id="m5u1" data-toc="M5 U1 · Introduction to Functions" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 1</div><h2>Introduction to Functions</h2>
+<div class="meta"><span class="pg">pp. 132–135</span><label class="studied"><input type="checkbox" data-unit="m5u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A function is a named, self-contained block of code that does one job. You write it once and <strong>call</strong> it as often as you need, like a vending machine where you press a button without knowing the internals. Every C++ program starts running from <code>main()</code> <span class="pg">pp. 132–133</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Terminology</strong> <span class="pg">p. 133</span>:
+  <ul>
+    <li><strong>Function definition:</strong> the full body.</li>
+    <li><strong>Function call:</strong> where you use it.</li>
+    <li><strong>Function name:</strong> the label used to call it.</li>
+    <li><strong>Parameters:</strong> optional inputs.</li>
+    <li><strong>Return value:</strong> the result sent back.</li>
+  </ul></li>
+<li><code>void greet()</code> returns nothing and takes no arguments, and is called from <code>main()</code> as <code>greet();</code> <span class="pg">p. 133</span>.</li>
+<li><code>main()</code> is "a special built-in function where program execution begins" (ITA). Functions can be called many times <span class="pg">p. 134</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Function</dt><dd>"A function in C++ is a named block of code designed to perform a specific operation." <span class="pg">p. 133</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Why main() is special; call vs name vs definition; writing <code>sayHello()</code> <span class="pg">p. 135</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A function performs a specific task, and main() is the entry point. Functions improve reusability and code organisation <span class="pg">p. 134</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 133–135.</div>
+</section>
+
+<section class="unit" id="m5u2" data-toc="M5 U2 · Advantages of Functions" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 2</div><h2>Advantages of Functions</h2>
+<div class="meta"><span class="pg">pp. 136–139</span><label class="studied"><input type="checkbox" data-unit="m5u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Functions let you "divide and conquer" a problem: split it into named parts, reuse them and fix bugs in one place <span class="pg">p. 136</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Code reusability</strong>: <code>int square(int n) { return n * n; }</code>, so <code>square(5)</code> gives 25 and <code>square(6)</code> gives 36 <span class="pg">p. 137</span>.</li>
+<li><strong>Better organisation</strong>: a payroll system with <code>calculateSalary()</code>, <code>printPayslip()</code> and <code>deductTax()</code> <span class="pg">p. 137</span>.</li>
+<li><strong>Easier debugging and maintenance</strong>: test functions individually.</li>
+<li><strong>Increased readability</strong>: <code>if (isValidPassword(password)) allowAccess();</code> reads like a sentence <span class="pg">p. 137</span>.</li>
+<li><strong>Avoiding redundancy</strong>: no copy-and-paste.</li>
+<li><strong>Fixing a bug</strong> in reused logic means fixing it in one place, the definition. Modularity is like a bakery with separate workers for dough, baking and packing (ITA) <span class="pg">p. 138</span>.</li>
+</ul>
+<p class="note-extra">Textbook slip: this unit's TMA on p. 139 repeats the do-while TMA from Module 4, Unit 2.</p>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Four benefits of functions; how functions help debugging; an average-of-two function <span class="pg">p. 138</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Functions promote reuse, reduce duplication, organise logic and make code easier to read, test and maintain <span class="pg">p. 138</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 137–138.</div>
+</section>
+
+<section class="unit" id="m5u3" data-toc="M5 U3 · Types of Functions" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 3</div><h2>Types of Functions</h2>
+<div class="meta"><span class="pg">pp. 140–145</span><label class="studied"><input type="checkbox" data-unit="m5u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>There are two families. <strong>Library functions</strong> are ready-made, like kitchen tools: include the header and call them. <strong>User-defined functions</strong> are your own recipes. User-defined functions are further classified by whether they take <strong>parameters</strong> and whether they <strong>return</strong> a value <span class="pg">pp. 141–142</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul><li><strong>Library examples</strong> <span class="pg">p. 141</span>: <code>sqrt(16)</code> and <code>pow(2, 3)</code> (gives 8) from <strong><code>&lt;cmath&gt;</code></strong>; <code>tolower('A')</code> from <strong><code>&lt;cctype&gt;</code></strong>.</li></ul>
+<div class="tbl"><table>
+<tr><th>User-defined type <span class="pg">pp. 142–143</span></th><th>Example</th><th>Use it when…</th></tr>
+<tr><td>No parameters, no return</td><td><code>void greetUser()</code></td><td>You just display a message</td></tr>
+<tr><td>Parameters, no return</td><td><code>void printSum(int a, int b)</code></td><td>You need input but no result back</td></tr>
+<tr><td>No parameters, returns value</td><td><code>int getCurrentYear()</code></td><td>You need a value but no input</td></tr>
+<tr><td>Parameters and return value</td><td><code>int multiply(int a, int b)</code></td><td>You need both input and a result. It is the most flexible and the best for calculations (ITA)</td></tr>
+</table></div>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Library vs user-defined; the four types; headers for <code>pow</code>/<code>sqrt</code> (&lt;cmath&gt;) and <code>tolower</code> (&lt;cctype&gt;); Celsius to Fahrenheit; a voting-eligibility function <span class="pg">p. 145</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Library functions are pre-built and included through headers. User-defined functions are written by the programmer and classified by whether they take parameters and return a value <span class="pg">p. 144</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 141–145.</div>
+</section>
+
+<section class="unit" id="m5u4" data-toc="M5 U4 · Function Declaration &amp; Call" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 4</div><h2>Function Declaration and Call</h2>
+<div class="meta"><span class="pg">pp. 146–152</span><label class="studied"><input type="checkbox" data-unit="m5u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Using a function has three steps. <strong>Declare</strong> it (a prototype telling the compiler its name, return type and parameters), <strong>define</strong> it (write the body) and <strong>call</strong> it (use it). The book's meal analogy: the menu item is the declaration, the recipe is the definition, and ordering the dish is the call <span class="pg">pp. 146–147</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int multiply(int, int);              // declaration (prototype)
+int main() {
+    int result = multiply(4, 5);     // call
+    cout &lt;&lt; "Product: " &lt;&lt; result;
+}
+int multiply(int a, int b) {         // definition
+    return a * b;
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 148</p>
+<ul>
+<li>A declaration is <strong>needed if the definition appears after <code>main()</code></strong>. If the definition comes before main(), a separate declaration isn't required <span class="pg">p. 147</span>.</li>
+<li>Calling an undeclared function gives a compiler error: "'greet' was not declared" <span class="pg">p. 149</span>.</li>
+<li><strong>Common mistakes</strong> <span class="pg">p. 149</span>: mismatched parameters or return type between declaration and definition; wrong arguments; forgetting to declare; declaring twice with different signatures.</li>
+<li><strong>Where to put the declaration (ITA)</strong>: "Above the main() function or in a header file" <span class="pg">p. 150</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Function declaration (prototype)</dt><dd>"tells the compiler the name, return type, and parameters of a function before it is actually defined." <span class="pg">p. 147</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Declaration vs definition vs call; writing prototypes (e.g., <code>float calculateArea(float, float);</code>); fixing a call that comes before the definition; "must a function always return a value?" (No: <code>void</code>) <span class="pg">p. 151</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A declaration informs the compiler about a function, a definition contains its code, and a call executes it. Declare before use, and make the declaration and definition match exactly <span class="pg">p. 151</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 147–151 · TMA p. 152.</div>
+</section>
+
+<!-- ================= MODULE SIX ================= -->
+<div class="module-banner" id="m6"><div class="kicker">Module Six · p. 153</div><h2>Arrays</h2></div>
+
+<section class="unit" id="m6u1" data-toc="M6 U1 · Introduction to Arrays" data-mod="Module Six">
+<header><div class="kicker">Module 6 · Unit 1</div><h2>Introduction to Arrays</h2>
+<div class="meta"><span class="pg">pp. 154–158</span><label class="studied"><input type="checkbox" data-unit="m6u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An array stores a <strong>fixed number</strong> of values of the <strong>same type</strong> in <strong>contiguous</strong> memory, like a row of numbered mailboxes. You reach each one by its index, starting at <strong>0</strong> <span class="pg">pp. 154–155</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Syntax</strong>: <code>data_type array_name[size];</code> e.g. <code>int numbers[5];</code> gives <code>numbers[0]</code>…<code>numbers[4]</code> <span class="pg">p. 155</span>.</li>
+<li><strong>Zero-based indexing</strong>: the first element is index 0 and the last is <code>size - 1</code>. <code>int scores[3] = {90, 80, 70};</code> gives <code>scores[0]</code> = 90 and <code>scores[2]</code> = 70 <span class="pg">p. 155</span>.</li>
+<li><strong>Out-of-bounds access</strong>: using <code>scores[3]</code> "might crash or give you a random result" <span class="pg">p. 156</span>.</li>
+<li><strong>Why use arrays</strong> <span class="pg">p. 155</span>: efficient grouping, indexed access, simplicity and easy loop processing.</li>
+<li>An array of 10 floats is declared as <code>float values[10];</code> (ITA) <span class="pg">p. 156</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Array</dt><dd>"An array is a data structure that allows you to store a fixed number of values of the same type." <span class="pg">p. 155</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>First and last index; declaring arrays; out-of-bounds access; storing 5 marks; even numbers 2–20 <span class="pg">pp. 157–158</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>An array is a fixed-size sequence of same-type elements in contiguous memory, indexed from 0 to size − 1 <span class="pg">p. 157</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 155–157.</div>
+</section>
+
+<section class="unit" id="m6u2" data-toc="M6 U2 · Array Initialisation" data-mod="Module Six">
+<header><div class="kicker">Module 6 · Unit 2</div><h2>Array Initialisation</h2>
+<div class="meta"><span class="pg">pp. 159–162</span><label class="studied"><input type="checkbox" data-unit="m6u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Initialising means filling the array with known values. If you don't, elements may contain <strong>garbage values</strong> (random data) <span class="pg">p. 159</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Method 1, at declaration</strong>: <code>int numbers[5] = {10, 20, 30, 40, 50};</code> Or let C++ count the size: <code>int numbers[] = {1, 2, 3};</code> (size 3) <span class="pg">p. 160</span>.</li>
+<li><strong>Method 2, manually afterwards</strong>: <code>marks[0] = 90; marks[1] = 85;</code> <span class="pg">p. 160</span>.</li>
+<li><strong>Method 3, with a loop</strong>: <code>for (int i = 0; i &lt; 5; i++) scores[i] = i * 10;</code>, which suits patterns <span class="pg">pp. 160–161</span>.</li>
+<li><strong>Default values</strong> <span class="pg">p. 161</span>: <strong>local</strong> arrays (inside a function) may hold garbage; <strong>global</strong> arrays are automatically set to zero.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Declaring vs initialising; local vs global defaults; a loop of squares; printing input in reverse <span class="pg">p. 162</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Arrays can be initialised at declaration or later, and loops are efficient for patterns. Uninitialised local arrays hold garbage, while global arrays default to zero <span class="pg">pp. 161–162</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 160–162.</div>
+</section>
+
+<section class="unit" id="m6u3" data-toc="M6 U3 · Passing Arrays to Functions" data-mod="Module Six">
+<header><div class="kicker">Module 6 · Unit 3</div><h2>Passing an Array to a Function</h2>
+<div class="meta"><span class="pg">pp. 163–167</span><label class="studied"><input type="checkbox" data-unit="m6u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>When you pass an array to a function, C++ passes the <strong>address of its first element</strong>, not a copy. The function can therefore read and <strong>change the original</strong> array. Because the function can't tell how long the array is, you also pass its <strong>size</strong> <span class="pg">p. 164</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int sumArray(int arr[], int size) {
+    int sum = 0;
+    for (int i = 0; i &lt; size; i++) sum += arr[i];
+    return sum;
+}
+int marks[4] = {70, 65, 80, 90};
+int total = sumArray(marks, 4);   // 305</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 165</p>
+<ul>
+<li><strong>Syntax</strong>: <code>void functionName(data_type arrayName[], int size);</code> <span class="pg">p. 164</span>.</li>
+<li>The textbook calls this <strong>pass by reference</strong>: the function "can access and modify the original array" <span class="pg">p. 164</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Why the size is passed; writing functions for the largest value, the average, or counting evens <span class="pg">pp. 166–167</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Arrays are passed by reference (only the address is passed). Always include the size, and remember that functions can read or modify the contents <span class="pg">p. 166</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 164–166.</div>
+</section>
+
+<section class="unit" id="m6u4" data-toc="M6 U4 · Multi-Dimensional Arrays" data-mod="Module Six">
+<header><div class="kicker">Module 6 · Unit 4</div><h2>Multi-Dimensional Arrays</h2>
+<div class="meta"><span class="pg">pp. 168–172</span><label class="studied"><input type="checkbox" data-unit="m6u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A 2D array is an "array of arrays": a table with <strong>rows and columns</strong>, like a school timetable. Each value has two indices, <code>[row][column]</code> <span class="pg">pp. 168–169</span>.</p>
+<p class="note-extra">The contents page calls this unit "Function Declaration and Call", but the unit is about multi-dimensional arrays, as the course structure on p. 9 says. Also, p. 169 says <code>int matrix[2][3]</code> gives "3 rows and 4 columns… 12 integers". That is wrong: it is <strong>2 rows × 3 columns = 6</strong> elements, as the index list printed just below it shows.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int matrix[2][3] = { {1, 2, 3}, {4, 5, 6} };   // row-wise block
+int matrix[2][3] = {1, 2, 3, 4, 5, 6};         // flat: still row by row
+int matrix[2][3] = {1, 2};                     // remaining four are 0
+int value = matrix[1][2];                      // 2nd row, 3rd column = 6
+for (int row = 0; row &lt; 2; row++)
+    for (int col = 0; col &lt; 3; col++) cout &lt;&lt; matrix[row][col] &lt;&lt; " ";</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 169–170</p>
+<ul>
+<li>Use <strong>nested loops</strong>: the outer loop for rows and the inner loop for columns <span class="pg">p. 170</span>.</li>
+<li><strong>Uses</strong> <span class="pg">p. 171</span>: grades of students across subjects, matrices, game boards (chess, tic-tac-toe), images (pixels), timetables.</li>
+<li>A 4×4 integer array is declared as <code>int arr[4][4];</code> (ITA) <span class="pg">p. 171</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Declaring and initialising; reading an element at [row][col]; a 3×3 matrix of 1–9; the sum of all elements; tic-tac-toe; student averages <span class="pg">p. 172</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A multi-dimensional array stores data in rows and columns. It is declared as <code>arr[rows][columns]</code>, accessed with two indices, and useful for grids, matrices and images <span class="pg">pp. 171–172</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 169–172.</div>
+</section>
+
+<!-- ================= MODULE SEVEN ================= -->
+<div class="module-banner" id="m7"><div class="kicker">Module Seven · p. 173</div><h2>Object-Oriented Programming (OOP)</h2></div>
+
+<section class="unit" id="m7u1" data-toc="M7 U1 · Introduction to OOP" data-mod="Module Seven">
+<header><div class="kicker">Module 7 · Unit 1</div><h2>Introduction to Object-Oriented Programming</h2>
+<div class="meta"><span class="pg">pp. 174–178</span><label class="studied"><input type="checkbox" data-unit="m7u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>OOP organises software around <strong>objects</strong> (things with data and behaviours) rather than around step-by-step actions. A phone has data (brand, battery level) and behaviours (call, message). The <strong>class</strong> is the blueprint and the <strong>object</strong> is an instance built from it <span class="pg">pp. 174–175</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>"Six pillars" <span class="pg">pp. 175–176</span></th><th>Meaning</th><th>Book's analogy</th></tr>
+<tr><td><strong>Class</strong></td><td>A blueprint defining data and methods. It stores no actual data itself</td><td>A house blueprint</td></tr>
+<tr><td><strong>Object</strong></td><td>An actual instance with real values. <strong>No memory is allocated until an object is created</strong></td><td>The real house built from the blueprint</td></tr>
+<tr><td><strong>Encapsulation</strong></td><td>Keeping data and the methods that use it together in the object, and restricting direct access (private data, public methods)</td><td>A vending machine</td></tr>
+<tr><td><strong>Abstraction</strong></td><td>Showing only essential features and hiding complex details</td><td>Driving a car without knowing the engine</td></tr>
+<tr><td><strong>Inheritance</strong></td><td>A child (derived) class reuses the attributes and behaviours of a parent (base) class</td><td>A child inherits traits; <code>Dog</code> from <code>Animal</code></td></tr>
+<tr><td><strong>Polymorphism</strong></td><td>"Many forms": one interface, multiple implementations. <strong>Compile-time</strong> = function overloading; <strong>runtime</strong> = method overriding</td><td>"Run" a race, a business or a program</td></tr>
+</table></div>
+<ul>
+<li><strong>OOP vs procedural (ITA)</strong>: procedural focuses on functions and flow, while OOP focuses on objects and classes <span class="pg">p. 177</span>.</li>
+<li>The summary names the four key concepts as <strong>encapsulation, abstraction, inheritance and polymorphism</strong> <span class="pg">p. 177</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Defining the six pillars; compile-time vs runtime polymorphism; how encapsulation secures code; a Student class diagram <span class="pg">pp. 177–178</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>OOP organises code into objects created from classes. Its key concepts are encapsulation, abstraction, inheritance and polymorphism, and it mirrors real life for clarity and flexibility <span class="pg">p. 177</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 175–177.</div>
+</section>
+
+<section class="unit" id="m7u2" data-toc="M7 U2 · Class Declaration" data-mod="Module Seven">
+<header><div class="kicker">Module 7 · Unit 2</div><h2>Classes Declaration</h2>
+<div class="meta"><span class="pg">pp. 179–183</span><label class="studied"><input type="checkbox" data-unit="m7u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A class is a <strong>user-defined data type</strong> that groups data members and member functions, like a cookie mould: each cookie (object) has the same shape but its own ingredients <span class="pg">p. 180</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>class BankAccount {
+private:
+    double balance;                          // hidden
+public:
+    void deposit(double amount) { balance += amount; }
+    double getBalance() { return balance; }
+};                                           // ← semicolon required!</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 181</p>
+<ul>
+<li>Declare with the keyword <code>class</code>. The declaration <strong>ends with a semicolon</strong>, and forgetting it causes a compilation error (ITA) <span class="pg">pp. 180, 182</span>.</li>
+<li><strong>public</strong> members can be accessed from outside the class. <strong>private</strong> members can be accessed only by the class's own functions <span class="pg">p. 181</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Class</dt><dd>"A class is a user-defined data type in C++. It groups data members (variables) and member functions (methods) that operate on the data." <span class="pg">p. 180</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Class syntax and the semicolon; public vs private; a Book class; a Rectangle with private length and width and public area <span class="pg">p. 183</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A class is a blueprint, declared with <code>class</code> and ending with a semicolon. Access specifiers (public, private) control access to its data and methods <span class="pg">p. 182</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 180–183.</div>
+</section>
+
+<section class="unit" id="m7u3" data-toc="M7 U3 · Class Members &amp; Methods" data-mod="Module Seven">
+<header><div class="kicker">Module 7 · Unit 3</div><h2>Class Members and Methods</h2>
+<div class="meta"><span class="pg">pp. 184–188</span><label class="studied"><input type="checkbox" data-unit="m7u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A class has two kinds of members. <strong>Data members</strong> are variables that hold the object's state. <strong>Member functions (methods)</strong> are the actions the object can perform <span class="pg">p. 185</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li>Methods display information, perform calculations, update data and communicate with other parts of the program <span class="pg">p. 185</span>.</li>
+<li>A method can be defined <strong>inside</strong> the class, or <strong>declared inside and defined outside</strong> using the <strong>scope resolution operator <code>::</code></strong>, which keeps the class clean when bodies are long <span class="pg">p. 186</span>:</li>
+</ul>
+<pre><code>class Circle { public: float radius; float area(); };
+float Circle::area() { return 3.14 * radius * radius; }</code></pre>
+<ul>
+<li><strong>Best practices</strong> <span class="pg">p. 186</span>: keep data members private with public access functions; use meaningful names; keep functions short.</li>
+<li>Members are accessed through an object with the <strong>dot operator (.)</strong> (ITA) <span class="pg">p. 187</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The two kinds of members; inside vs outside definitions (<code>::</code>); Car, Employee and Book classes <span class="pg">pp. 187–188</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Data members hold attributes and member functions define behaviour. Public members are accessible outside the class, private ones aren't, and the dot operator accesses members <span class="pg">p. 187</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 185–188.</div>
+</section>
+
+<section class="unit" id="m7u4" data-toc="M7 U4 · Dot Operator" data-mod="Module Seven">
+<header><div class="kicker">Module 7 · Unit 4</div><h2>Dot Operator in C++</h2>
+<div class="meta"><span class="pg">pp. 189–193</span><label class="studied"><input type="checkbox" data-unit="m7u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>The dot operator connects an object to its members: <code>objectName.memberName</code>. It works like a key that opens a car's features: <code>myCar.colour</code>, <code>myCar.startEngine()</code> <span class="pg">pp. 189–190</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>Book b1;
+b1.title = "Learn C++";   // access a data member
+b1.pages = 200;
+b1.displayDetails();      // call a member function</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 191</p>
+<ul>
+<li>Use <code>.</code> with <strong>object variables</strong>. For <strong>pointers</strong>, use the arrow <code>-&gt;</code> <span class="pg">p. 191</span>.</li>
+<li><strong>Private members cannot be accessed directly</strong> with the dot operator. Use public getter/setter functions (ITA) <span class="pg">p. 192</span>.</li>
+<li>Calling <code>show()</code> on object <code>emp1</code>: <code>emp1.show();</code> (ITA) <span class="pg">p. 192</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li><code>.</code> vs <code>-&gt;</code>; whether private members can be accessed; Movie and Laptop classes <span class="pg">pp. 192–193</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The dot operator accesses an object's members, to read or update variables and to call methods <span class="pg">p. 192</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 190–192.</div>
+</section>
+
+<!-- ================= MODULE EIGHT ================= -->
+<div class="module-banner" id="m8"><div class="kicker">Module Eight · p. 194</div><h2>Object-Oriented Programming II</h2></div>
+
+<section class="unit" id="m8u1" data-toc="M8 U1 · Constructors" data-mod="Module Eight">
+<header><div class="kicker">Module 8 · Unit 1</div><h2>Constructors</h2>
+<div class="meta"><span class="pg">pp. 195–200</span><label class="studied"><input type="checkbox" data-unit="m8u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A constructor is a special member function that runs <strong>automatically when an object is created</strong>, setting it up, like the first-time setup on a new phone. You never call it yourself <span class="pg">p. 195</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Rules</strong> <span class="pg">p. 196</span>: it has the <strong>same name as the class</strong>; <strong>no return type, not even void</strong>; it is called automatically on creation.</li>
+<li><strong>Why use them</strong> <span class="pg">p. 196</span>: automatic initialisation, overloading possibilities, cleaner code.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Type <span class="pg">pp. 196–198</span></th><th>Signature</th><th>Use</th></tr>
+<tr><td>Default</td><td><code>Student()</code></td><td>No parameters; sets default values</td></tr>
+<tr><td>Parameterised</td><td><code>Student(string n, int a)</code></td><td>Objects with specific values: <code>Student s1("Alice", 19);</code></td></tr>
+<tr><td>Copy</td><td><code>Student(const Student &amp;s)</code></td><td>Initialises a new object by copying another</td></tr>
+</table></div>
+<ul>
+<li><strong>Constructor overloading</strong> <span class="pg">p. 198</span>: several constructors with different parameter lists, e.g. <code>Book()</code> sets "Untitled" and 0 pages, while <code>Book(string t, int p)</code> takes values.</li>
+<li><strong>Why no return type? (ITA)</strong> "they are called for setup, not computation" <span class="pg">p. 199</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Constructor</dt><dd>"A constructor is a special member function that is automatically called whenever an object of a class is created." <span class="pg">p. 195</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Constructor rules; the three types; overloading; BankAccount with default (balance 0) and parameterised constructors <span class="pg">p. 200</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Constructors initialise objects automatically. They share the class name and have no return type. C++ supports default, parameterised and copy constructors, and they can be overloaded <span class="pg">p. 199</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 196–200.</div>
+</section>
+
+<section class="unit" id="m8u2" data-toc="M8 U2 · Destructors" data-mod="Module Eight">
+<header><div class="kicker">Module 8 · Unit 2</div><h2>Destructors</h2>
+<div class="meta"><span class="pg">pp. 201–205</span><label class="studied"><input type="checkbox" data-unit="m8u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A destructor runs <strong>automatically when an object is destroyed</strong> and cleans up (frees memory, closes files), like cleaning up after a party. Without cleanup you get <strong>memory leaks</strong> <span class="pg">p. 201</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Property <span class="pg">p. 203</span></th><th>Destructor</th></tr>
+<tr><td>Name</td><td>Same as the class, prefixed with a tilde <code>~</code>: <code>~Book()</code></td></tr>
+<tr><td>Return type</td><td>None (not even void)</td></tr>
+<tr><td>Parameters</td><td>None</td></tr>
+<tr><td>Overloading</td><td><strong>Not allowed</strong></td></tr>
+<tr><td>Called automatically</td><td>Yes, when the object is destroyed</td></tr>
+</table></div>
+<ul>
+<li><strong>When it is called</strong> <span class="pg">p. 204</span>: at the end of the program for global objects; when a local object goes out of scope; when an object is <code>delete</code>d.</li>
+<li><strong>Purpose</strong> <span class="pg">p. 203</span>: free dynamic memory (from <code>new</code>); close files or connections; clean up temporary data; prevent memory leaks.</li>
+<li>If you don't write one, C++ provides a default destructor, "but it might not free dynamic memory if you allocated it with new" (ITA) <span class="pg">p. 204</span>.</li>
+<li><code>Book myBook;</code> prints "Book object created." then "Book object destroyed." <span class="pg">p. 202</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Destructor syntax (<code>~</code>); why it can't be overloaded; when it is called; constructor vs destructor; a Logger or FileManager class <span class="pg">p. 205</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Destructors clean up when an object is destroyed. They have the class name with <code>~</code>, take no parameters and can't be overloaded <span class="pg">pp. 204–205</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 202–205.</div>
+</section>
+
+<section class="unit" id="m8u3" data-toc="M8 U3 · Friend Functions" data-mod="Module Eight">
+<header><div class="kicker">Module 8 · Unit 3</div><h2>Friend Functions</h2>
+<div class="meta"><span class="pg">pp. 206–211</span><label class="studied"><input type="checkbox" data-unit="m8u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A friend function is <strong>not a member</strong> of the class but is allowed to access its <strong>private and protected</strong> members, like a trusted guest allowed into locked rooms <span class="pg">p. 206</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>class Box {
+private: int length;
+public:  Box() { length = 0; }
+         friend void printLength(Box b);   // declared inside with 'friend'
+};
+void printLength(Box b) { cout &lt;&lt; b.length; }   // defined outside, like a normal function</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 207–208</p>
+<ul>
+<li><strong>Why use one</strong> <span class="pg">p. 207</span>: to operate on <strong>two classes at once</strong>; for <strong>operator overloading</strong> (+, &lt;&lt;, &gt;&gt;); as a "trusted helper".</li>
+<li><strong>Two classes</strong> <span class="pg">pp. 208–209</span>: a forward declaration <code>class B;</code>, then <code>friend void display(A, B);</code> inside both classes.</li>
+<li><strong>Features</strong> <span class="pg">p. 209</span>: keyword <code>friend</code>; declared inside and defined outside; can access private members; is <strong>not</strong> a member; <strong>can</strong> be overloaded; usually takes objects as arguments.</li>
+<li>One function <strong>can be a friend to multiple classes</strong> (ITA) <span class="pg">p. 210</span>.</li>
+<li><strong>Best practice</strong>: use them sparingly, because they bend encapsulation <span class="pg">p. 209</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Friend function</dt><dd>"A friend function is a function that is not a member of a class but still has access to the class's private and protected members." <span class="pg">p. 207</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Friend vs member function; syntax; why to use them carefully; a Rectangle area friend; Student and Teacher with one friend <span class="pg">p. 211</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A friend function is not part of the class but can access its private data. It is declared inside with <code>friend</code> and defined outside, and it helps with operator overloading and inter-class work <span class="pg">p. 210</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 207–211.</div>
+</section>
+
+<section class="unit" id="m8u4" data-toc="M8 U4 · Array of Objects" data-mod="Module Eight">
+<header><div class="kicker">Module 8 · Unit 4</div><h2>Array of Objects</h2>
+<div class="meta"><span class="pg">pp. 212–217</span><label class="studied"><input type="checkbox" data-unit="m8u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Just as an array holds many ints, an array of objects holds many objects of the same class, such as a list of students. Each one is reached by index and keeps its own data <span class="pg">pp. 212–213</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>Student students[3];                 // ClassName objectArray[size];
+for (int i = 0; i &lt; 3; i++) students[i].inputData();
+for (int i = 0; i &lt; 3; i++) students[i].displayData();</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 213–214</p>
+<ul>
+<li><strong>Why use them</strong> <span class="pg">p. 213</span>: to manage many similar objects, use loops for all of them, and reduce repetition.</li>
+<li>Declaring 5 Book objects: <code>Book books[5];</code>. The second student's name is <code>students[1].name</code> (ITA) <span class="pg">p. 215</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 215</span>: use loops; use constructors to initialise; check array bounds; organise logic into functions.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Declaring and accessing object arrays; 4 Books; 5 Employees showing salaries above 50,000 <span class="pg">p. 216</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>An array of objects holds multiple objects of one class, accessed by index and usually processed with loops <span class="pg">p. 216</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 213–216.</div>
+</section>
+
+<!-- ================= MODULE NINE ================= -->
+<div class="module-banner" id="m9"><div class="kicker">Module Nine · p. 218</div><h2>Function and Operator Overloading</h2></div>
+
+<section class="unit" id="m9u1" data-toc="M9 U1 · Function Overloading" data-mod="Module Nine">
+<header><div class="kicker">Module 9 · Unit 1</div><h2>Function Overloading</h2>
+<div class="meta"><span class="pg">pp. 219–223</span><label class="studied"><input type="checkbox" data-unit="m9u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Function overloading means several functions share <strong>one name</strong> but have <strong>different parameter lists</strong>, just as "play" means different things in different contexts. The compiler picks the right one from the <strong>function signature</strong> <span class="pg">pp. 219–220</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li>Overloaded versions must differ in the <strong>number, type or order</strong> of parameters <span class="pg">p. 220</span>.</li>
+<li><strong>They cannot differ only by return type</strong>: <code>int show(); double show();</code> is <strong>invalid</strong> <span class="pg">pp. 220–221</span>.</li>
+<li>Valid: <code>void print(int i); void print(double d); void print(string s);</code> <span class="pg">p. 221</span>.</li>
+<li><strong>Benefits</strong> <span class="pg">p. 220</span>: cleaner code, readability, fewer names to remember. It also works inside classes, e.g. <code>Printer::display(int)</code> and <code>display(string)</code> <span class="pg">p. 221</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Function overloading</dt><dd>"a feature in C++ that allows multiple functions to have the same name but with different: Number of parameters; Types of parameters; Order of parameters" <span class="pg">p. 220</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Valid vs invalid overloads (return type only); overloaded <code>multiply()</code>; an <code>area()</code> for circle, rectangle and triangle <span class="pg">p. 223</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Function overloading uses one name for different tasks. The versions must differ by parameters, not return type <span class="pg">p. 222</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 220–223.</div>
+</section>
+
+<section class="unit" id="m9u2" data-toc="M9 U2 · Operator Overloading" data-mod="Module Nine">
+<header><div class="kicker">Module 9 · Unit 2</div><h2>Operator Overloading</h2>
+<div class="meta"><span class="pg">pp. 224–228</span><label class="studied"><input type="checkbox" data-unit="m9u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Operator overloading gives operators like <code>+</code> or <code>==</code> a meaning for <strong>your own classes</strong>, so that, for example, <code>p1 + p2</code> adds two Points. Your objects then behave like built-in types <span class="pg">pp. 224–225</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>class Point {
+public:
+    int x, y;
+    Point(int a, int b) { x = a; y = b; }
+    Point operator+(Point p) { return Point(x + p.x, y + p.y); }   // keyword 'operator'
+};</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 225</p>
+<ul>
+<li><strong>Syntax</strong>: the keyword <code>operator</code> followed by the symbol <span class="pg">p. 225</span>.</li>
+<li><strong>Can be overloaded</strong> <span class="pg">p. 226</span>: arithmetic, relational, assignment (<code>= += -=</code>), unary (<code>++ --</code>), and others such as <code>[] () -&gt; new delete</code>.</li>
+<li><strong>Cannot be overloaded</strong> <span class="pg">p. 226</span>: <strong><code>::</code>, <code>.</code>, <code>.*</code>, <code>sizeof</code>, <code>typeid</code></strong>. These are "tied to core syntax and behaviour of the language" (ITA) <span class="pg">p. 226</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 226</span>: use member or friend functions; keep operations logical (don't make <code>+</code> subtract); stay consistent with built-in behaviour.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Which operators can't be overloaded; overloading <code>+</code> for Distance, Time or Complex; <code>==</code>/<code>!=</code> for Money <span class="pg">pp. 227–228</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Operator overloading gives new meanings to operators for user-defined types. Use it when it improves clarity and keeps expected behaviour <span class="pg">p. 227</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 225–228.</div>
+</section>
+
+<section class="unit" id="m9u3" data-toc="M9 U3 · Exception Handling" data-mod="Module Nine">
+<header><div class="kicker">Module 9 · Unit 3</div><h2>Exception Handling</h2>
+<div class="meta"><span class="pg">pp. 229–234</span><label class="studied"><input type="checkbox" data-unit="m9u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An exception is a <strong>runtime error</strong> that interrupts the normal flow, such as dividing by zero or opening a missing file. Instead of crashing, C++ lets you <strong>try</strong> risky code, <strong>throw</strong> when something goes wrong, and <strong>catch</strong> and handle it. The book compares it to a fire alarm: the room is <em>try</em>, raising the alarm is <em>throw</em>, and the fire service is <em>catch</em> <span class="pg">pp. 229–230</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>try {
+    if (b == 0) throw "Cannot divide by zero!";
+    cout &lt;&lt; a / b;
+} catch (const char* msg) {
+    cout &lt;&lt; "Error: " &lt;&lt; msg &lt;&lt; endl;
+} catch (...) {                         // catch-all
+    cout &lt;&lt; "Unknown error occurred!";
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 231–232</p>
+<ul>
+<li><strong>Examples of exceptions</strong> <span class="pg">p. 230</span>: dividing by zero, an invalid array index, a missing file, letters entered instead of numbers.</li>
+<li><strong>You can throw different types</strong> <span class="pg">p. 231</span>: <code>throw 404;</code>, <code>throw "Invalid access!";</code>, <code>throw runtime_error("File not found");</code>.</li>
+<li>The catch type must <strong>match</strong> the thrown type. Use multiple catch blocks, or <code>catch (...)</code> for anything <span class="pg">p. 232</span>.</li>
+<li>If <strong>no catch matches</strong>, "The program terminates" (ITA) <span class="pg">p. 233</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 232</span>: use exceptions only for serious or unexpected errors; clean up resources; don't use them for normal flow; prefer specific catches; keep try blocks short.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Exception</dt><dd>"An exception is an event that occurs during program execution and disrupts the normal flow of instructions." <span class="pg">p. 230</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The roles of try, throw and catch; an uncaught exception; specific vs generic catch; a division-by-zero program; a missing file <span class="pg">pp. 233–234</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Exceptions are runtime errors handled with try, throw and catch. Match the catch type to the thrown type. Good handling means a better user experience and safer applications <span class="pg">p. 233</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 230–234.</div>
+</section>
+
+<!-- ================= MODULE TEN ================= -->
+<div class="module-banner" id="m10"><div class="kicker">Module Ten · p. 235</div><h2>File Input/Output</h2></div>
+
+<section class="unit" id="m10u1" data-toc="M10 U1 · File I/O Steps" data-mod="Module Ten">
+<header><div class="kicker">Module 10 · Unit 1</div><h2>General File I/O Steps</h2>
+<div class="meta"><span class="pg">pp. 236–241</span><label class="studied"><input type="checkbox" data-unit="m10u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>File I/O lets a program <strong>save data to disk and read it back</strong>, so it "remembers" things after closing. It uses streams just like <code>cin</code>/<code>cout</code>, but connected to files <span class="pg">pp. 236–237</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Three stream classes</strong> from <strong><code>&lt;fstream&gt;</code></strong> <span class="pg">p. 237</span>: <code>ifstream</code> (input file stream: read); <code>ofstream</code> (output file stream: write); <code>fstream</code> (both).</li>
+<li><strong>The five steps</strong> <span class="pg">pp. 237–238</span>:</li>
+</ul>
+<div class="flow"><span>1. Include &lt;fstream&gt;</span><i>→</i><span>2. Declare the stream</span><i>→</i><span>3. Open the file</span><i>→</i><span>4. Read / write</span><i>→</i><span>5. Close</span></div>
+<pre><code>ofstream outFile("example.txt");          // open via constructor (or outFile.open("..."))
+outFile &lt;&lt; "This is an example of file writing in C++.";
+outFile.close();
+
+ifstream inFile("example.txt");
+string line;
+while (getline(inFile, line)) cout &lt;&lt; line &lt;&lt; endl;
+inFile.close();</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 238–239</p>
+<ul>
+<li><strong>If the file doesn't exist</strong>, <code>ofstream</code> <em>creates</em> it, while <code>ifstream</code> <em>fails</em> <span class="pg">p. 238</span>.</li>
+<li><strong>Close files</strong> to free resources and make sure data is saved (ITA) <span class="pg">p. 239</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 239</span>: check <code>.is_open()</code>; always close; use full paths if needed; avoid overwriting by accident.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The five steps; ifstream vs ofstream vs fstream; the header; what happens with a missing file; writing name and age to info.txt; writing and reading scores.txt <span class="pg">pp. 240–241</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>File I/O means reading from or writing to files. <code>&lt;fstream&gt;</code> provides ifstream, ofstream and fstream. Open the file, perform the operations, close it, and check for errors <span class="pg">p. 240</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 237–241.</div>
+</section>
+
+<section class="unit" id="m10u2" data-toc="M10 U2 · I/O Validation" data-mod="Module Ten">
+<header><div class="kicker">Module 10 · Unit 2</div><h2>I/O Validation</h2>
+<div class="meta"><span class="pg">pp. 242–246</span><label class="studied"><input type="checkbox" data-unit="m10u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Before trusting a file operation, <strong>check that it worked</strong>: did the file open, did the read succeed, have we reached the end? It's like testing your key before walking into a locked door <span class="pg">p. 242</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Function <span class="pg">p. 243</span></th><th>Returns true when…</th></tr>
+<tr><td><code>.is_open()</code></td><td>The file is open</td></tr>
+<tr><td><code>.fail()</code></td><td>An operation failed (e.g., invalid input or a failed open)</td></tr>
+<tr><td><code>.eof()</code></td><td>The end of file has been reached (only <em>after</em> a read fails at the end)</td></tr>
+<tr><td><code>.bad()</code></td><td>A serious error such as hardware failure</td></tr>
+<tr><td><code>.good()</code></td><td>None of the above errors has occurred</td></tr>
+</table></div>
+<pre><code>ifstream inFile("data.txt");
+if (!inFile.is_open()) { cout &lt;&lt; "Error: Could not open the file." &lt;&lt; endl; return 1; }
+string word;
+while (file &gt;&gt; word) cout &lt;&lt; word &lt;&lt; endl;   // read until end of file</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 243–244</p>
+<ul><li>"Avoid checking .eof() before reading. It only returns true after the last read fails due to reaching the end" <span class="pg">p. 244</span>. You can also test the stream directly with <code>if (!file)</code> <span class="pg">p. 244</span>.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>.fail() vs .eof() vs .bad() vs .good(); checking a file opened; a program that asks for a filename, opens it and prints each line <span class="pg">p. 246</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>I/O validation detects file errors early. Use .is_open() to check a file is accessible and .fail(), .eof(), .bad() and .good() to check stream states <span class="pg">p. 245</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 243–246.</div>
+</section>
+
+<section class="unit" id="m10u3" data-toc="M10 U3 · C++ Streams" data-mod="Module Ten">
+<header><div class="kicker">Module 10 · Unit 3</div><h2>C++ Streams</h2>
+<div class="meta"><span class="pg">pp. 247–252</span><label class="studied"><input type="checkbox" data-unit="m10u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A stream is a <strong>flow of data</strong>, either into the program (input) or out of it (output). The same operators <code>&gt;&gt;</code> and <code>&lt;&lt;</code> work for the keyboard and screen and for files <span class="pg">p. 247</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Type <span class="pg">p. 248</span></th><th>Objects</th><th>Purpose</th></tr>
+<tr><td>Input stream</td><td><code>cin</code>, <code>ifstream</code></td><td>Reads data from the user or a file</td></tr>
+<tr><td>Output stream</td><td><code>cout</code>, <code>ofstream</code></td><td>Sends data to the screen or a file</td></tr>
+<tr><td>Input/output stream</td><td><code>fstream</code></td><td>Reads and writes a file</td></tr>
+</table></div>
+<ul>
+<li><code>cin</code> and <code>cout</code> are objects of the classes <strong><code>istream</code> and <code>ostream</code></strong>, from <code>&lt;iostream&gt;</code> <span class="pg">p. 248</span>.</li>
+<li><strong>Opening modes</strong> <span class="pg">p. 250</span>: <code>ios::in</code> (read), <code>ios::out</code> (write), <code>ios::app</code> (append to the end), <code>ios::binary</code>, <code>ios::trunc</code> (clear contents). Combine them with <code>|</code>: <code>fstream file("data.txt", ios::in | ios::out | ios::app);</code></li>
+<li>To open a file for both reading and writing, use <code>fstream</code> with <code>ios::in | ios::out</code> (ITA) <span class="pg">p. 251</span>.</li>
+<li><strong>Buffering</strong> <span class="pg">p. 250</span>: output is held in a buffer and <strong>flushed</strong> when it's full or when <code>endl</code> or <code>flush</code> is used.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Defining a stream; the three file stream types; ios::app vs ios::trunc; cin/cout vs ifstream/ofstream <span class="pg">pp. 251–252</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Streams are objects for input and output. cin and cout are for the console, and ifstream, ofstream and fstream are for files. They share the same operators. Always close file streams <span class="pg">p. 251</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 248–252.</div>
+</section>
+
+<section class="unit" id="m10u4" data-toc="M10 U4 · Advanced File Functions" data-mod="Module Ten">
+<header><div class="kicker">Module 10 · Unit 4</div><h2>Advanced File-Related Functions and File Open Modes</h2>
+<div class="meta"><span class="pg">pp. 253–258</span><label class="studied"><input type="checkbox" data-unit="m10u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Beyond plain reading and writing, you can choose <strong>how</strong> a file opens (modes), <strong>check</strong> its state, and <strong>jump</strong> to any position inside it, which gives random access <span class="pg">p. 253</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Mode <span class="pg">p. 254</span></th><th>Effect</th></tr>
+<tr><td><code>ios::in</code></td><td>Read only</td></tr>
+<tr><td><code>ios::out</code></td><td>Write only (overwrites by default)</td></tr>
+<tr><td><code>ios::app</code></td><td>Append: writes at the end</td></tr>
+<tr><td><code>ios::ate</code></td><td>Opens and moves the pointer to the end</td></tr>
+<tr><td><code>ios::trunc</code></td><td>Clears the contents if the file exists</td></tr>
+<tr><td><code>ios::binary</code></td><td>Binary mode for non-text data (images, compiled files)</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Positioning function <span class="pg">p. 255</span></th><th>Use</th><th>Memory aid</th></tr>
+<tr><td><code>.seekg(pos)</code></td><td>Move the <strong>get (read)</strong> pointer</td><td>g = get</td></tr>
+<tr><td><code>.seekp(pos)</code></td><td>Move the <strong>put (write)</strong> pointer</td><td>p = put</td></tr>
+<tr><td><code>.tellg()</code></td><td>Current read position</td><td></td></tr>
+<tr><td><code>.tellp()</code></td><td>Current write position</td><td></td></tr>
+</table></div>
+<pre><code>ifstream file("data.txt");
+file.seekg(9);     // 10th character (index starts at 0)
+char ch; file.get(ch);</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 255–256</p>
+<ul><li><strong>Use cases</strong> <span class="pg">p. 256</span>: logging with <code>ios::app</code>; jumping within large files with <code>.seekg()</code>; tracking positions with <code>.tellg()</code>/<code>.tellp()</code>; binary I/O for images and videos.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Four file modes; .fail() vs .bad(); seeking to the Nth character; .tellg() vs .tellp(); when to use ios::binary and ios::app <span class="pg">p. 258</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>C++ has several file open modes. Stream-state functions check operation status, and positioning functions allow random access to file content <span class="pg">p. 257</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 254–258.</div>
+</section>
+

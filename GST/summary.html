@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST211 Study Notes</title>
+<meta name="description" content="GST211 Philosophy, Logic and Human Existence: unit-by-unit study notes built from the course textbook.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470;
+  --border:#e2dfd6; --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --warn:#9a5b00; --warn-soft:#fdf1dc; --exam:#7a2e8c; --exam-soft:#f4e8f7;
+  --def:#1f4f99; --def-soft:#e8eef9; --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --radius:12px; --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3;
+    --border:#33383f; --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --warn:#f0b35a; --warn-soft:#3a2d17; --exam:#d79be6; --exam-soft:#352339;
+    --def:#8fb3ef; --def-soft:#1d2a40; --extra:#f29b85; --extra-soft:#3d2420;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3;
+  --border:#33383f; --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --warn:#f0b35a; --warn-soft:#3a2d17; --exam:#d79be6; --exam-soft:#352339;
+  --def:#8fb3ef; --def-soft:#1d2a40; --extra:#f29b85; --extra-soft:#3d2420;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:7px 12px;border-radius:999px;font:600 14px var(--font);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+#tocToggle{display:none}
+.layout{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 74px);overflow:auto;padding:20px 0 24px}
+nav.toc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px;line-height:1.35}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+nav.toc .mod{font-size:12px;color:var(--muted);margin:14px 10px 4px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+nav.toc .tick{width:16px;flex:none;color:var(--accent);font-weight:700}
+main{padding:24px 0 80px;min-width:0}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:24px}
+.hero h1{margin:0 0 4px;font-size:clamp(24px,4vw,34px);line-height:1.2}
+.hero .sub{color:var(--muted);margin:0 0 14px}
+.progress{margin-top:16px;font-size:14px;color:var(--muted)}
+.bar{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:6px;border:1px solid var(--border)}
+.bar > span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+section.unit{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:0 0 28px;box-shadow:var(--shadow);scroll-margin-top:72px}
+section.unit > header{border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:8px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+section.unit h2{margin:4px 0 6px;font-size:clamp(21px,3vw,27px);line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:14px}
+.studied{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:var(--text)}
+.studied input{width:18px;height:18px;accent-color:var(--accent)}
+.module-banner{margin:36px 0 14px;padding:0 4px}
+.module-banner .kicker{color:var(--muted)}
+.module-banner h2{margin:2px 0 0;font-size:20px}
+h3{font-size:17px;margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+h3 .ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font-size:14px;background:var(--surface-2);flex:none}
+h4{font-size:15.5px;margin:18px 0 4px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:3px 0}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text);white-space:nowrap;vertical-align:1px}
+.extra{display:inline-block;max-width:100%;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra);vertical-align:1px}
+p.extra{white-space:normal;max-width:100%}
+.note-extra{border-left:4px solid var(--extra);background:var(--extra-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+dl.defs{margin:8px 0;display:grid;gap:10px}
+dl.defs div{background:var(--def-soft);border-radius:10px;padding:10px 14px}
+dl.defs dt{font-weight:700;color:var(--def)}
+dl.defs dd{margin:2px 0 0}
+.box{border-radius:10px;padding:12px 16px;margin:10px 0}
+.box.exam{background:var(--exam-soft)}
+.box.exam h3{margin-top:0;color:var(--exam)}
+.box.recap{background:var(--accent-soft)}
+.box.recap h3{margin-top:0;color:var(--accent-text)}
+.box.src{background:var(--surface-2);font-size:14.5px}
+.box.src h3{margin-top:0}
+.example{border:1px dashed var(--border);border-radius:10px;padding:10px 14px;margin:10px 0}
+.example strong:first-child{color:var(--warn)}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl.wide table{min-width:640px}
+.tbl.wide::before{content:"Swipe sideways to see the whole table →";display:none;font-size:12.5px;color:var(--muted);padding:6px 10px 0}
+@media (max-width:700px){.tbl.wide::before{display:block}}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:700}
+tr:last-child td{border-bottom:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600}
+.flow i{font-style:normal;color:var(--muted)}
+.totop{position:fixed;right:16px;bottom:16px;z-index:15;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px 16px 40px}
+@media (max-width:959px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  #tocToggle{display:inline-flex}
+  nav.toc{position:fixed;top:55px;left:0;right:0;bottom:0;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none;overflow:auto;overscroll-behavior:contain;background:var(--surface);padding:16px;z-index:19;display:none;border-top:1px solid var(--border)}
+  nav.toc.open{display:block}
+  section.unit{padding:18px 16px}
+  .hero{padding:18px 16px}
+}
+@media print{
+  .topbar,nav.toc,.totop,.studied{display:none!important}
+  .layout{display:block}
+  section.unit{break-inside:auto;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <button class="btn" id="tocToggle" aria-expanded="false" aria-controls="toc">☰ Contents</button>
+  <a class="btn primary" href="quiz.html">Take the quiz →</a>
+</div></div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol id="tocList"></ol>
+</nav>
+
+<main>
+<div class="hero">
+  <div class="kicker">GST211</div>
+  <h1>Philosophy, Logic and Human Existence</h1>
+  <p class="sub">Page numbers are printed textbook pages (in the PDF, add 4). Examples without a page number are my own illustrations of the textbook's ideas. <span class="extra">Not in textbook</span> marks anything added from outside the manual.</p>
+  <div class="progress"><span id="progText">0 of 12 units marked as studied</span><div class="bar"><span id="progBar"></span></div></div>
+</div>
+
+<!-- ================= MODULE ONE ================= -->
+<div class="module-banner" id="m1"><div class="kicker">Module One · p. 7</div><h2>Philosophy, Logic and Human Existence</h2></div>
+
+<!-- ============ M1 U1 ============ -->
+<section class="unit" id="m1u1" data-toc="M1 U1 · Origin &amp; Meaning of Philosophy" data-mod="Module One">
+<header>
+  <div class="kicker">Module 1 · Unit 1</div>
+  <h2>The Origin and Meaning of Philosophy</h2>
+  <div class="meta"><span class="pg">pp. 8–13</span><label class="studied"><input type="checkbox" data-unit="m1u1"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Philosophy means "the love of wisdom". It is the careful, reasoned study of the biggest questions: what is real, how we know things, what is right, and what life means <span class="pg">p. 9</span>. <strong>Logic</strong> is the part of philosophy that teaches correct reasoning <span class="pg">p. 10</span>. <strong>Human existence</strong> is what philosophy tries to understand. The conclusion puts it neatly: "Philosophy provides the questions, logic offers the tools for reasoning, and human existence gives meaning to these inquiries" <span class="pg">p. 12</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+  <li><strong>Etymology:</strong> from two Greek words, <em>Philo</em> (love) and <em>Sophia</em> (wisdom). The term is attributed to <strong>Pythagoras</strong>, who preferred to call himself a "philosopher" (a seeker of wisdom) rather than a "wise man" <span class="pg">p. 9</span>.</li>
+  <li><strong>Origins:</strong> ancient civilisations, particularly Greece, India and China. Thales, Socrates, Plato and Aristotle laid the foundation of Western thought <span class="pg">p. 9</span>. The summary dates it to ancient Greece around the 6th century BCE <span class="pg">p. 12</span>.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Historical period <span class="pg">p. 9</span></th><th>Main concern</th></tr>
+<tr><td>Pre-Socratic</td><td>The fundamental nature of the universe (cosmology)</td></tr>
+<tr><td>Classical</td><td>Socrates, Plato and Aristotle: ethics, metaphysics, political philosophy</td></tr>
+<tr><td>Medieval</td><td>The relationship between faith and reason</td></tr>
+<tr><td>Modern and Contemporary</td><td>Rationalism, empiricism, existentialism, analytical philosophy</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Branch <span class="pg">p. 9</span></th><th>Studies</th></tr>
+<tr><td>Metaphysics</td><td>Reality and existence</td></tr>
+<tr><td>Epistemology</td><td>Knowledge and belief</td></tr>
+<tr><td>Ethics</td><td>Morality and human values</td></tr>
+<tr><td>Logic</td><td>Reasoning and argumentation</td></tr>
+<tr><td>Aesthetics</td><td>Beauty and art</td></tr>
+<tr><td>Political philosophy</td><td>Government, justice and laws</td></tr>
+</table></div>
+<ul>
+  <li><strong>Importance of philosophy</strong> <span class="pg">p. 10</span>: critical thinking and problem-solving; ethical and moral guidance; scientific and technological advancement (AI, medicine, physics); politics and governance; personal development and self-reflection.</li>
+  <li><strong>Everyday applications</strong> <span class="pg">p. 10</span>: education, law and justice, medicine (medical ethics), business ethics, interpersonal relationships.</li>
+  <li><strong>Importance of logic</strong> <span class="pg">p. 11</span>: it enhances critical thinking, improves decision-making, supports scientific inquiry, strengthens communication and aids problem-solving.</li>
+  <li><strong>Existence and human existence</strong> <span class="pg">p. 11</span>: existence is the state of being. Human existence covers consciousness, purpose, identity and mortality. <strong>Sartre</strong> and <strong>Heidegger</strong> explored free will, responsibility and the search for purpose.</li>
+  <li><strong>How they connect</strong> <span class="pg">p. 11</span>:
+    <ul>
+      <li><strong>Philosophy and logic:</strong> philosophy relies on logic; "Without logic, philosophical discussions would lack coherence and validity."</li>
+      <li><strong>Philosophy and human existence:</strong> philosophy seeks the meaning and purpose of life.</li>
+      <li><strong>Logic and human existence:</strong> logical reasoning helps us decide and solve problems.</li>
+      <li><strong>Unified perspective:</strong> together they form a comprehensive framework.</li>
+    </ul></li>
+</ul>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Philosophy</dt><dd>"It is a systematic inquiry into fundamental questions about existence, knowledge, values, reason, and reality." <span class="pg">p. 9</span></dd></div>
+  <div><dt>Philosophy (etymology)</dt><dd>derived from "“Philo” (love) and “Sophia” (wisdom), which together mean "the love of wisdom."" <span class="pg">p. 9</span></dd></div>
+  <div><dt>Logic</dt><dd>"Logic is the branch of philosophy that deals with the principles of correct reasoning and valid argumentation." <span class="pg">p. 10</span></dd></div>
+  <div><dt>Existence</dt><dd>"Existence refers to the state of being, the reality of objects, beings, and phenomena." <span class="pg">p. 11</span></dd></div>
+  <div><dt>Human existence</dt><dd>"Human existence pertains to the unique aspects of human life, including consciousness, purpose, identity, and mortality." <span class="pg">p. 11</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li>A doctor deciding whether to switch off life support is using <strong>medical ethics</strong>, philosophy applied <span class="pg">p. 10</span>.</li>
+  <li>A lawyer arguing a case relies on legal reasoning and human rights, both grounded in philosophy <span class="pg">p. 10</span>.</li>
+  <li><strong>Answer key</strong> <span class="pg">p. 86</span>: Socrates is "widely regarded as the father of Western philosophy", while Thales of Miletus "is often cited as the first philosopher in the Western tradition".</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>The definition and etymology of philosophy (Philo + Sophia; Pythagoras).</li>
+  <li>The branches of philosophy and what each studies.</li>
+  <li>The father of Western philosophy (Socrates) vs the first philosopher (Thales).</li>
+  <li>The interconnection between philosophy, logic and human existence (TMA 1) <span class="pg">p. 13</span>.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Philosophy, "love of wisdom", began in ancient Greece around the 6th century BCE with thinkers such as Thales, Socrates, Plato and Aristotle. It explores fundamental questions about reality, knowledge, values, reason and human nature, and is divided into branches such as metaphysics, epistemology, ethics, logic and aesthetics <span class="pg">p. 12</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 1 pp. 9–11 · In-text answers p. 12 · Conclusion and summary p. 12 · SAQs pp. 12–13 · Answers pp. 86–88.</div>
+</section>
+
+<!-- ============ M1 U2 ============ -->
+<section class="unit" id="m1u2" data-toc="M1 U2 · Methods in Philosophy" data-mod="Module One">
+<header>
+  <div class="kicker">Module 1 · Unit 2</div>
+  <h2>The Methods in Philosophy</h2>
+  <div class="meta"><span class="pg">pp. 14–19</span><label class="studied"><input type="checkbox" data-unit="m1u2"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A method is a structured way of reaching a goal. Philosophers use different methods to examine ideas: arguing back and forth (dialectical), breaking ideas into parts (analytical), studying experience (phenomenological), interpreting texts (hermeneutical), testing ideas by results (pragmatic), relying on observation (empirical), reasoning beyond what can be tested (speculative) and using direct insight (intuitive) <span class="pg">pp. 15–16</span>. Know each method's <strong>proponents</strong>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Method <span class="pg">pp. 15–16</span></th><th>What it does</th><th>Proponents</th></tr>
+<tr><td><strong>Dialectical</strong></td><td>Dialogue between opposing viewpoints, resolving contradictions and developing new ideas</td><td>Socrates (Socratic Method), Hegel (Dialectical Idealism), Karl Marx (Dialectical Materialism)</td></tr>
+<tr><td><strong>Analytical</strong></td><td>Breaks complex concepts and arguments into simpler components for clarity and logical consistency</td><td>Bertrand Russell, Ludwig Wittgenstein</td></tr>
+<tr><td><strong>Phenomenological</strong></td><td>Directly studies human experience and consciousness without preconceived notions</td><td>Edmund Husserl, Martin Heidegger</td></tr>
+<tr><td><strong>Hermeneutical</strong></td><td>Interprets texts, meanings and human experiences in historical and cultural contexts</td><td>Hans-Georg Gadamer, Friedrich Schleiermacher</td></tr>
+<tr><td><strong>Pragmatic</strong></td><td>Judges ideas by their practical consequences and usefulness</td><td>Charles Peirce, William James, John Dewey</td></tr>
+<tr><td><strong>Empirical</strong></td><td>Treats observation and experience as the main sources of knowledge rather than pure reasoning</td><td>John Locke, David Hume, Francis Bacon</td></tr>
+<tr><td><strong>Speculative</strong></td><td>Abstract reasoning and theorising beyond empirical verification</td><td>Plato, Hegel</td></tr>
+<tr><td><strong>Intuitive</strong></td><td>Direct insight or instinctive understanding rather than systematic analysis</td><td>Henri Bergson</td></tr>
+</table></div>
+<p>The answer key also mentions a <strong>synthetic method</strong>, which "combines different ideas and concepts to form a comprehensive understanding", the opposite of analysis. The TMA asks you to distinguish analytic from synthetic <span class="pg">pp. 18, 88</span>.</p>
+<p><strong>Where the methods apply</strong> <span class="pg">pp. 16–17</span>:</p>
+<ul>
+  <li><strong>Critical thinking:</strong> analytical and dialectical.</li>
+  <li><strong>Problem-solving:</strong> pragmatic.</li>
+  <li><strong>Ethical and moral reasoning:</strong> hermeneutical and phenomenological.</li>
+  <li><strong>Scientific inquiry:</strong> empirical.</li>
+  <li><strong>Personal and spiritual growth:</strong> intuitive and speculative.</li>
+  <li><strong>Communication and debate:</strong> dialectical.</li>
+</ul>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Method</dt><dd>"A method is a systematic procedure, technique, or approach used to achieve a particular goal or outcome." <span class="pg">p. 14</span></dd></div>
+  <div><dt>Method in philosophy</dt><dd>"A method in philosophy refers to the systematic approaches and techniques employed by philosophers to analyse concepts, construct arguments, and explore fundamental questions about existence, knowledge, morality, and reality." <span class="pg">p. 15</span></dd></div>
+  <div><dt>Socratic method</dt><dd>"The Socratic Method functions through a process of questioning and dialogue." <span class="pg">p. 89</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li>A teacher asking a class probing questions until they find holes in their own assumptions is using the <strong>Socratic (dialectical)</strong> method.</li>
+  <li>A scientist running experiments uses the <strong>empirical</strong> method, which "lays the foundation for scientific research" <span class="pg">p. 16</span>.</li>
+  <li>A policy-maker who asks "Will this actually work in practice?" is thinking <strong>pragmatically</strong>.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Matching each method to its proponents (e.g., Husserl = phenomenological; Bergson = intuitive; Gadamer = hermeneutical).</li>
+  <li>Defining a method and a philosophical method.</li>
+  <li>The Socratic method; analytic vs synthetic method.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Philosophical methods structure intellectual inquiry and the building of coherent arguments. Different philosophers contributed distinct methods, each shaping how philosophical discourse evolves, and they are practical tools for rational thinking and problem-solving <span class="pg">p. 18</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 2 pp. 14–17 · In-text answers p. 17 · Conclusion and summary p. 18 · Answers pp. 88–89.</div>
+</section>
+
+<!-- ================= MODULE TWO ================= -->
+<div class="module-banner" id="m2"><div class="kicker">Module Two · p. 20</div><h2>Concepts in Philosophy</h2></div>
+
+<!-- ============ M2 U1 ============ -->
+<section class="unit" id="m2u1" data-toc="M2 U1 · Philosophical Concepts" data-mod="Module Two">
+<header>
+  <div class="kicker">Module 2 · Unit 1</div>
+  <h2>Philosophical Concepts</h2>
+  <div class="meta"><span class="pg">pp. 21–26</span><label class="studied"><input type="checkbox" data-unit="m2u1"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A concept is a general idea in your mind, such as "justice" or "being", that helps you sort and understand the world <span class="pg">p. 21</span>. Philosophers group concepts into types (descriptive, normative, analytical, metaphysical, epistemological, political/social). They also study the <strong>fundamental problems</strong> of philosophy, the deep questions that never go away, such as free will vs determinism <span class="pg">pp. 22–23</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<p><strong>Why concepts are useful</strong> <span class="pg">p. 22</span>: cognitive organisation (grouping similar ideas); communication (shared understanding of terms); problem-solving; scientific inquiry (the basis of theories and classifications); critical thinking.</p>
+<div class="tbl"><table>
+<tr><th>Type of philosophical concept <span class="pg">p. 22</span></th><th>Meaning</th><th>Textbook examples</th></tr>
+<tr><td>Descriptive</td><td>Describe observable phenomena</td><td>"justice," "truth," "beauty"</td></tr>
+<tr><td>Normative</td><td>Prescribe how things <em>ought</em> to be</td><td>"morality," "virtue," "duty"</td></tr>
+<tr><td>Analytical</td><td>Used in logical analysis and argumentation</td><td>"identity," "necessity," "causality"</td></tr>
+<tr><td>Metaphysical</td><td>Explore the fundamental nature of reality</td><td>"existence," "being," "substance"</td></tr>
+<tr><td>Epistemological</td><td>Deal with knowledge and belief</td><td>"truth," "justification," "rationality"</td></tr>
+<tr><td>Political and social</td><td>Relate to governance, society and power</td><td>"freedom," "equality," "authority"</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Fundamental problems <span class="pg">p. 23</span></th><th>Examples</th></tr>
+<tr><td>Metaphysical</td><td>The nature of reality; free will vs determinism; the nature of time and space</td></tr>
+<tr><td>Epistemological</td><td>The definition and limits of knowledge; scepticism; the reliability of perception and reason</td></tr>
+<tr><td>Ethical</td><td>The foundation of moral principles; moral relativism vs moral objectivism; justice and fairness</td></tr>
+<tr><td>Logical and analytical</td><td>The nature of truth and meaning; language and reality; the validity of arguments</td></tr>
+<tr><td>Political and social</td><td>The legitimacy of government authority; individual rights and duties; justice and equality</td></tr>
+<tr><td>Aesthetic</td><td>The nature of beauty and art; interpretation; subjectivity vs objectivity of aesthetic values</td></tr>
+</table></div>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Concept</dt><dd>"A concept is a fundamental building block of thought, representing an abstract idea or a mental construct that helps categorize and interpret the world." <span class="pg">p. 21</span></dd></div>
+  <div><dt>Concept in philosophy</dt><dd>"In philosophy, a concept is an abstract idea that represents the essence of objects, events, or relationships." <span class="pg">p. 22</span></dd></div>
+  <div><dt>Fundamental problems in philosophy</dt><dd>"deep and persistent questions that philosophers attempt to address regarding existence, knowledge, values, reason, mind, and language." <span class="pg">p. 23</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li>Arguing about whether a law is fair uses <strong>political and social</strong> concepts (equality, authority) and an <strong>ethical</strong> problem (justice and fairness).</li>
+  <li>Asking "Did I really choose to study this course, or was it decided by my background?" is the problem of <strong>free will vs determinism</strong> <span class="pg">p. 23</span>.</li>
+  <li>The summary notes that concepts "guide personal decisions, shape relationships, inform ethical choices" <span class="pg">p. 25</span>.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining a concept and a philosophical concept.</li>
+  <li>The uses of a concept (the TMA asks for four) <span class="pg">p. 25</span>.</li>
+  <li>The types of philosophical concepts with examples, especially descriptive vs normative.</li>
+  <li>Classifying fundamental problems (e.g., scepticism = epistemological; free will = metaphysical).</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>A concept is a general idea that helps us understand, classify and communicate about reality. Philosophical concepts are deeper ideas such as being, truth, freedom, morality and consciousness. Concepts structure knowledge, aid communication and problem-solving, and stimulate critical thinking <span class="pg">p. 25</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 1 pp. 21–23 · In-text answers p. 24 · Conclusion p. 24 · Summary p. 25 · Answers pp. 89–90.</div>
+</section>
+
+<!-- ============ M2 U2 ============ -->
+<section class="unit" id="m2u2" data-toc="M2 U2 · History &amp; Nature of Philosophy" data-mod="Module Two">
+<header>
+  <div class="kicker">Module 2 · Unit 2</div>
+  <h2>The History and Nature of Philosophy (Ancient and Medieval)</h2>
+  <div class="meta"><span class="pg">pp. 27–32</span><label class="studied"><input type="checkbox" data-unit="m2u2"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>The <strong>ancient period</strong> (6th century BCE to the 5th century CE) moved people from myths to reason in explaining the world <span class="pg">pp. 28–29</span>. The <strong>medieval period</strong> (5th–15th century CE) tried to bring <strong>faith and reason</strong> together, in Christianity, Islam and Judaism <span class="pg">p. 29</span>. Learn who belongs to which era and what each person is known for.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<p>The branches of philosophy are repeated here <span class="pg">p. 28</span>. Note that epistemology now includes knowledge "and its limitations" and political philosophy covers "government, justice, and rights". Philosophy develops critical thinking, helps us understand worldviews and cultures, enhances problem-solving, and provides a foundation for law, science and religion.</p>
+<h4>Ancient philosophy (6th century BCE to the fall of Rome, 5th century CE) <span class="pg">pp. 28–29</span></h4>
+<div class="tbl"><table>
+<tr><th>Period</th><th>Philosopher</th><th>Known for</th></tr>
+<tr><td rowspan="3">Pre-Socratic (6th–5th c. BCE)</td><td>Thales of Miletus</td><td>"considered the first philosopher": <strong>water</strong> is the fundamental principle of everything</td></tr>
+<tr><td>Heraclitus</td><td>Constant change: "everything flows"</td></tr>
+<tr><td>Parmenides</td><td>Change is an <strong>illusion</strong>; reality is unchanging</td></tr>
+<tr><td rowspan="3">Socratic and Classical (5th–4th c. BCE)</td><td>Socrates</td><td>The Socratic Method; ethical questions and self-examination</td></tr>
+<tr><td>Plato</td><td>The Theory of Forms; founded the Academy in Athens</td></tr>
+<tr><td>Aristotle</td><td>Logical reasoning, scientific classification, political philosophy</td></tr>
+<tr><td rowspan="2">Hellenistic (3rd c. BCE – 3rd c. CE)</td><td>Epicurus</td><td>Hedonism: pleasure and absence of pain</td></tr>
+<tr><td>Zeno of Citium</td><td>Founded <strong>Stoicism</strong>: virtue and rationality</td></tr>
+</table></div>
+<p><strong>Uniqueness of ancient philosophy</strong> <span class="pg">p. 29</span>: it focused on existence and the cosmos ("what constitutes the Universe?"), laid the groundwork for science, ethics and politics, and "Shifted from mythological to rational explanations of the world".</p>
+<h4>Medieval philosophy (5th–15th century CE) <span class="pg">pp. 29–30</span></h4>
+<div class="tbl"><table>
+<tr><th>Group</th><th>Philosopher</th><th>Known for</th></tr>
+<tr><td rowspan="2">Early medieval (5th–10th c.)</td><td>St. Augustine (354–430)</td><td>Integrated Christian theology with Neo-Platonism; divine illumination</td></tr>
+<tr><td>Boethius (477–524)</td><td><em>The Consolation of Philosophy</em>: fate and free will</td></tr>
+<tr><td rowspan="3">Islamic and Jewish (9th–12th c.)</td><td>Al-Farabi (872–950)</td><td>Political philosophy; harmonised Plato and Aristotle with Islamic thought</td></tr>
+<tr><td>Avicenna / Ibn Sina (980–1037)</td><td>Combined Aristotelian logic with Islamic theology</td></tr>
+<tr><td>Maimonides (1138–1204)</td><td>Reconciled Jewish faith with Aristotelian philosophy</td></tr>
+<tr><td rowspan="3">Scholastic (12th–15th c.)</td><td>St. Anselm (1033–1109)</td><td>The <strong>Ontological Argument</strong> for God's existence</td></tr>
+<tr><td>Thomas Aquinas (1225–1274)</td><td><strong>Thomism</strong>: integrating Aristotle with Christianity</td></tr>
+<tr><td>William of Ockham (1287–1347)</td><td><strong>Ockham's razor</strong>: simplicity in reasoning</td></tr>
+</table></div>
+<p><strong>Uniqueness of medieval philosophy</strong> <span class="pg">p. 30</span>: dominated by religious and theological concerns; sought harmony between faith and reason; heavily influenced by Aristotle and Plato; key to the development of universities and the scholastic method.</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Ancient period</dt><dd>"The ancient period of philosophy spans from the 6th century BCE to the fall of the Roman Empire (5th century CE)." <span class="pg">p. 28</span></dd></div>
+  <div><dt>Medieval period</dt><dd>"The medieval period (5th – 15th century CE) was characterised by the fusion of philosophical thought with religious doctrines, particularly within Christianity, Islam, and Judaism. The focus was on reconciling faith with reason." <span class="pg">p. 29</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li><strong>Heraclitus vs Parmenides</strong>: is your character always changing, or is there an unchanging "you"? The ancient debate still applies.</li>
+  <li><strong>Ockham's razor</strong> in daily life: when your phone won't charge, check the cable (simple explanation) before assuming the motherboard is broken.</li>
+  <li><strong>ITA</strong> <span class="pg">p. 30</span>: there were three ancient periods: Pre-Socratic, Socratic and Hellenistic.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Three ancient philosophers and their contributions (TMA 1) <span class="pg">p. 32</span>.</li>
+  <li>The focus of medieval philosophers: reconciling faith and reason (TMA 2).</li>
+  <li>Matching philosophers to ideas: Thales/water, Heraclitus/flux, Anselm/ontological argument, Ockham/razor, Zeno/Stoicism, Epicurus/hedonism.</li>
+  <li>The dates of the ancient and medieval periods.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Ancient philosophy began in Greece around the 6th century BCE, seeking rational explanations of nature through reason rather than myth (Socrates, Plato, Aristotle). Medieval philosophy (5th–15th century) linked philosophy with religion: Augustine, Boethius, Avicenna, Averroes, Anselm and Aquinas used reason to support theology. Together they moved thought "from myth to logic, and then to a synthesis of faith and reason" <span class="pg">p. 31</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 2 pp. 27–30 · In-text answers p. 30 · Conclusion and summary p. 31 · TMA p. 32 · Answers pp. 90–91.</div>
+</section>
+
+<!-- ================= MODULE THREE ================= -->
+<div class="module-banner" id="m3"><div class="kicker">Module Three · p. 33</div><h2>Ethics and Ethical Theories</h2></div>
+
+<!-- ============ M3 U1 ============ -->
+<section class="unit" id="m3u1" data-toc="M3 U1 · Ethics &amp; Ethical Theories" data-mod="Module Three">
+<header>
+  <div class="kicker">Module 3 · Unit 1</div>
+  <h2>Ethics and Ethical Theories</h2>
+  <div class="meta"><span class="pg">pp. 34–39</span><label class="studied"><input type="checkbox" data-unit="m3u1"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Ethics asks what is right and wrong and how we ought to act <span class="pg">p. 34</span>. There are <strong>four types of ethics</strong> (meta, normative, applied, descriptive) and several <strong>ethical theories</strong>, each a different way of deciding right from wrong: by results (consequentialism), by duty (deontology), by character (virtue ethics), by culture (relativism), by God's command, or by social agreement <span class="pg">pp. 35–36</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Type of ethics <span class="pg">p. 35</span></th><th>What it does</th></tr>
+<tr><td>Meta-ethics</td><td>Explores the nature, meaning and foundation of moral principles ("What is goodness?", "Is morality objective or subjective?")</td></tr>
+<tr><td>Normative ethics</td><td>Establishes moral standards that guide what people <em>should</em> do (e.g., consequentialism, deontology, virtue ethics)</td></tr>
+<tr><td>Applied ethics</td><td>Examines specific issues in fields such as medical, business and environmental ethics</td></tr>
+<tr><td>Descriptive ethics</td><td>Studies how people <em>actually</em> behave and what moral beliefs they hold</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Ethical theory <span class="pg">pp. 35–36</span></th><th>Basis of morality</th><th>Proponents</th></tr>
+<tr><td>Consequentialism (most common form: Utilitarianism)</td><td>The consequences of actions</td><td>Jeremy Bentham, John Stuart Mill</td></tr>
+<tr><td>Deontology (duty-based)</td><td>Adherence to rules or duties</td><td>Immanuel Kant</td></tr>
+<tr><td>Virtue ethics</td><td>Character and virtues rather than specific actions</td><td>Aristotle</td></tr>
+<tr><td>Ethical relativism</td><td>Morality is subjective, depending on cultural, social or personal perspective</td><td>Ruth Benedict, Gilbert Harman</td></tr>
+<tr><td>Divine command theory</td><td>Moral principles are dictated by divine authority</td><td>Religious perspectives</td></tr>
+<tr><td>Social contract theory</td><td>Agreements within society to promote collective well-being</td><td>Thomas Hobbes, John Locke, Jean-Jacques Rousseau</td></tr>
+</table></div>
+<p>The summary also mentions <strong>care ethics</strong>, "which stresses compassion and relationships" <span class="pg">p. 38</span>.</p>
+<ul>
+  <li><strong>Why be morally responsible?</strong> <span class="pg">p. 36</span>: social harmony; personal integrity; legal and professional standards; reputation and relationships; moral obligation.</li>
+  <li><strong>Why be a moral person?</strong> <span class="pg">p. 36</span>: ethics enhances well-being; guides decision-making; promotes trust and credibility; contributes to a just society; brings spiritual and philosophical fulfilment.</li>
+</ul>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Ethics</dt><dd>"Ethics is the branch of philosophy that deals with questions of morality, values, and principles governing human conduct. It seeks to determine what is right and wrong, good and bad, and how individuals ought to act in various situations." <span class="pg">p. 34</span></dd></div>
+  <div><dt>Theory</dt><dd>"A theory is a systematic explanation of a phenomenon based on principles and observations." <span class="pg">p. 35</span></dd></div>
+  <div><dt>Ethical theory</dt><dd>"Ethical theory is the systematic study of moral principles that determine what is right or wrong." <span class="pg">p. 35</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li><strong>Lying to save a friend:</strong> a <em>utilitarian</em> asks whether it produces the best outcome; a <em>Kantian</em> (deontologist) says lying breaks a duty, whatever the outcome; a <em>virtue ethicist</em> asks what an honest, caring person would do.</li>
+  <li>Hospital rules on patient consent are <strong>applied ethics</strong> (medical ethics).</li>
+  <li>A sociologist surveying what Nigerian students think about exam malpractice is doing <strong>descriptive ethics</strong>.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining ethics and ethical theory.</li>
+  <li>The four types of ethics, especially normative vs descriptive.</li>
+  <li>Three ethical theories, with proponents (TMA 1) <span class="pg">p. 39</span>.</li>
+  <li>Why be a moral person, even "in an unjust universe" (TMA 2).</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Ethics is the study of moral principles distinguishing right from wrong. It has four types: normative, meta, applied and descriptive. Theories include deontology (duty, Kant), consequentialism/utilitarianism (outcomes), virtue ethics (character), relativism (culture), divine command (God's will) and care ethics (compassion). Ethics guides personal, professional and social life <span class="pg">p. 38</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 1 pp. 34–36 · In-text answers p. 37 · Conclusion p. 37 · Summary p. 38 · TMA p. 39 · Answers pp. 91–92.</div>
+</section>
+
+<!-- ============ M3 U2 ============ -->
+<section class="unit" id="m3u2" data-toc="M3 U2 · Renaissance &amp; Modern Philosophy" data-mod="Module Three">
+<header>
+  <div class="kicker">Module 3 · Unit 2</div>
+  <h2>Renaissance and Modern Philosophy</h2>
+  <div class="meta"><span class="pg">pp. 40–45</span><label class="studied"><input type="checkbox" data-unit="m3u2"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>The <strong>Renaissance</strong> (14th–17th century) was a "rebirth": people rediscovered Greek and Roman learning and focused on human potential (humanism) and science, moving away from rigid medieval scholasticism <span class="pg">pp. 40–41</span>. <strong>Modern philosophy</strong> (17th–19th century) put reason, science and the individual at the centre, starting with Descartes' "I think, therefore I am" <span class="pg">pp. 41–42</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>Renaissance philosophy (14th–17th century)</h4>
+<p><strong>Characteristics</strong> <span class="pg">p. 41</span>: humanism; rejection of scholasticism; integration of science and philosophy; religious reformation; secular political philosophy; revival of classical texts (Plato, Aristotle, Epicurus).</p>
+<div class="tbl"><table>
+<tr><th>Renaissance proponent <span class="pg">p. 41</span></th><th>Known for</th></tr>
+<tr><td>Pico Della Mirandola (1463–1494)</td><td>Human potential and free will in his <em>Oration on the Dignity of Man</em></td></tr>
+<tr><td>Niccolò Machiavelli (1469–1527)</td><td>Political realism and power dynamics in <em>The Prince</em></td></tr>
+<tr><td>Erasmus of Rotterdam (1466–1536)</td><td>Christian humanism and moral philosophy</td></tr>
+<tr><td>Francis Bacon (1561–1626)</td><td>Advancement of empirical reasoning and the scientific method</td></tr>
+<tr><td>Giordano Bruno (1548–1600)</td><td>An infinite universe; rejected Aristotelian cosmology</td></tr>
+<tr><td>Galileo Galilei (1564–1642)</td><td>Combined scientific discoveries with philosophical inquiry</td></tr>
+</table></div>
+<h4>Modern philosophy (17th–19th century)</h4>
+<p><strong>Characteristics</strong> <span class="pg">p. 42</span>:</p>
+<ul>
+  <li><strong>Rationalism and empiricism:</strong> rationalists emphasised reason as the primary source of knowledge, while empiricists stressed sensory experience.</li>
+  <li>A scientific orientation.</li>
+  <li>A critique of tradition.</li>
+  <li>Epistemology and metaphysics.</li>
+  <li>Political and ethical thought: human rights, democracy.</li>
+  <li>An emphasis on subjectivity and personal autonomy.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Modern proponent <span class="pg">p. 42</span></th><th>Known for</th></tr>
+<tr><td>René Descartes (1596–1650)</td><td>Founded modern rationalism: <em>Cogito, ergo sum</em> ("I think, therefore I am")</td></tr>
+<tr><td>John Locke (1632–1704)</td><td>Empiricism: knowledge based on experience</td></tr>
+<tr><td>Baruch Spinoza (1632–1677)</td><td>A pantheistic view of God and reality</td></tr>
+<tr><td>Gottfried Wilhelm Leibniz (1646–1716)</td><td>Monads and mathematical logic</td></tr>
+<tr><td>David Hume (1711–1776)</td><td>A leading empiricist who questioned causality</td></tr>
+<tr><td>Immanuel Kant (1724–1804)</td><td>Bridged rationalism and empiricism: transcendental idealism</td></tr>
+<tr><td>G.W.F. Hegel (1770–1831)</td><td>Dialectical idealism and historical progress</td></tr>
+<tr><td>John Stuart Mill (1806–1873)</td><td>Utilitarianism and liberty</td></tr>
+<tr><td>Friedrich Nietzsche (1844–1900)</td><td>Criticised traditional morality; introduced existentialist ideas</td></tr>
+</table></div>
+<p>The summary adds George Berkeley as an empiricist, and Hobbes, Rousseau and Kant as shaping modern views on governance and morality <span class="pg">p. 44</span>.</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Renaissance philosophy</dt><dd>"Renaissance philosophy refers to the period of intellectual rebirth and revival of classical learning, primarily from the 14th to the 17th century." <span class="pg">p. 40</span></dd></div>
+  <div><dt>Modern philosophy</dt><dd>"Modern philosophy emerged in the 17th century and continued through the 19th century, marking a shift from traditional metaphysical and religious doctrines to an emphasis on reason, science, and individual autonomy." <span class="pg">p. 41</span></dd></div>
+  <div><dt>Humanism</dt><dd>"focuses on human potential, dignity, and the study of classical antiquity." <span class="pg">p. 41</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li>Doubting everything until you reach something certain ("I am thinking, so I exist") is Descartes' rationalist method.</li>
+  <li>Believing only what you can see and test is the empiricist stance of Locke and Hume.</li>
+  <li>Machiavelli's <em>The Prince</em> is still quoted in discussions of political power and "realpolitik".</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining Renaissance and modern philosophy, with their dates.</li>
+  <li>The characteristics of each, especially rationalism vs empiricism.</li>
+  <li>Matching proponents to ideas: Descartes/Cogito, Kant/transcendental idealism, Machiavelli/<em>The Prince</em>, Pico/<em>Oration</em>.</li>
+  <li>Differentiating the two eras (TMA 1) <span class="pg">p. 45</span>.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>The Renaissance revived classical thought through humanism and shifted from scholasticism toward reason and empirical inquiry (Pico, Erasmus, Machiavelli, Bruno, Galileo). Modern philosophy began with Descartes' rationalism. Empiricists (Locke, Berkeley, Hume) stressed sensory experience, and Kant sought a synthesis. Overall it was "a shift from authority-based knowledge to individual reason" <span class="pg">p. 44</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 2 pp. 40–42 · In-text answers p. 43 · Conclusion and summary p. 44 · TMA p. 45 · Answers pp. 93–94.</div>
+</section>
+
+<!-- ================= MODULE FOUR ================= -->
+<div class="module-banner" id="m4"><div class="kicker">Module Four · p. 46</div><h2>Contemporary Philosophy</h2></div>
+
+<!-- ============ M4 U1 ============ -->
+<section class="unit" id="m4u1" data-toc="M4 U1 · Contemporary Philosophy" data-mod="Module Four">
+<header>
+  <div class="kicker">Module 4 · Unit 1</div>
+  <h2>Contemporary Philosophy</h2>
+  <div class="meta"><span class="pg">pp. 47–52</span><label class="studied"><input type="checkbox" data-unit="m4u1"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Contemporary philosophy runs from the late 19th century to today. Its defining feature is <strong>variety</strong>: many schools exist side by side (analytic, continental, pragmatism, postmodernism, feminist and postcolonial), and it engages with science, language and today's social problems <span class="pg">pp. 47–48</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<p><strong>Characteristics</strong> <span class="pg">p. 48</span>: pluralism; interdisciplinary engagement; critical and reflective inquiry; a focus on language and logic; social and political relevance; rejection or modification of traditional systems.</p>
+<div class="tbl"><table>
+<tr><th>School <span class="pg">p. 48</span></th><th>Focus</th><th>Key figures <span class="pg">p. 49</span></th></tr>
+<tr><td>Analytic</td><td>Logic, language and scientific methodology</td><td>Wittgenstein (language and meaning), Russell (logic), Quine (critique of empiricism), Rawls (justice)</td></tr>
+<tr><td>Continental</td><td>Existentialism, phenomenology, post-structuralism, critical theory</td><td>Heidegger, Sartre (freedom), Foucault (power and knowledge), Derrida (deconstruction)</td></tr>
+<tr><td>Pragmatism</td><td>Practical problem-solving and the consequences of ideas</td><td>John Dewey (education and democracy), Richard Rorty (neo-pragmatism)</td></tr>
+<tr><td>Postmodernism</td><td>Critiques universal truths; emphasises subjective experience</td><td></td></tr>
+<tr><td>Feminist and postcolonial</td><td>Gender, race and power structures</td><td>Judith Butler (gender theory and identity)</td></tr>
+</table></div>
+<ul>
+  <li><strong>Goals</strong> <span class="pg">p. 49</span>: clarify concepts like truth and justice; address modern challenges in science, technology and politics; re-examine traditional problems; foster dialogue between cultures and disciplines; promote critical thinking; provide frameworks for ethics, governance and social justice.</li>
+  <li><strong>Usefulness</strong> <span class="pg">pp. 49–50</span>: ethical guidance; political and social insight; technology and science (AI, bioethics); educational development; cultural and identity studies.</li>
+</ul>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Contemporary philosophy</dt><dd>"Contemporary philosophy refers to the period of philosophical thought that emerged in the late 19th century and continues to the present day." <span class="pg">p. 47</span></dd></div>
+  <div><dt>Pluralism</dt><dd>"a variety of schools of thought and methodologies which exist, including analytic and continental traditions." <span class="pg">p. 48</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li>Debates on the ethics of artificial intelligence, such as who is responsible when a self-driving car crashes, are contemporary philosophy at work <span class="pg">p. 49</span>.</li>
+  <li>Discussions of colonial legacies in African curricula draw on <strong>postcolonial</strong> philosophy.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining contemporary philosophy and its time frame.</li>
+  <li>Three major schools explained (TMA 1) <span class="pg">p. 52</span>.</li>
+  <li>The characteristics and goals; matching figures to schools.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Contemporary philosophy (late 19th century to the present) includes analytic, continental, existentialist, pragmatist, postmodern, feminist, environmental and technological approaches. It tackles meaning, identity, justice, human rights and the ethics of science and technology, and is "a vital tool for living wisely, responsibly, and meaningfully in the modern world" <span class="pg">p. 51</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 1 pp. 47–50 · In-text answers p. 50 · Conclusion pp. 50–51 · Summary p. 51 · Answers p. 94.</div>
+</section>
+
+<!-- ============ M4 U2 ============ -->
+<section class="unit" id="m4u2" data-toc="M4 U2 · Existentialism" data-mod="Module Four">
+<header>
+  <div class="kicker">Module 4 · Unit 2</div>
+  <h2>Existentialism</h2>
+  <div class="meta"><span class="pg">pp. 53–57</span><label class="studied"><input type="checkbox" data-unit="m4u2"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Existentialism says we are not born with a fixed purpose. We are free, and we create meaning through our choices, and that freedom comes with responsibility and anxiety <span class="pg">p. 53</span>. It asks: Who am I? Why am I here? What should I do with my life? Does life have meaning, or do we create it?</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Type <span class="pg">p. 54</span></th><th>Thinkers</th><th>Main idea</th></tr>
+<tr><td><strong>Theistic</strong></td><td>Søren Kierkegaard, Gabriel Marcel</td><td>Meaning comes from God, but each person must build a personal relationship with Him. Faith is "a deeply personal leap into the unknown"</td></tr>
+<tr><td><strong>Atheistic</strong></td><td>Jean-Paul Sartre, Albert Camus</td><td>No divine meaning exists, so each person creates their own purpose. Sartre: "existence precedes essence"</td></tr>
+<tr><td><strong>Absurdist</strong></td><td>Camus</td><td>Life is absurd because humans seek meaning in a meaningless universe. Three responses: suicide ("not a solution"), belief in a higher power (a "leap"), or embracing the absurd</td></tr>
+<tr><td><strong>Nihilistic</strong></td><td>Friedrich Nietzsche</td><td>Traditional values are dead ("God is dead"), so we must create our own. The <strong>Übermensch</strong> (Overman) rises above conventional morality</td></tr>
+</table></div>
+<p class="note-extra">Note: the main text describes four types, but the in-text answer says "Basically, there are two types": Theistic and Atheistic <span class="pg">p. 55</span>. If asked for the <em>two basic</em> types, give theistic and atheistic.</p>
+<h4>Key existential themes <span class="pg">pp. 54–55</span></h4>
+<ul>
+  <li><strong>Freedom and responsibility:</strong> Sartre's "bad faith" is avoiding freedom by conforming to social roles.</li>
+  <li><strong>Authenticity:</strong> choices that reflect your true self, not the crowd.</li>
+  <li><strong>Anxiety and angst</strong> ("existential dread"): the weight of free decisions.</li>
+  <li><strong>The absurd:</strong> Camus' <strong>Sisyphus</strong>, eternally rolling a rock uphill, teaches us to embrace the struggle rather than despair.</li>
+  <li><strong>Alienation and isolation:</strong> loneliness from recognising our individuality.</li>
+</ul>
+<p>The ITA lists five themes as Freedom, Choice, Authenticity, Absurdity and Death <span class="pg">p. 55</span>.</p>
+<p><strong>Life applications</strong> <span class="pg">p. 55</span>: personal growth; overcoming fear; improved relationships through authenticity; choosing a career that fits your values, not just society's expectations; mental resilience.</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Existentialism</dt><dd>"Existentialism is a philosophical movement that emphasises individual existence, freedom, and choice. It argues that life has no predetermined essence, so it's up to us to create our own meaning." <span class="pg">p. 53</span></dd></div>
+  <div><dt>"Existence precedes essence" (Sartre)</dt><dd>"means we are not born with meaning we make it ourselves." <span class="pg">p. 54</span></dd></div>
+  <div><dt>Bad faith (Sartre)</dt><dd>"suggests that people sometimes avoid freedom by conforming to societal roles." <span class="pg">p. 54</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li>Studying medicine only because "that's what good children do", while ignoring your own calling, is Sartre's <strong>bad faith</strong>.</li>
+  <li>Retaking a failed course with a positive attitude, instead of despairing, is like Camus' Sisyphus embracing the struggle.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining existentialism; "existence precedes essence".</li>
+  <li>The types and their thinkers (Kierkegaard theistic; Sartre and Camus atheistic; Nietzsche nihilistic).</li>
+  <li>The themes: bad faith, authenticity, the absurd/Sisyphus.</li>
+  <li>The purpose of man according to existentialism <span class="pg">p. 96</span>.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Existentialism focuses on individual existence, freedom and responsibility in a world that may seem meaningless. It holds that existence precedes essence, so people create meaning through their choices, and it challenges us to live authentically and face freedom, isolation, anxiety and mortality with courage <span class="pg">p. 56</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 2 pp. 53–55 · In-text answers p. 55 · Conclusion and summary p. 56 · TMA p. 57 · Answers pp. 95–96.</div>
+</section>
+
+<!-- ================= MODULE FIVE ================= -->
+<div class="module-banner" id="m5"><div class="kicker">Module Five · p. 58</div><h2>Man</h2></div>
+
+<!-- ============ M5 U1 ============ -->
+<section class="unit" id="m5u1" data-toc="M5 U1 · Who Is a Man?" data-mod="Module Five">
+<header>
+  <div class="kicker">Module 5 · Unit 1</div>
+  <h2>Who Is a Man?</h2>
+  <div class="meta"><span class="pg">pp. 59–65</span><label class="studied"><input type="checkbox" data-unit="m5u1"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Here "man" means the human being. Humans are rational, free beings with a body and a soul. Philosophy, science, religion and sociology each describe us differently <span class="pg">pp. 59–60</span>. We are <strong>temporal</strong> (we live in time and die) and <strong>transcendental</strong> (we reach beyond the physical for meaning, God and truth) <span class="pg">p. 61</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+  <li><strong>Nature of man</strong> <span class="pg">p. 60</span>:
+    <ul>
+      <li><strong>Biological:</strong> a living organism in the animal kingdom, with unique cognitive abilities.</li>
+      <li><strong>Psychological:</strong> a thinking, self-aware being.</li>
+      <li><strong>Spiritual:</strong> has a soul and seeks higher meaning.</li>
+    </ul></li>
+  <li><strong>Attributes of man</strong> <span class="pg">p. 60</span>: rationality; moral consciousness; freedom and will; creativity and innovation; social nature.</li>
+  <li><strong>Perspectives</strong> <span class="pg">p. 60</span>:
+    <ul>
+      <li><strong>Philosophical:</strong> Aristotle calls man a "rational animal"; Sartre sees man as defining himself through existence.</li>
+      <li><strong>Scientific:</strong> natural selection and genetic inheritance.</li>
+      <li><strong>Religious:</strong> a creation of a divine being with an immortal soul.</li>
+      <li><strong>Sociological:</strong> a social construct, shaped by culture.</li>
+    </ul></li>
+  <li><strong>Fides et Ratio</strong> (Faith and Reason), articulated by <strong>Pope John Paul II</strong>: faith and reason are complementary. Reason gives knowledge of the physical world, and faith gives understanding of divine purpose <span class="pg">pp. 60–61</span>.</li>
+  <li><strong>Man is inherently religious</strong> <span class="pg">p. 61</span>: religion appears in every culture; we ask existential questions; moral consciousness aligns with religious teaching; we long for transcendence.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Temporal nature <span class="pg">p. 61</span></th><th>Transcendental nature <span class="pg">p. 61</span></th></tr>
+<tr><td>Physical limitations (ageing, suffering, mortality)<br>Societal existence (political, economic, cultural)<br>Moral and ethical decisions that shape circumstances</td><td>Spiritual aspirations (meaning, God, eternity)<br>Quest for ultimate truth (beyond empirical evidence)<br>Moral and ethical growth (justice, love, truth)</td></tr>
+</table></div>
+<p><strong>Purpose of man on earth</strong> <span class="pg">p. 62</span>:</p>
+<ul>
+  <li><strong>Philosophical:</strong> the pursuit of knowledge, happiness and fulfilment.</li>
+  <li><strong>Religious:</strong> serving God, loving others, preparing for eternal life.</li>
+  <li><strong>Humanistic:</strong> contributing to society, self-actualisation, leaving a legacy.</li>
+</ul>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Man</dt><dd>"A man is a rational and sentient being endowed with intellect and free will. Philosophically, man is considered a composite of body and soul, possessing both physical and spiritual dimensions. Theologically, man is created in the image and likeness of God (Imago Dei), while scientifically, man belongs to the species Homo sapiens" <span class="pg">p. 59</span></dd></div>
+  <div><dt>Fides et Ratio</dt><dd>"faith and reason are two complementary means of understanding reality." <span class="pg">p. 60</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li>A medical student who studies anatomy (reason) and also prays about her calling (faith) is living <em>Fides et Ratio</em>.</li>
+  <li>Planning for retirement reflects our <strong>temporal</strong> nature. Seeking God and eternity reflects our <strong>transcendental</strong> nature.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining man (rational, sentient; body and soul; Imago Dei; Homo sapiens).</li>
+  <li>The attributes of man; the perspectives on man (Aristotle's "rational animal").</li>
+  <li>Temporal vs transcendental nature (the three qualities of each).</li>
+  <li>Is man a religious being? The purpose of man (TMA) <span class="pg">p. 64</span>.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Man is a complex being with physical, mental, emotional and spiritual elements. His nature is dual, physical and metaphysical. His attributes include rationality, self-awareness, creativity, morality, emotion and spirituality. His purpose is to grow in knowledge, wisdom and virtue, live in harmony with others, and seek a higher truth <span class="pg">p. 63</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 1 pp. 59–62 · In-text answers pp. 62–63 · Conclusion and summary pp. 63–64 · TMA p. 64 · Answers pp. 97–98.</div>
+</section>
+
+<!-- ============ M5 U2 ============ -->
+<section class="unit" id="m5u2" data-toc="M5 U2 · African Philosophy" data-mod="Module Five">
+<header>
+  <div class="kicker">Module 5 · Unit 2</div>
+  <h2>African Philosophy</h2>
+  <div class="meta"><span class="pg">pp. 66–71</span><label class="studied"><input type="checkbox" data-unit="m5u2"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>African philosophy is the careful, reasoned study of African thought, values and worldviews. It draws on oral traditions, proverbs and myths as well as modern debate <span class="pg">p. 66</span>. It values community and human dignity (Ubuntu). It has its own methods and thinkers, and there is an ongoing debate about whether it counts as "philosophy" in the Western sense <span class="pg">pp. 67–69</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<p><strong>Nature</strong> <span class="pg">p. 67</span>: African philosophy is both <strong>descriptive</strong> (it analyses traditional thought) and <strong>prescriptive</strong> (it addresses contemporary African problems). It is characterised by:</p>
+<ul>
+  <li><strong>Communalism:</strong> collective identity.</li>
+  <li><strong>Humanism:</strong> dignity and interconnectedness, e.g. <strong>Ubuntu</strong>.</li>
+  <li><strong>Rationality.</strong></li>
+  <li><strong>Metaphysical considerations:</strong> existence, time and destiny.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Method <span class="pg">p. 67</span></th><th>Meaning</th></tr>
+<tr><td>Ethnophilosophy</td><td>Studies collective African thought in myths, proverbs and oral traditions</td></tr>
+<tr><td>Hermeneutics</td><td>Interprets African cultural symbols, texts and traditions</td></tr>
+<tr><td>Critical reconstructionism</td><td>Re-examines traditional thought with contemporary philosophical methods</td></tr>
+<tr><td>Sage philosophy</td><td>Studies the wisdom and critical reflections of African sages</td></tr>
+<tr><td>Conversationalism</td><td>Engages in critical dialogue to construct African philosophy</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Proponent <span class="pg">pp. 67–68</span></th><th>Country</th><th>Contribution</th></tr>
+<tr><td>Placide Tempels</td><td>Belgium</td><td><em>Bantu Philosophy</em>; introduced African ontology</td></tr>
+<tr><td>Léopold Sédar Senghor</td><td>Senegal</td><td><strong>Negritude</strong>: African identity and emotional reasoning</td></tr>
+<tr><td>John Mbiti</td><td>Kenya</td><td>African religion and philosophy; communalism</td></tr>
+<tr><td>Kwasi Wiredu</td><td>Ghana</td><td><strong>Conceptual decolonisation</strong>; rational analysis</td></tr>
+<tr><td>Paulin Hountondji</td><td>Benin</td><td><strong>Criticised ethnophilosophy</strong>; argued for individual discourse</td></tr>
+<tr><td>Henry Odera Oruka</td><td>Kenya</td><td>Developed <strong>sage philosophy</strong>: folk vs philosophical sages</td></tr>
+</table></div>
+<ul>
+  <li><strong>Goals</strong> <span class="pg">p. 68</span>: identity formation; decolonisation of knowledge (challenging Eurocentric interpretations); solving African problems; bridging tradition and modernity; promoting African epistemology.</li>
+  <li><strong>Is there an African philosophy? Yes</strong> <span class="pg">p. 68</span>: pre-colonial thought had structured belief systems; sage philosophy shows a critical tradition; Wiredu and Hountondji provide systematic conceptual analysis.</li>
+  <li><strong>The case against</strong> <span class="pg">pp. 68–69</span>: lack of individual authorship (communal and oral); a mythological and religious basis; the view that calling collective beliefs "philosophy" weakens academic legitimacy (ethnophilosophy vs universal philosophy).</li>
+</ul>
+<p class="note-extra">Textbook error: the answer key's reply to "What is African Philosophy?" <span class="pg">p. 98</span> is about a cyber-security "incident response lifecycle", clearly pasted by mistake. Use the definition below from the main text <span class="pg">p. 66</span> and the ITA <span class="pg">p. 69</span>.</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>African philosophy</dt><dd>"African philosophy refers to the critical, systematic, and rational examination of African thought, values, traditions, and worldviews." <span class="pg">p. 66</span></dd></div>
+  <div><dt>Ethnophilosophy</dt><dd>"the study of collective African thought as expressed in myths, proverbs, and oral traditions." <span class="pg">p. 67</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li>Analysing the Yoruba proverb tradition for its moral teaching is <strong>ethnophilosophy</strong>.</li>
+  <li>Interviewing a wise village elder about the reasons behind customs, and testing them critically, is Oruka's <strong>sage philosophy</strong>.</li>
+  <li>Ubuntu ("I am because we are") explains communal values in African workplaces and families. <span class="extra">Not in textbook: the textbook names Ubuntu but doesn't give this translation</span></li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining African philosophy; its nature (descriptive and prescriptive).</li>
+  <li>The five methods; the proponents and their contributions.</li>
+  <li>The goals of African philosophy.</li>
+  <li>"Is there an African philosophy?" with reasons for and against (TMA 4) <span class="pg">p. 71</span>.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>African philosophy is the rational study of African thoughts, values and traditions, marked by communalism, humanism and metaphysical inquiry. Its methods include ethnophilosophy, hermeneutics, critical reconstruction and conversationalism. Major proponents are Tempels, Senghor, Mbiti, Wiredu and Hountondji. It aims to establish identity, decolonise knowledge and solve African problems <span class="pg">p. 70</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 2 pp. 66–69 · In-text answers pp. 69–70 · Conclusion and summary p. 70 · TMA p. 71 · Answers pp. 98–99.</div>
+</section>
+
+<!-- ================= MODULE SIX ================= -->
+<div class="module-banner" id="m6"><div class="kicker">Module Six · p. 72</div><h2>Logic</h2></div>
+
+<!-- ============ M6 U1 ============ -->
+<section class="unit" id="m6u1" data-toc="M6 U1 · Meaning of Logic" data-mod="Module Six">
+<header>
+  <div class="kicker">Module 6 · Unit 1</div>
+  <h2>Meaning of Logic</h2>
+  <div class="meta"><span class="pg">pp. 73–78</span><label class="studied"><input type="checkbox" data-unit="m6u1"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Logic is the study of good reasoning: how to tell a correct argument from a bad one <span class="pg">p. 73</span>. An <strong>argument</strong> is a set of statements in which some (the <strong>premises</strong>) give reasons for another (the <strong>conclusion</strong>). Words like "because" signal a premise, and words like "therefore" signal a conclusion <span class="pg">pp. 74–75</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Type of logic <span class="pg">p. 74</span></th><th>How it works</th></tr>
+<tr><td><strong>Deductive</strong></td><td>From general premises to a specific conclusion. If the premises are true, the conclusion must be true</td></tr>
+<tr><td><strong>Inductive</strong></td><td>From specific observations to general conclusions. The conclusion is probable, not certain</td></tr>
+<tr><td><strong>Abductive</strong></td><td>Infers the most likely explanation from given evidence</td></tr>
+<tr><td><strong>Modal</strong></td><td>Examines necessity and possibility</td></tr>
+<tr><td><strong>Symbolic</strong></td><td>Uses symbols to represent logical expressions precisely</td></tr>
+</table></div>
+<p class="note-extra">The textbook is inconsistent here. The main text lists the five types above. The answer key <span class="pg">p. 100</span> lists formal/symbolic, informal, deductive, inductive, modal and mathematical logic. The TMA asks for "the two types" <span class="pg">p. 77</span>, which most likely means deductive and inductive, the two argument types the answer key illustrates <span class="pg">p. 101</span>.</p>
+<ul>
+  <li><strong>Types of argument</strong> <span class="pg">p. 74</span>:
+    <ul>
+      <li><strong>Deductive:</strong> the conclusion necessarily follows, as in syllogisms.</li>
+      <li><strong>Inductive:</strong> the conclusion is probable, and its strength depends on the evidence.</li>
+      <li><strong>Abductive:</strong> the best explanation, common in science.</li>
+    </ul></li>
+  <li><strong>Statement vs proposition</strong> <span class="pg">p. 74</span>: a statement is a declarative sentence that can be true or false; a proposition is the <em>meaning or content</em> of a statement.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Type of proposition <span class="pg">p. 75</span></th><th>Textbook example</th></tr>
+<tr><td>Categorical: relates categories or classes</td><td>"All men are mortal"</td></tr>
+<tr><td>Hypothetical: contains a condition</td><td>"If it rains, the ground will be wet"</td></tr>
+<tr><td>Disjunctive: presents alternatives</td><td>"It is either day or night"</td></tr>
+<tr><td>Existential: affirms or denies existence</td><td>"Some birds can fly"</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Premise indicators <span class="pg">p. 75</span></th><th>Conclusion indicators <span class="pg">p. 75</span></th></tr>
+<tr><td>Because · Since · For · Given that · In view of the fact that</td><td>Therefore · Thus · Consequently · Hence · It follows that</td></tr>
+</table></div>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Logic</dt><dd>"Logic is the study of reasoning and argumentation. It focuses on principles that distinguish correct reasoning from incorrect reasoning." <span class="pg">p. 73</span></dd></div>
+  <div><dt>Argument</dt><dd>"An argument is a set of statements where some statements (premises) are presented to support another statement (conclusion)." <span class="pg">p. 74</span></dd></div>
+  <div><dt>Statement</dt><dd>"A statement is a declarative sentence that expresses a fact or claim and can be either true or false." <span class="pg">p. 74</span></dd></div>
+  <div><dt>Proposition</dt><dd>"A proposition is the meaning or content of a statement. It asserts something about reality and has a truth value (true or false)." <span class="pg">p. 74</span></dd></div>
+  <div><dt>Premise / Conclusion</dt><dd>"A premise is a statement in an argument that provides reasons or evidence to support the conclusion." "A conclusion is the main point or claim that an argument seeks to establish, based on its premises." <span class="pg">p. 75</span></dd></div>
+  <div><dt>Sound argument / Validity</dt><dd>Sound argument: "A valid argument with true premises." Validity: "A characteristic of an argument in which the conclusion logically follows from the premises." <span class="pg">Glossary pp. 104–105</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li><strong>Deductive</strong> (answer key) <span class="pg">p. 101</span>: "All men are mortal; Socrates is a man; therefore, Socrates is mortal."</li>
+  <li><strong>Inductive</strong> (answer key) <span class="pg">p. 101</span>: "The sun has risen every day; therefore, it will rise tomorrow."</li>
+  <li><strong>Spotting the parts:</strong> "<em>Since</em> the lecturer marks attendance, <em>therefore</em> I should attend." "Since" introduces the premise and "therefore" the conclusion.</li>
+  <li><strong>Abductive:</strong> the floor is wet and there's an umbrella by the door, so the best explanation is that someone came in from the rain.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining logic, argument, statement, proposition and premise.</li>
+  <li>Deductive vs inductive (the "two types" in the TMA) and the other types.</li>
+  <li>Identifying premise and conclusion indicators in a sentence.</li>
+  <li>Classifying propositions (categorical, hypothetical, disjunctive, existential).</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>"Logic is the study of reasoning and principles of valid inference. It helps distinguish good arguments from bad ones" <span class="pg">p. 77</span>. Learn the types of logic and argument, the difference between statements and propositions, and how premises and conclusions are signalled.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 1 pp. 73–75 · In-text answers p. 76 · Conclusion and summary p. 77 · TMA p. 77 · Answers pp. 100–101 · Glossary pp. 103–105.</div>
+</section>
+
+<!-- ============ M6 U2 ============ -->
+<section class="unit" id="m6u2" data-toc="M6 U2 · Fallacy" data-mod="Module Six">
+<header>
+  <div class="kicker">Module 6 · Unit 2</div>
+  <h2>Fallacy</h2>
+  <div class="meta"><span class="pg">pp. 79–84</span><label class="studied"><input type="checkbox" data-unit="m6u2"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A fallacy is a mistake in reasoning that makes an argument look convincing when it isn't <span class="pg">p. 79</span>. There are two major types. <strong>Formal</strong> fallacies are errors in the argument's <em>structure</em>. <strong>Informal</strong> fallacies are errors in its <em>content</em>, such as attacking the person instead of the argument <span class="pg">p. 80</span>. Learn to spot them in adverts, politics and everyday arguments.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<p><strong>Nature of fallacies</strong> <span class="pg">p. 80</span>: deceptive reasoning (the illusion of soundness); misleading conclusions; common in communication (debates, adverts, political speeches); diverse forms. A fallacy can be intentional (to manipulate) or unintentional (ignorance) <span class="pg">p. 79</span>.</p>
+<div class="tbl"><table>
+<tr><th>Formal fallacy <span class="pg">p. 80</span></th><th>Error</th><th>Textbook example</th></tr>
+<tr><td>Affirming the consequent</td><td>Assuming that because a result occurs, a specific cause must be responsible</td><td>"If it rains, the ground will be wet. The ground is wet, therefore, it must have rained."</td></tr>
+<tr><td>Denying the antecedent</td><td>Assuming that if a condition does not occur, the result cannot occur</td><td>"If I am in London, I am in England. I am not in London, so I am not in England."</td></tr>
+<tr><td>Undistributed middle</td><td>Assuming that two things sharing a property must be the same</td><td>"All cats are mammals. All dogs are mammals. Therefore, all cats are dogs."</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Informal fallacy <span class="pg">p. 81</span></th><th>Error</th><th>Textbook example</th></tr>
+<tr><td>Ad hominem</td><td>Attacking the person instead of the argument</td><td>Don't believe John on climate change, "he dropped out of college."</td></tr>
+<tr><td>Straw man</td><td>Misrepresenting an opponent's argument to make it easier to attack</td><td>"We should reduce factory emissions" becomes "My opponent wants to shut down all industries!"</td></tr>
+<tr><td>Appeal to authority</td><td>Believing something because an authority figure says so</td><td>"This must be true because a famous scientist said so."</td></tr>
+<tr><td>False dilemma</td><td>Presenting only two options when more exist</td><td>"You are either with us or against us."</td></tr>
+<tr><td>Slippery slope</td><td>A small step will inevitably lead to extreme consequences</td><td>Allow calculators and "soon they won't know basic math at all."</td></tr>
+<tr><td>Hasty generalisation</td><td>A broad conclusion from insufficient evidence</td><td>Met two rude French people, so all French people are rude</td></tr>
+<tr><td>Post hoc (false cause)</td><td>Because one event follows another, the first caused it</td><td>Wore lucky socks and won, so the socks caused the victory</td></tr>
+<tr><td>Red herring</td><td>An irrelevant topic to distract from the real issue</td><td>"Why should we worry about pollution? We have bigger issues like terrorism!"</td></tr>
+<tr><td>Circular reasoning</td><td>Using the conclusion as a premise</td><td>"I am trustworthy because I always tell the truth"</td></tr>
+</table></div>
+<p>The summary also lists <strong>appeal to ignorance</strong>: "claiming something is true because it hasn't been disproved" <span class="pg">p. 83</span>.</p>
+<p><strong>Why fallacies should be jettisoned</strong> <span class="pg">p. 81</span>: they distort reasoning. Avoiding them promotes logical thinking, improves decision-making, encourages constructive arguments, prevents deception (propaganda and marketing) and strengthens persuasive power.</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Fallacy</dt><dd>"A fallacy is an error in reasoning that renders an argument logically invalid or misleading. Fallacies often appear to be persuasive but lack proper logical foundation, leading to false conclusions." <span class="pg">p. 79</span></dd></div>
+  <div><dt>Formal fallacies</dt><dd>"These occur when the logical form of an argument is invalid." <span class="pg">p. 80</span></dd></div>
+  <div><dt>Informal fallacies</dt><dd>"These occur due to errors in reasoning rather than logical structure." <span class="pg">p. 80</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li>"Don't vote for her policy, she's not even married": <strong>ad hominem</strong>.</li>
+  <li>"Either you study engineering or you'll be poor": <strong>false dilemma</strong>.</li>
+  <li>"A celebrity uses this cream, so it must work": <strong>appeal to authority</strong>, common in advertising.</li>
+  <li>"I prayed, then I passed, so prayer alone made me pass, and studying was irrelevant": <strong>post hoc</strong> reasoning.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining fallacy; the two major types (formal and informal).</li>
+  <li>Identifying the fallacy in an example sentence or scenario.</li>
+  <li>Explaining three to five informal fallacies (TMA and SAQ) <span class="pg">pp. 83–84</span>.</li>
+  <li>Why fallacies should be jettisoned.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>A fallacy is an error in reasoning that weakens an argument while appearing convincing. Formal fallacies are structural errors, and informal ones are errors of content or context. Common informal fallacies include ad hominem, straw man, appeal to ignorance and false dilemma. Fallacies "undermine rational debate, distort truth, and hinder critical thinking" <span class="pg">p. 83</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 2 pp. 79–81 · In-text answers p. 82 · Conclusion and summary pp. 82–83 · TMA p. 84 · Answers pp. 101–102.</div>
+</section>
+
+<footer>From the GST211 course manual (CCODeL, Covenant University, 2026).</footer>
+</main>
+</div>
+
+<button class="btn totop" id="toTop" aria-label="Back to top">↑ Top</button>
+
+<script>
+(function(){
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  // Tables with 4+ columns scroll sideways on small screens
+  document.querySelectorAll('.tbl').forEach(w=>{ const r=w.querySelector('tr'); if(r && r.children.length>=4) w.classList.add('wide'); });
+  // Table of contents
+  const list = document.getElementById('tocList');
+  let lastMod = null;
+  document.querySelectorAll('section.unit[data-toc]').forEach(sec=>{
+    const mod = sec.dataset.mod || null;
+    if (mod && mod !== lastMod){
+      const m = document.createElement('li'); m.className='mod'; m.textContent = mod; list.appendChild(m); lastMod = mod;
+    } else if (!mod && lastMod){ lastMod = null; const m=document.createElement('li'); m.className='mod'; m.textContent='Extras'; list.appendChild(m); }
+    const li = document.createElement('li');
+    const a = document.createElement('a'); a.href = '#'+sec.id;
+    const tick = document.createElement('span'); tick.className='tick'; tick.dataset.for = sec.id;
+    const label = document.createElement('span'); label.innerHTML = sec.dataset.toc;
+    a.append(tick,label); li.appendChild(a); list.appendChild(li);
+  });
+  // Mobile toggle
+  const toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  tg.addEventListener('click',()=>{ const o = toc.classList.toggle('open'); tg.setAttribute('aria-expanded', o); });
+  toc.addEventListener('click',e=>{ if(e.target.closest('a')){ toc.classList.remove('open'); tg.setAttribute('aria-expanded', false);} });
+  // Studied checkboxes
+  const boxes = [...document.querySelectorAll('input[data-unit]')];
+  function refresh(){
+    let n=0;
+    boxes.forEach(b=>{ const t=document.querySelector('.tick[data-for="'+b.dataset.unit+'"]'); if(t) t.textContent = b.checked ? '✓' : ''; if(b.checked) n++; });
+    document.getElementById('progText').textContent = n+' of '+boxes.length+' units marked as studied';
+    document.getElementById('progBar').style.width = (100*n/boxes.length)+'%';
+  }
+  boxes.forEach(b=>{ b.checked = store.get('gst211-studied-'+b.dataset.unit)==='1'; b.addEventListener('change',()=>{ store.set('gst211-studied-'+b.dataset.unit, b.checked?'1':'0'); refresh(); }); });
+  refresh();
+  // Scroll spy
+  const links = [...list.querySelectorAll('a')];
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+en.target.id)); } });
+  },{rootMargin:'-30% 0px -65% 0px'});
+  document.querySelectorAll('section.unit[data-toc]').forEach(s=>obs.observe(s));
+  // Back to top
+  const tt=document.getElementById('toTop');
+  addEventListener('scroll',()=>tt.classList.toggle('show', scrollY>800),{passive:true});
+  tt.addEventListener('click',()=>scrollTo({top:0}));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!-- ================= MODULE FOUR ================= -->
+<div class="module-banner" id="m4"><div class="kicker">Module Four · p. 111</div><h2>Control Structure: Iterations</h2></div>
+
+<section class="unit" id="m4u1" data-toc="M4 U1 · While Loop" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 1</div><h2>While Loop</h2>
+<div class="meta"><span class="pg">pp. 112–115</span><label class="studied"><input type="checkbox" data-unit="m4u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A <code>while</code> loop repeats a block <strong>as long as</strong> its condition is true. It checks the condition <strong>before</strong> each run (it is <strong>entry-controlled</strong>), so if the condition is false at the start, the body never runs <span class="pg">p. 113</span>. It suits repetitions whose number isn't known in advance.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int i = 1;
+while (i &lt;= 5) {
+    cout &lt;&lt; "Number: " &lt;&lt; i &lt;&lt; endl;
+    i++;   // update, or the loop never ends
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 113</p>
+<ul>
+<li><strong>Infinite loop</strong>: forgetting to update the condition (no increment or input change) makes the loop run forever (ITA) <span class="pg">p. 114</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 114</span>: update the condition variables; keep conditions clear; initialise control variables before the loop; avoid side effects in conditions; keep the body focused; test edge cases; comment the purpose.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Entry-controlled; what happens if the condition starts false; infinite loops; guess-the-number and sum-until-0 programs <span class="pg">p. 115</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A while loop repeats code as long as its condition is true. It is entry-controlled and suits repetition that depends on runtime conditions. Updating the loop variable prevents infinite loops <span class="pg">p. 115</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 113–115.</div>
+</section>
+
+<section class="unit" id="m4u2" data-toc="M4 U2 · Do-While Loop" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 2</div><h2>Do-While Loop</h2>
+<div class="meta"><span class="pg">pp. 116–120</span><label class="studied"><input type="checkbox" data-unit="m4u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>do-while</code> runs the body <strong>first</strong> and checks the condition <strong>afterwards</strong> (it is a <strong>post-test</strong> loop), so it always runs <strong>at least once</strong>. The book's memory aid: <em>while</em> is "Check before you enter"; <em>do-while</em> is "Enter first, check after" <span class="pg">p. 117</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int number;
+do {
+    cout &lt;&lt; "Enter a number greater than 0: ";
+    cin &gt;&gt; number;
+} while (number &lt;= 0);   // note the semicolon</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 117</p>
+<ul>
+<li>Ideal for <strong>menu-driven programs, input validation and retry systems</strong> (ITA) <span class="pg">p. 118</span>.</li>
+<li>If the condition is false on the first check, the body has <em>still</em> run once (ITA) <span class="pg">p. 118</span>.</li>
+<li>Menu example: show 1. Start, 2. Help, 3. Exit and repeat <code>while (choice != 3)</code> <span class="pg">p. 117</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>while vs do-while; how many times the body runs; a menu or password loop ("letmein") <span class="pg">p. 119</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The do-while loop is a post-test loop that runs at least once before checking its condition. It is ideal for menus, retries and input validation <span class="pg">p. 119</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 117–119.</div>
+</section>
+
+<section class="unit" id="m4u3" data-toc="M4 U3 · For Loop" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 3</div><h2>For Loop</h2>
+<div class="meta"><span class="pg">pp. 121–125</span><label class="studied"><input type="checkbox" data-unit="m4u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>The <code>for</code> loop puts <strong>initialisation, condition and update</strong> on one line. It is the natural choice when you know <strong>how many times</strong> to repeat (definite iteration). It is entry-controlled <span class="pg">pp. 121–122</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>for (initialization; condition; update) { ... }
+for (int i = 1; i &lt;= 5; i++) cout &lt;&lt; i &lt;&lt; " ";   // 1 2 3 4 5
+for (int i = 0; i &lt; 3; i++)  cout &lt;&lt; i &lt;&lt; " ";   // 0 1 2  (ITA)</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 122–124</p>
+<ul>
+<li><strong>Order of execution</strong> <span class="pg">p. 122</span>: initialisation happens <em>once</em>; the condition is checked before each run; the update runs after each run.</li>
+<li><strong>for vs while (ITA)</strong>: use <code>for</code> when the number of repetitions is known in advance and <code>while</code> when it isn't <span class="pg">p. 124</span>.</li>
+<li><strong>Shopping cart example</strong> <span class="pg">p. 123</span>: a loop runs 5 times, adding each price to <code>total</code> with <code>total += price;</code>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 124</span>: descriptive names; declare the counter inside the loop; don't modify the loop variable in the body; make sure the loop can end.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The three components; predicting output; even numbers 1–20; counting down 10 to 1; factorial; multiplication table <span class="pg">p. 125</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The for loop is ideal for fixed iterations, with initialisation, condition and update in one line. It is useful for counting and for iterating over arrays <span class="pg">p. 125</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 122–125.</div>
+</section>
+
+<section class="unit" id="m4u4" data-toc="M4 U4 · Break &amp; Continue" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 4</div><h2>Break and Continue Statements</h2>
+<div class="meta"><span class="pg">pp. 126–130</span><label class="studied"><input type="checkbox" data-unit="m4u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p><code>break</code> <strong>leaves the loop immediately</strong>. <code>continue</code> <strong>skips the rest of this round</strong> and goes on to the next one <span class="pg">p. 126</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>for (int i = 1; i &lt;= 10; i++) {
+    if (i % 2 == 0) continue;   // skip even numbers
+    cout &lt;&lt; i &lt;&lt; " ";           // prints 1 3 5 7 9
+}
+for (int i = 1; i &lt;= 5; i++) { if (i == 3) continue; cout &lt;&lt; i &lt;&lt; " "; }  // 1 2 4 5</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 128–129</p>
+<ul>
+<li><strong>break</strong> is used for searching (stop when found), exiting on error and menu "Exit". In the example, a loop allows up to 100 inputs but stops early when the user enters 0 <span class="pg">p. 127</span>.</li>
+<li><strong>continue</strong> is used to skip invalid input, ignore some values and filter data <span class="pg">p. 127</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 128</span>: use them with a clear purpose; comment why; be cautious in deep nesting; keep loop conditions meaningful.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Predicting output with continue and break; printing 1–10 but skipping 5; skipping multiples of 4 up to 50; average until a negative number <span class="pg">pp. 129–130</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p><code>break</code> ends the loop immediately, and <code>continue</code> skips the current iteration. Both are powerful but should be used with caution and clarity <span class="pg">p. 129</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 127–130.</div>
+</section>
+
+<!-- ================= MODULE FIVE ================= -->
+<div class="module-banner" id="m5"><div class="kicker">Module Five · p. 131</div><h2>Introduction to Functions</h2></div>
+
+<section class="unit" id="m5u1" data-toc="M5 U1 · Introduction to Functions" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 1</div><h2>Introduction to Functions</h2>
+<div class="meta"><span class="pg">pp. 132–135</span><label class="studied"><input type="checkbox" data-unit="m5u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A function is a named, self-contained block of code that does one job. You write it once and <strong>call</strong> it as often as you need, like a vending machine where you press a button without knowing the internals. Every C++ program starts running from <code>main()</code> <span class="pg">pp. 132–133</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Terminology</strong> <span class="pg">p. 133</span>:
+  <ul>
+    <li><strong>Function definition:</strong> the full body.</li>
+    <li><strong>Function call:</strong> where you use it.</li>
+    <li><strong>Function name:</strong> the label used to call it.</li>
+    <li><strong>Parameters:</strong> optional inputs.</li>
+    <li><strong>Return value:</strong> the result sent back.</li>
+  </ul></li>
+<li><code>void greet()</code> returns nothing and takes no arguments, and is called from <code>main()</code> as <code>greet();</code> <span class="pg">p. 133</span>.</li>
+<li><code>main()</code> is "a special built-in function where program execution begins" (ITA). Functions can be called many times <span class="pg">p. 134</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Function</dt><dd>"A function in C++ is a named block of code designed to perform a specific operation." <span class="pg">p. 133</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Why main() is special; call vs name vs definition; writing <code>sayHello()</code> <span class="pg">p. 135</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A function performs a specific task, and main() is the entry point. Functions improve reusability and code organisation <span class="pg">p. 134</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 133–135.</div>
+</section>
+
+<section class="unit" id="m5u2" data-toc="M5 U2 · Advantages of Functions" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 2</div><h2>Advantages of Functions</h2>
+<div class="meta"><span class="pg">pp. 136–139</span><label class="studied"><input type="checkbox" data-unit="m5u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Functions let you "divide and conquer" a problem: split it into named parts, reuse them and fix bugs in one place <span class="pg">p. 136</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Code reusability</strong>: <code>int square(int n) { return n * n; }</code>, so <code>square(5)</code> gives 25 and <code>square(6)</code> gives 36 <span class="pg">p. 137</span>.</li>
+<li><strong>Better organisation</strong>: a payroll system with <code>calculateSalary()</code>, <code>printPayslip()</code> and <code>deductTax()</code> <span class="pg">p. 137</span>.</li>
+<li><strong>Easier debugging and maintenance</strong>: test functions individually.</li>
+<li><strong>Increased readability</strong>: <code>if (isValidPassword(password)) allowAccess();</code> reads like a sentence <span class="pg">p. 137</span>.</li>
+<li><strong>Avoiding redundancy</strong>: no copy-and-paste.</li>
+<li><strong>Fixing a bug</strong> in reused logic means fixing it in one place, the definition. Modularity is like a bakery with separate workers for dough, baking and packing (ITA) <span class="pg">p. 138</span>.</li>
+</ul>
+<p class="note-extra">Textbook slip: this unit's TMA on p. 139 repeats the do-while TMA from Module 4, Unit 2.</p>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Four benefits of functions; how functions help debugging; an average-of-two function <span class="pg">p. 138</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Functions promote reuse, reduce duplication, organise logic and make code easier to read, test and maintain <span class="pg">p. 138</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 137–138.</div>
+</section>
+
+<section class="unit" id="m5u3" data-toc="M5 U3 · Types of Functions" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 3</div><h2>Types of Functions</h2>
+<div class="meta"><span class="pg">pp. 140–145</span><label class="studied"><input type="checkbox" data-unit="m5u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>There are two families. <strong>Library functions</strong> are ready-made, like kitchen tools: include the header and call them. <strong>User-defined functions</strong> are your own recipes. User-defined functions are further classified by whether they take <strong>parameters</strong> and whether they <strong>return</strong> a value <span class="pg">pp. 141–142</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul><li><strong>Library examples</strong> <span class="pg">p. 141</span>: <code>sqrt(16)</code> and <code>pow(2, 3)</code> (gives 8) from <strong><code>&lt;cmath&gt;</code></strong>; <code>tolower('A')</code> from <strong><code>&lt;cctype&gt;</code></strong>.</li></ul>
+<div class="tbl"><table>
+<tr><th>User-defined type <span class="pg">pp. 142–143</span></th><th>Example</th><th>Use it when…</th></tr>
+<tr><td>No parameters, no return</td><td><code>void greetUser()</code></td><td>You just display a message</td></tr>
+<tr><td>Parameters, no return</td><td><code>void printSum(int a, int b)</code></td><td>You need input but no result back</td></tr>
+<tr><td>No parameters, returns value</td><td><code>int getCurrentYear()</code></td><td>You need a value but no input</td></tr>
+<tr><td>Parameters and return value</td><td><code>int multiply(int a, int b)</code></td><td>You need both input and a result. It is the most flexible and the best for calculations (ITA)</td></tr>
+</table></div>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Library vs user-defined; the four types; headers for <code>pow</code>/<code>sqrt</code> (&lt;cmath&gt;) and <code>tolower</code> (&lt;cctype&gt;); Celsius to Fahrenheit; a voting-eligibility function <span class="pg">p. 145</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Library functions are pre-built and included through headers. User-defined functions are written by the programmer and classified by whether they take parameters and return a value <span class="pg">p. 144</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 141–145.</div>
+</section>
+
+<section class="unit" id="m5u4" data-toc="M5 U4 · Function Declaration &amp; Call" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 4</div><h2>Function Declaration and Call</h2>
+<div class="meta"><span class="pg">pp. 146–152</span><label class="studied"><input type="checkbox" data-unit="m5u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Using a function has three steps. <strong>Declare</strong> it (a prototype telling the compiler its name, return type and parameters), <strong>define</strong> it (write the body) and <strong>call</strong> it (use it). The book's meal analogy: the menu item is the declaration, the recipe is the definition, and ordering the dish is the call <span class="pg">pp. 146–147</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int multiply(int, int);              // declaration (prototype)
+int main() {
+    int result = multiply(4, 5);     // call
+    cout &lt;&lt; "Product: " &lt;&lt; result;
+}
+int multiply(int a, int b) {         // definition
+    return a * b;
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 148</p>
+<ul>
+<li>A declaration is <strong>needed if the definition appears after <code>main()</code></strong>. If the definition comes before main(), a separate declaration isn't required <span class="pg">p. 147</span>.</li>
+<li>Calling an undeclared function gives a compiler error: "'greet' was not declared" <span class="pg">p. 149</span>.</li>
+<li><strong>Common mistakes</strong> <span class="pg">p. 149</span>: mismatched parameters or return type between declaration and definition; wrong arguments; forgetting to declare; declaring twice with different signatures.</li>
+<li><strong>Where to put the declaration (ITA)</strong>: "Above the main() function or in a header file" <span class="pg">p. 150</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Function declaration (prototype)</dt><dd>"tells the compiler the name, return type, and parameters of a function before it is actually defined." <span class="pg">p. 147</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Declaration vs definition vs call; writing prototypes (e.g., <code>float calculateArea(float, float);</code>); fixing a call that comes before the definition; "must a function always return a value?" (No: <code>void</code>) <span class="pg">p. 151</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A declaration informs the compiler about a function, a definition contains its code, and a call executes it. Declare before use, and make the declaration and definition match exactly <span class="pg">p. 151</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 147–151 · TMA p. 152.</div>
+</section>
+
+<!-- ================= MODULE SIX ================= -->
+<div class="module-banner" id="m6"><div class="kicker">Module Six · p. 153</div><h2>Arrays</h2></div>
+
+<section class="unit" id="m6u1" data-toc="M6 U1 · Introduction to Arrays" data-mod="Module Six">
+<header><div class="kicker">Module 6 · Unit 1</div><h2>Introduction to Arrays</h2>
+<div class="meta"><span class="pg">pp. 154–158</span><label class="studied"><input type="checkbox" data-unit="m6u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An array stores a <strong>fixed number</strong> of values of the <strong>same type</strong> in <strong>contiguous</strong> memory, like a row of numbered mailboxes. You reach each one by its index, starting at <strong>0</strong> <span class="pg">pp. 154–155</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Syntax</strong>: <code>data_type array_name[size];</code> e.g. <code>int numbers[5];</code> gives <code>numbers[0]</code>…<code>numbers[4]</code> <span class="pg">p. 155</span>.</li>
+<li><strong>Zero-based indexing</strong>: the first element is index 0 and the last is <code>size - 1</code>. <code>int scores[3] = {90, 80, 70};</code> gives <code>scores[0]</code> = 90 and <code>scores[2]</code> = 70 <span class="pg">p. 155</span>.</li>
+<li><strong>Out-of-bounds access</strong>: using <code>scores[3]</code> "might crash or give you a random result" <span class="pg">p. 156</span>.</li>
+<li><strong>Why use arrays</strong> <span class="pg">p. 155</span>: efficient grouping, indexed access, simplicity and easy loop processing.</li>
+<li>An array of 10 floats is declared as <code>float values[10];</code> (ITA) <span class="pg">p. 156</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Array</dt><dd>"An array is a data structure that allows you to store a fixed number of values of the same type." <span class="pg">p. 155</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>First and last index; declaring arrays; out-of-bounds access; storing 5 marks; even numbers 2–20 <span class="pg">pp. 157–158</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>An array is a fixed-size sequence of same-type elements in contiguous memory, indexed from 0 to size − 1 <span class="pg">p. 157</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 155–157.</div>
+</section>
+
+<section class="unit" id="m6u2" data-toc="M6 U2 · Array Initialisation" data-mod="Module Six">
+<header><div class="kicker">Module 6 · Unit 2</div><h2>Array Initialisation</h2>
+<div class="meta"><span class="pg">pp. 159–162</span><label class="studied"><input type="checkbox" data-unit="m6u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Initialising means filling the array with known values. If you don't, elements may contain <strong>garbage values</strong> (random data) <span class="pg">p. 159</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Method 1, at declaration</strong>: <code>int numbers[5] = {10, 20, 30, 40, 50};</code> Or let C++ count the size: <code>int numbers[] = {1, 2, 3};</code> (size 3) <span class="pg">p. 160</span>.</li>
+<li><strong>Method 2, manually afterwards</strong>: <code>marks[0] = 90; marks[1] = 85;</code> <span class="pg">p. 160</span>.</li>
+<li><strong>Method 3, with a loop</strong>: <code>for (int i = 0; i &lt; 5; i++) scores[i] = i * 10;</code>, which suits patterns <span class="pg">pp. 160–161</span>.</li>
+<li><strong>Default values</strong> <span class="pg">p. 161</span>: <strong>local</strong> arrays (inside a function) may hold garbage; <strong>global</strong> arrays are automatically set to zero.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Declaring vs initialising; local vs global defaults; a loop of squares; printing input in reverse <span class="pg">p. 162</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Arrays can be initialised at declaration or later, and loops are efficient for patterns. Uninitialised local arrays hold garbage, while global arrays default to zero <span class="pg">pp. 161–162</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 160–162.</div>
+</section>
+
+<section class="unit" id="m6u3" data-toc="M6 U3 · Passing Arrays to Functions" data-mod="Module Six">
+<header><div class="kicker">Module 6 · Unit 3</div><h2>Passing an Array to a Function</h2>
+<div class="meta"><span class="pg">pp. 163–167</span><label class="studied"><input type="checkbox" data-unit="m6u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>When you pass an array to a function, C++ passes the <strong>address of its first element</strong>, not a copy. The function can therefore read and <strong>change the original</strong> array. Because the function can't tell how long the array is, you also pass its <strong>size</strong> <span class="pg">p. 164</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int sumArray(int arr[], int size) {
+    int sum = 0;
+    for (int i = 0; i &lt; size; i++) sum += arr[i];
+    return sum;
+}
+int marks[4] = {70, 65, 80, 90};
+int total = sumArray(marks, 4);   // 305</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 165</p>
+<ul>
+<li><strong>Syntax</strong>: <code>void functionName(data_type arrayName[], int size);</code> <span class="pg">p. 164</span>.</li>
+<li>The textbook calls this <strong>pass by reference</strong>: the function "can access and modify the original array" <span class="pg">p. 164</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Why the size is passed; writing functions for the largest value, the average, or counting evens <span class="pg">pp. 166–167</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Arrays are passed by reference (only the address is passed). Always include the size, and remember that functions can read or modify the contents <span class="pg">p. 166</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 164–166.</div>
+</section>
+
+<section class="unit" id="m6u4" data-toc="M6 U4 · Multi-Dimensional Arrays" data-mod="Module Six">
+<header><div class="kicker">Module 6 · Unit 4</div><h2>Multi-Dimensional Arrays</h2>
+<div class="meta"><span class="pg">pp. 168–172</span><label class="studied"><input type="checkbox" data-unit="m6u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A 2D array is an "array of arrays": a table with <strong>rows and columns</strong>, like a school timetable. Each value has two indices, <code>[row][column]</code> <span class="pg">pp. 168–169</span>.</p>
+<p class="note-extra">The contents page calls this unit "Function Declaration and Call", but the unit is about multi-dimensional arrays, as the course structure on p. 9 says. Also, p. 169 says <code>int matrix[2][3]</code> gives "3 rows and 4 columns… 12 integers". That is wrong: it is <strong>2 rows × 3 columns = 6</strong> elements, as the index list printed just below it shows.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<pre><code>int matrix[2][3] = { {1, 2, 3}, {4, 5, 6} };   // row-wise block
+int matrix[2][3] = {1, 2, 3, 4, 5, 6};         // flat: still row by row
+int matrix[2][3] = {1, 2};                     // remaining four are 0
+int value = matrix[1][2];                      // 2nd row, 3rd column = 6
+for (int row = 0; row &lt; 2; row++)
+    for (int col = 0; col &lt; 3; col++) cout &lt;&lt; matrix[row][col] &lt;&lt; " ";</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 169–170</p>
+<ul>
+<li>Use <strong>nested loops</strong>: the outer loop for rows and the inner loop for columns <span class="pg">p. 170</span>.</li>
+<li><strong>Uses</strong> <span class="pg">p. 171</span>: grades of students across subjects, matrices, game boards (chess, tic-tac-toe), images (pixels), timetables.</li>
+<li>A 4×4 integer array is declared as <code>int arr[4][4];</code> (ITA) <span class="pg">p. 171</span>.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Declaring and initialising; reading an element at [row][col]; a 3×3 matrix of 1–9; the sum of all elements; tic-tac-toe; student averages <span class="pg">p. 172</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>A multi-dimensional array stores data in rows and columns. It is declared as <code>arr[rows][columns]</code>, accessed with two indices, and useful for grids, matrices and images <span class="pg">pp. 171–172</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 169–172.</div>
+</section>

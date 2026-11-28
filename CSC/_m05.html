@@ -1,0 +1,112 @@
+<!-- ================= MODULE TEN ================= -->
+<div class="module-banner" id="m10"><div class="kicker">Module Ten · p. 235</div><h2>File Input/Output</h2></div>
+
+<section class="unit" id="m10u1" data-toc="M10 U1 · File I/O Steps" data-mod="Module Ten">
+<header><div class="kicker">Module 10 · Unit 1</div><h2>General File I/O Steps</h2>
+<div class="meta"><span class="pg">pp. 236–241</span><label class="studied"><input type="checkbox" data-unit="m10u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>File I/O lets a program <strong>save data to disk and read it back</strong>, so it "remembers" things after closing. It uses streams just like <code>cin</code>/<code>cout</code>, but connected to files <span class="pg">pp. 236–237</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Three stream classes</strong> from <strong><code>&lt;fstream&gt;</code></strong> <span class="pg">p. 237</span>: <code>ifstream</code> (input file stream: read); <code>ofstream</code> (output file stream: write); <code>fstream</code> (both).</li>
+<li><strong>The five steps</strong> <span class="pg">pp. 237–238</span>:</li>
+</ul>
+<div class="flow"><span>1. Include &lt;fstream&gt;</span><i>→</i><span>2. Declare the stream</span><i>→</i><span>3. Open the file</span><i>→</i><span>4. Read / write</span><i>→</i><span>5. Close</span></div>
+<pre><code>ofstream outFile("example.txt");          // open via constructor (or outFile.open("..."))
+outFile &lt;&lt; "This is an example of file writing in C++.";
+outFile.close();
+
+ifstream inFile("example.txt");
+string line;
+while (getline(inFile, line)) cout &lt;&lt; line &lt;&lt; endl;
+inFile.close();</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 238–239</p>
+<ul>
+<li><strong>If the file doesn't exist</strong>, <code>ofstream</code> <em>creates</em> it, while <code>ifstream</code> <em>fails</em> <span class="pg">p. 238</span>.</li>
+<li><strong>Close files</strong> to free resources and make sure data is saved (ITA) <span class="pg">p. 239</span>.</li>
+<li><strong>Best practices</strong> <span class="pg">p. 239</span>: check <code>.is_open()</code>; always close; use full paths if needed; avoid overwriting by accident.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The five steps; ifstream vs ofstream vs fstream; the header; what happens with a missing file; writing name and age to info.txt; writing and reading scores.txt <span class="pg">pp. 240–241</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>File I/O means reading from or writing to files. <code>&lt;fstream&gt;</code> provides ifstream, ofstream and fstream. Open the file, perform the operations, close it, and check for errors <span class="pg">p. 240</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 237–241.</div>
+</section>
+
+<section class="unit" id="m10u2" data-toc="M10 U2 · I/O Validation" data-mod="Module Ten">
+<header><div class="kicker">Module 10 · Unit 2</div><h2>I/O Validation</h2>
+<div class="meta"><span class="pg">pp. 242–246</span><label class="studied"><input type="checkbox" data-unit="m10u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Before trusting a file operation, <strong>check that it worked</strong>: did the file open, did the read succeed, have we reached the end? It's like testing your key before walking into a locked door <span class="pg">p. 242</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Function <span class="pg">p. 243</span></th><th>Returns true when…</th></tr>
+<tr><td><code>.is_open()</code></td><td>The file is open</td></tr>
+<tr><td><code>.fail()</code></td><td>An operation failed (e.g., invalid input or a failed open)</td></tr>
+<tr><td><code>.eof()</code></td><td>The end of file has been reached (only <em>after</em> a read fails at the end)</td></tr>
+<tr><td><code>.bad()</code></td><td>A serious error such as hardware failure</td></tr>
+<tr><td><code>.good()</code></td><td>None of the above errors has occurred</td></tr>
+</table></div>
+<pre><code>ifstream inFile("data.txt");
+if (!inFile.is_open()) { cout &lt;&lt; "Error: Could not open the file." &lt;&lt; endl; return 1; }
+string word;
+while (file &gt;&gt; word) cout &lt;&lt; word &lt;&lt; endl;   // read until end of file</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 243–244</p>
+<ul><li>"Avoid checking .eof() before reading. It only returns true after the last read fails due to reaching the end" <span class="pg">p. 244</span>. You can also test the stream directly with <code>if (!file)</code> <span class="pg">p. 244</span>.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>.fail() vs .eof() vs .bad() vs .good(); checking a file opened; a program that asks for a filename, opens it and prints each line <span class="pg">p. 246</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>I/O validation detects file errors early. Use .is_open() to check a file is accessible and .fail(), .eof(), .bad() and .good() to check stream states <span class="pg">p. 245</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 243–246.</div>
+</section>
+
+<section class="unit" id="m10u3" data-toc="M10 U3 · C++ Streams" data-mod="Module Ten">
+<header><div class="kicker">Module 10 · Unit 3</div><h2>C++ Streams</h2>
+<div class="meta"><span class="pg">pp. 247–252</span><label class="studied"><input type="checkbox" data-unit="m10u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A stream is a <strong>flow of data</strong>, either into the program (input) or out of it (output). The same operators <code>&gt;&gt;</code> and <code>&lt;&lt;</code> work for the keyboard and screen and for files <span class="pg">p. 247</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Type <span class="pg">p. 248</span></th><th>Objects</th><th>Purpose</th></tr>
+<tr><td>Input stream</td><td><code>cin</code>, <code>ifstream</code></td><td>Reads data from the user or a file</td></tr>
+<tr><td>Output stream</td><td><code>cout</code>, <code>ofstream</code></td><td>Sends data to the screen or a file</td></tr>
+<tr><td>Input/output stream</td><td><code>fstream</code></td><td>Reads and writes a file</td></tr>
+</table></div>
+<ul>
+<li><code>cin</code> and <code>cout</code> are objects of the classes <strong><code>istream</code> and <code>ostream</code></strong>, from <code>&lt;iostream&gt;</code> <span class="pg">p. 248</span>.</li>
+<li><strong>Opening modes</strong> <span class="pg">p. 250</span>: <code>ios::in</code> (read), <code>ios::out</code> (write), <code>ios::app</code> (append to the end), <code>ios::binary</code>, <code>ios::trunc</code> (clear contents). Combine them with <code>|</code>: <code>fstream file("data.txt", ios::in | ios::out | ios::app);</code></li>
+<li>To open a file for both reading and writing, use <code>fstream</code> with <code>ios::in | ios::out</code> (ITA) <span class="pg">p. 251</span>.</li>
+<li><strong>Buffering</strong> <span class="pg">p. 250</span>: output is held in a buffer and <strong>flushed</strong> when it's full or when <code>endl</code> or <code>flush</code> is used.</li>
+</ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Defining a stream; the three file stream types; ios::app vs ios::trunc; cin/cout vs ifstream/ofstream <span class="pg">pp. 251–252</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Streams are objects for input and output. cin and cout are for the console, and ifstream, ofstream and fstream are for files. They share the same operators. Always close file streams <span class="pg">p. 251</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 248–252.</div>
+</section>
+
+<section class="unit" id="m10u4" data-toc="M10 U4 · Advanced File Functions" data-mod="Module Ten">
+<header><div class="kicker">Module 10 · Unit 4</div><h2>Advanced File-Related Functions and File Open Modes</h2>
+<div class="meta"><span class="pg">pp. 253–258</span><label class="studied"><input type="checkbox" data-unit="m10u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Beyond plain reading and writing, you can choose <strong>how</strong> a file opens (modes), <strong>check</strong> its state, and <strong>jump</strong> to any position inside it, which gives random access <span class="pg">p. 253</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Mode <span class="pg">p. 254</span></th><th>Effect</th></tr>
+<tr><td><code>ios::in</code></td><td>Read only</td></tr>
+<tr><td><code>ios::out</code></td><td>Write only (overwrites by default)</td></tr>
+<tr><td><code>ios::app</code></td><td>Append: writes at the end</td></tr>
+<tr><td><code>ios::ate</code></td><td>Opens and moves the pointer to the end</td></tr>
+<tr><td><code>ios::trunc</code></td><td>Clears the contents if the file exists</td></tr>
+<tr><td><code>ios::binary</code></td><td>Binary mode for non-text data (images, compiled files)</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Positioning function <span class="pg">p. 255</span></th><th>Use</th><th>Memory aid</th></tr>
+<tr><td><code>.seekg(pos)</code></td><td>Move the <strong>get (read)</strong> pointer</td><td>g = get</td></tr>
+<tr><td><code>.seekp(pos)</code></td><td>Move the <strong>put (write)</strong> pointer</td><td>p = put</td></tr>
+<tr><td><code>.tellg()</code></td><td>Current read position</td><td></td></tr>
+<tr><td><code>.tellp()</code></td><td>Current write position</td><td></td></tr>
+</table></div>
+<pre><code>ifstream file("data.txt");
+file.seekg(9);     // 10th character (index starts at 0)
+char ch; file.get(ch);</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from pp. 255–256</p>
+<ul><li><strong>Use cases</strong> <span class="pg">p. 256</span>: logging with <code>ios::app</code>; jumping within large files with <code>.seekg()</code>; tracking positions with <code>.tellg()</code>/<code>.tellp()</code>; binary I/O for images and videos.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Four file modes; .fail() vs .bad(); seeking to the Nth character; .tellg() vs .tellp(); when to use ios::binary and ios::app <span class="pg">p. 258</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>C++ has several file open modes. Stream-state functions check operation status, and positioning functions allow random access to file content <span class="pg">p. 257</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 254–258.</div>
+</section>

@@ -1,0 +1,152 @@
+<!-- ================= MODULE THREE ================= -->
+<div class="module-banner" id="m3"><div class="kicker">Module Three · p. 90</div><h2>Development, Testing, and Validation</h2></div>
+
+<section class="unit" id="m3u1" data-toc="M3 U1 · Development and Implementation" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 1</div><h2>Software Development and Implementation</h2>
+<div class="meta"><span class="pg">pp. 91–96</span><label class="studied"><input type="checkbox" data-unit="m3u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>This unit is about actually building the software: writing clean code, using good tools (IDEs, compilers, build tools), tracking changes with <strong>version control</strong> (Git), merging work often with <strong>continuous integration</strong>, and releasing it safely <span class="pg">pp. 92–94</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Core activities</strong> <span class="pg">p. 92</span>: requirement analysis, design and architecture, coding and implementation, testing, deployment, maintenance.</li>
+<li><strong>Maintainable code</strong> <span class="pg">p. 92</span>: meaningful names; consistent formatting and indentation; modular, reusable code; comments where needed; avoid deep nesting and complex conditionals.</li>
+<li><strong>Error handling</strong> <span class="pg">p. 92</span>: improves user experience, prevents crashes, helps find bugs early.</li>
+<li><strong>Tools</strong> <span class="pg">p. 92</span>:
+  <ul>
+    <li><strong>IDEs</strong> (VS Code, IntelliJ IDEA, Eclipse, NetBeans).</li>
+    <li><strong>Compilers and interpreters.</strong></li>
+    <li><strong>Build tools</strong> (Maven, Gradle, Make).</li>
+    <li><strong>Static code analysers</strong> (SonarQube).</li>
+  </ul></li>
+<li><strong>Version control types</strong> <span class="pg">p. 93</span>: local; centralised (CVCS, e.g., <strong>SVN</strong>); distributed (DVCS, e.g., <strong>Git</strong>). <strong>Benefits:</strong> track changes, revert, collaborate, manage branches.</li>
+<li><strong>Git and GitHub</strong> <span class="pg">p. 93</span>:
+  <ul>
+    <li><strong>Commands:</strong> git init, clone, add, commit, push, pull, merge.</li>
+    <li><strong>Branches</strong> let developers work on features at the same time.</li>
+    <li>A <strong>pull request</strong> lets others review changes before merging.</li>
+    <li>Git is the version control system; GitHub is a cloud host for Git repositories.</li>
+  </ul></li>
+<li><strong>Continuous integration (CI)</strong> <span class="pg">pp. 93–94</span>:
+  <ul>
+    <li><strong>Benefits:</strong> early bug detection, fewer integration problems, faster feedback, smaller updates.</li>
+    <li><strong>Tools:</strong> Jenkins; Travis CI, GitHub Actions, GitLab CI; CircleCI, Bamboo.</li>
+  </ul></li>
+<li><strong>Deployment</strong> <span class="pg">p. 94</span>:
+  <ul>
+    <li><strong>Manual:</strong> risky. <strong>Automated:</strong> fast and repeatable. <strong>Continuous deployment:</strong> every change that passes tests goes to production.</li>
+    <li><strong>Best practices:</strong> staging environments, blue-green deployments, rollback mechanisms.</li>
+  </ul></li>
+</ul>
+<p class="note-extra">Textbook slips: the two in-text answers on p. 94 are swapped (answer 1 is about Git vs GitHub, answer 2 about readability). The conclusion on pp. 94–95 talks about cybersecurity and doesn't belong to this unit.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Version control</dt><dd>"Version control is a system that records changes to files over time so that specific versions can be recalled later." <span class="pg">p. 93</span></dd></div>
+<div><dt>Continuous Integration (CI)</dt><dd>"CI is a development practice where developers integrate code into a shared repository frequently, preferably several times a day. Each integration is verified by an automated build and automated tests." <span class="pg">p. 93</span></dd></div>
+<div><dt>Deployment</dt><dd>"Deployment is the process of releasing the final product to the user environment." <span class="pg">p. 94</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Maintainable-code practices; development tools and their functions; CVCS vs DVCS; Git vs GitHub; CI and its benefits; deployment strategies <span class="pg">pp. 95–96</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Development includes analysis, design, coding, testing and maintenance. Code should be clean and documented, tools boost productivity, Git supports collaboration, and CI improves quality and speed <span class="pg">p. 95</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 92–96.</div>
+</section>
+
+<section class="unit" id="m3u2" data-toc="M3 U2 · Testing and Validation" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 2</div><h2>Software Testing and Validation</h2>
+<div class="meta"><span class="pg">pp. 97–102</span><label class="studied"><input type="checkbox" data-unit="m3u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Testing runs the software to find errors before users do. It happens at four <strong>levels</strong> (unit → integration → system → acceptance) and in several <strong>types</strong> (functional, non-functional, regression, smoke and sanity). Validation checks the right product was built <span class="pg">pp. 98–100</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Quality aspects</strong> <span class="pg">p. 98</span>: functionality (does it work?), reliability (consistently?), usability, efficiency, maintainability, portability.</li>
+<li><strong>Purpose of testing</strong> <span class="pg">p. 98</span>: to ensure the software performs its functions, works under various conditions, has its errors found, and is evaluated for performance, usability and security. Testing is an ongoing process, not just a phase.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Level</th><th>What it tests</th></tr>
+<tr><td>Unit</td><td>Individual components in isolation; usually automated; done by developers</td></tr>
+<tr><td>Integration</td><td>Interactions, interfaces and data flow between units (top-down, bottom-up or sandwich)</td></tr>
+<tr><td>System</td><td>The entire system; complete functionality under real-world conditions</td></tr>
+<tr><td>Acceptance</td><td>By end users, against business needs: <strong>alpha</strong> (internal, by the developer), <strong>beta</strong> (external, by real users)</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 98–99</span></p>
+<ul>
+<li><strong>Types of testing</strong> <span class="pg">p. 99</span>:
+  <ul>
+    <li><strong>Functional:</strong> what the system does.</li>
+    <li><strong>Non-functional:</strong> performance, usability and reliability (load, stress, usability testing).</li>
+    <li><strong>Regression:</strong> new changes haven't broken existing functionality.</li>
+    <li><strong>Smoke:</strong> basic checks that the app can run.</li>
+    <li><strong>Sanity:</strong> quick checks after minor changes.</li>
+  </ul></li>
+<li><strong>Validation techniques</strong> <span class="pg">pp. 99–100</span>:
+  <ul>
+    <li><strong>Static:</strong> without executing code (reviews, walkthroughs, inspections).</li>
+    <li><strong>Dynamic:</strong> executing code.</li>
+    <li><strong>Automated:</strong> Selenium, JUnit, TestNG, Cypress.</li>
+    <li><strong>Manual:</strong> good for exploratory and usability testing.</li>
+  </ul></li>
+<li><strong>Test plan elements</strong> <span class="pg">p. 100</span>: objectives, scope and boundaries, entry and exit criteria, resources, schedule and deliverables.</li>
+<li><strong>Test cases</strong> <span class="pg">p. 100</span>: define inputs, steps and expected outcomes; must be repeatable.</li>
+<li><strong>Test execution</strong> <span class="pg">p. 100</span>: execute → record actual results → compare with expected → log defects.</li>
+<li><strong>Defect reports</strong> <span class="pg">p. 100</span>: steps to reproduce, screenshots or logs, and status tracking.</li>
+</ul>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Software testing</dt><dd>"Software testing is the process of executing a program or application to find errors or verify that it behaves as expected." <span class="pg">p. 98</span></dd></div>
+<div><dt>Software quality</dt><dd>"Software quality refers to the degree to which a software product meets specified requirements and user needs." <span class="pg">p. 98</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The four levels; functional vs non-functional; regression, smoke and sanity testing; static vs dynamic validation; the contents of a test plan; defect reporting <span class="pg">p. 102</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Testing ensures functionality and finds defects. There are four levels and several types, validation is static or dynamic, a test plan sets objectives, scope and criteria, and defect reporting improves quality <span class="pg">p. 101</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 98–102.</div>
+</section>
+
+<section class="unit" id="m3u3" data-toc="M3 U3 · Quality Assurance (SQA)" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 3</div><h2>Software Quality Assurance (SQA)</h2>
+<div class="meta"><span class="pg">pp. 103–108</span><label class="studied"><input type="checkbox" data-unit="m3u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p><strong>SQA</strong> makes sure both the process and the product meet standards. It uses quality models (McCall, ISO 9126, FURPS), reviews and audits, a QA plan, and <strong>configuration management</strong>, which controls changes <span class="pg">pp. 104–106</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Quality</strong> is both a process and a product measure. High-quality software is defect-free, on time and within budget <span class="pg">p. 104</span>.</li>
+<li><strong>Quality models</strong> <span class="pg">p. 104</span>:
+  <ul>
+    <li><strong>McCall:</strong> product operation, revision and transition.</li>
+    <li><strong>ISO 9126:</strong> functionality, reliability, usability, efficiency, maintainability, portability.</li>
+    <li><strong>FURPS:</strong> Functionality, Usability, Reliability, Performance, Supportability.</li>
+  </ul></li>
+<li><strong>Standards</strong> <span class="pg">p. 104</span>: <strong>ISO 9001</strong> (general quality management); <strong>IEEE 730</strong> (SQA plans); CMMI.</li>
+<li><strong>Reviews</strong> <span class="pg">pp. 104–105</span>:
+  <ul>
+    <li><strong>Peer reviews:</strong> informal, among developers.</li>
+    <li><strong>Walkthroughs:</strong> the author presents the work.</li>
+    <li><strong>Inspections:</strong> formal, with defined roles and checklists.</li>
+  </ul>
+  Reviews are proactive and catch defects early.</li>
+<li><strong>Audits</strong> <span class="pg">p. 105</span>: carried out by an <strong>independent team</strong> for compliance with standards and contracts; they ensure accountability.</li>
+<li><strong>QA plan elements</strong> <span class="pg">p. 105</span>: objectives and scope; roles and responsibilities; standards and procedures; review and audit plans; quality metrics.</li>
+<li><strong>SCM activities</strong> <span class="pg">pp. 105–106</span>:
+  <ul>
+    <li><strong>Configuration identification:</strong> define the items to control.</li>
+    <li><strong>Change control.</strong></li>
+    <li><strong>Configuration status accounting:</strong> record and report changes.</li>
+    <li><strong>Configuration audits.</strong></li>
+  </ul>
+  Tools: Git, SVN, Mercurial. SCM avoids "integration hell".</li>
+<li><strong>SQA tools</strong> <span class="pg">p. 106</span>:
+  <ul>
+    <li><strong>Static analysers:</strong> SonarQube, ESLint.</li>
+    <li><strong>Testing:</strong> Selenium, JUnit, TestNG.</li>
+    <li><strong>Defect tracking:</strong> JIRA, Bugzilla.</li>
+    <li><strong>Build:</strong> Jenkins, Bamboo.</li>
+  </ul></li>
+<li><strong>Best practices</strong> <span class="pg">p. 106</span>: a quality-first mindset (QA from the beginning, not as an afterthought), continuous monitoring, and QA as a shared responsibility.</li>
+</ul>
+<p class="note-extra">Textbook slip: in-text answers 1 and 2 on p. 107 are swapped. Quality models "provide structured frameworks for assessing… quality", while a QA plan "ensures consistency, clarifies roles".</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Software quality</dt><dd>"Software quality refers to how well software conforms to functional requirements and user expectations." <span class="pg">p. 104</span></dd></div>
+<div><dt>Quality Assurance Plan</dt><dd>"Quality Assurance Plan is a document that describes how quality will be managed throughout the software lifecycle." <span class="pg">p. 105</span></dd></div>
+<div><dt>SCM</dt><dd>"SCM is the process of systematically managing changes to software to maintain integrity and traceability throughout its lifecycle." <span class="pg">p. 105</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Quality dimensions; McCall vs ISO 9126 and FURPS; walkthrough vs inspection; the four SCM activities; QA plan components; SQA tools <span class="pg">pp. 107–108</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Quality models evaluate quality, reviews and audits catch defects and ensure compliance, QA plans guide quality management, and SCM keeps artifacts intact and traceable <span class="pg">p. 107</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 104–108.</div>
+</section>

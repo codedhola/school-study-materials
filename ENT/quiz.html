@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENT211 Practice Quiz</title>
+<meta name="description" content="50-question ENT211 Entrepreneurship and Innovation quiz with instant feedback and explanations from the course manual.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470; --border:#e2dfd6;
+  --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --good:#16794a; --good-soft:#e2f4ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a5b00; --warn-soft:#fdf1dc;
+  --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+    --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+    --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+  --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+  --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:0 0 6px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:11px 18px;border-radius:999px;font:600 15px var(--font);cursor:pointer;text-decoration:none;min-height:44px}
+.btn.small{padding:6px 12px;font-size:14px;min-height:34px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
+.tag.type{background:var(--surface-2);color:var(--muted)}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.score .s{background:var(--surface-2);border-radius:10px;padding:7px 6px;text-align:center;min-width:0}
+.score .s b{display:block;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.score .s span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.score .s.right b{color:var(--good)} .score .s.wrong b{color:var(--bad)}
+.score .s.pct b.ok{color:var(--good)} .score .s.pct b.low{color:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border)}
+.dot.r{background:var(--good);border-color:var(--good)}
+.dot.w{background:var(--bad);border-color:var(--bad)}
+.dot.cur{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:-10px 0 16px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.hist{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.hist th,.hist td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+.hist th{color:var(--muted);font-weight:600;font-size:13px}
+.histwrap{overflow-x:auto;margin-top:6px}
+.qtext{font-size:18.5px;font-weight:600;line-height:1.45;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:12px;padding:12px 14px;font:16px/1.45 var(--font);cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--surface-2);font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;border:2px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);color:var(--text);font:16px/1.5 var(--font)}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.neutral{background:var(--surface-2)}
+.fb h3{margin:0 0 6px;font-size:17px}
+.fb.good h3{color:var(--good)} .fb.bad h3{color:var(--bad)}
+.fb h4{margin:14px 0 4px;font-size:15px}
+.fb ul{margin:4px 0;padding-left:20px}
+.fb li{margin:4px 0}
+.src{font-size:13.5px;color:var(--muted);margin-top:10px}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text)}
+.extra{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result-big{font-size:46px;font-weight:800;line-height:1;margin:8px 0}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.units{display:grid;gap:8px;margin:12px 0}
+.urow{display:grid;grid-template-columns:1fr 54px;gap:4px 10px;align-items:center;font-size:14.5px}
+.urow .ub{grid-column:1/-1;height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.urow .ub span{display:block;height:100%}
+.revise{margin:8px 0;padding-left:20px}
+.revise li{margin:6px 0}
+.hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+kbd{font:12px var(--font);border:1px solid var(--border);border-radius:5px;padding:0 5px;background:var(--surface-2)}
+@media (max-width:520px){ .card{padding:18px 16px} .qtext{font-size:17.5px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <a class="btn small" href="summary.html">Study notes</a>
+</div></div>
+<div class="wrap"><div class="card" id="app" aria-live="polite"></div></div>
+
+<script>
+/* ===== Question bank: every answer is checked against the ENT211 manual (printed page numbers) ===== */
+const UNITS = {
+  m1u1:"M1 U1 · Concepts of Entrepreneurship",
+  m1u2:"M1 U2 · Theories, Rationale & Relevance",
+  m1u3:"M1 U3 · Characteristics of Entrepreneurs",
+  m1u4:"M1 U4 · Entrepreneurial Thinking",
+  m2u1:"M2 U1 · Innovation",
+  m2u2:"M2 U2 · Enterprise Formation, Partnership & Networking",
+  m3u1:"M3 U1 · Contemporary Entrepreneurship Issues",
+  m3u2:"M3 U2 · Entrepreneurship in Nigeria",
+  m3u3:"M3 U3 · E-Commerce, Prototyping & Presentation"
+};
+const Q = [
+/* ---------- M1 U1 ---------- */
+{id:1,unit:"m1u1",type:"fill",
+ q:"Fill in the gap: According to the textbook, “Entrepreneurship is the disciplined practice of creating new value under ________.”",
+ answers:["uncertainty"], rejects:["certainty"],
+ explain:"The manual defines entrepreneurship as “the disciplined practice of creating new value under uncertainty”. You act without full information, identifying opportunities, assembling resources and testing your way to a solution people will adopt and pay for.",
+ src:"M1 U1, p. 14"},
+{id:2,unit:"m1u1",type:"mcq",
+ q:"During your internship at a Nigerian telecoms company, you join a small internal team building a low-cost internet plan for rural areas. You can use the company’s customer database, brand and distribution network. What is this?",
+ options:[
+  {t:"Intrapreneurship",ok:true},
+  {t:"Entrepreneurship",why:"Entrepreneurship is founder-owned and independent. Here you work inside an existing company, and the company, not you, owns the project and its outcomes."},
+  {t:"Freelancing / self-employment",why:"A freelancer sells personal time or expertise, and the “business” is largely the person. You are part of a company team, not selling your own services."},
+  {t:"Necessity entrepreneurship",why:"Necessity entrepreneurship means starting your own business because there are no better income options. You have not started a business at all."}],
+ explain:"It is intrapreneurship because (1) you are working inside an existing company rather than starting an independent venture, and (2) you are using the firm’s brand, customers and infrastructure, which outside entrepreneurs usually can’t access. Ownership of the project lies with the company.",
+ src:"M1 U1 SAQ 1, p. 24; answer p. 145"},
+{id:3,unit:"m1u1",type:"mcq",
+ q:"Which description matches an ENTREPRENEUR (as opposed to a small-business owner or a freelancer)?",
+ options:[
+  {t:"Searches for a repeatable, scalable model, experiments fast and aims to grow beyond themselves",ok:true},
+  {t:"Runs a stable business and puts steady cash flow and service quality first",why:"That describes the small-business owner (e.g., printing, salon, catering)."},
+  {t:"Sells personal time or expertise, so the “business” is largely the person",why:"That describes the self-employed person or freelancer (e.g., tutoring, design, repairs)."},
+  {t:"Builds new products inside an existing organisation using its resources",why:"That describes an intrapreneur, not an independent entrepreneur."}],
+ explain:"The textbook says an entrepreneur “searches for a repeatable, scalable model; experiments fast; aims to grow beyond themselves.” It adds that the roles can overlap and change over time.",
+ src:"M1 U1, pp. 14–15"},
+{id:4,unit:"m1u1",type:"mcq",
+ q:"Your team can design a landing page by Saturday, but full automation of the service will take months. Which is the Minimum Viable Product (MVP)?",
+ options:[
+  {t:"The landing page with manual fulfilment",ok:true},
+  {t:"Full automation, so the service is complete before launch",why:"Building everything before testing is a pitfall the textbook warns about (“building too much before testing”). An MVP is the smallest thing that tests your riskiest assumption."},
+  {t:"A long business plan to present to investors first",why:"A plan is not a product test. The textbook says to talk to customers and run small tests rather than wait for a perfect, long plan."},
+  {t:"Wait until a competitor launches and copy them",why:"Nothing in the textbook supports this, and it ignores the ethics point about not copying others’ content or brand assets."}],
+ explain:"The textbook’s answer is “B. Landing page with manual fulfillment.” An MVP is “the smallest thing that can test the riskiest assumption”, such as a landing page, clickable mock-up or concierge service.",
+ src:"M1 U1 ITQ, p. 21; MVP p. 20; pitfalls p. 16"},
+{id:5,unit:"m1u1",type:"mcq",
+ q:"When sketching a Business Model Canvas, where does the textbook tell learners to start?",
+ options:[
+  {t:"On the right: customer segments and value proposition",ok:true},
+  {t:"With key partners",why:"Key partners are on the left (operations) side, which you move to only after customers, value, channels, relationships and revenue."},
+  {t:"With cost structure",why:"Cost structure is part of the left/operations side, which comes last."},
+  {t:"With key resources",why:"Key resources are also on the left side, which you fill in after the customer-facing right side."}],
+ explain:"“Start on the right (customer and value), then map channels and relationships, then revenue. Only then move left to operations and partners.” Then highlight the 2–3 biggest assumptions and design a quick test for each.",
+ src:"M1 U1 Quick Toolkit, p. 22"},
+{id:6,unit:"m1u1",type:"mcq",
+ q:"Which option correctly gives TWO benefits and TWO challenges of intrapreneurship, compared with starting your own independent business in Nigeria?",
+ options:[
+  {t:"Benefits: access to the firm’s brand, customers and channels; lower personal financial risk. Challenges: slower decision-making; limited ownership of the IP and profits.",ok:true},
+  {t:"Benefits: you own all the profits; you decide fast. Challenges: high personal financial risk; scarce resources.",why:"This describes entrepreneurship, not intrapreneurship. In the comparison table, founder-owned, “the founder decides”, high personal risk and scarce resources are the entrepreneur’s column."},
+  {t:"Benefits: no approvals or governance; you own the IP. Challenges: no access to customers; no salary.",why:"This reverses the textbook. Intrapreneurs face approvals and governance gates, the organisation owns the IP, and they get the firm’s customers and usually a salary."},
+  {t:"Benefits: lower personal risk; slower decision-making. Challenges: access to the brand; limited ownership.",why:"This mixes them up. Slower decision-making is a challenge, and access to the brand is a benefit."}],
+ explain:"The answer key gives two benefits, a resource advantage (brand, customer channels, possibly funding) and lower personal financial risk (“You are usually on salary while developing the idea”), and two challenges, slower decision-making (approvals and governance can delay experiments) and limited ownership (IP and profits generally belong to the organisation).",
+ src:"M1 U1 SAQ 2, p. 24; answer p. 145; comparison pp. 17–18"},
+
+/* ---------- M1 U2 ---------- */
+{id:7,unit:"m1u2",type:"mcq",
+ q:"Which theorist is associated with ALERTNESS, meaning noticing gaps others miss (price differences, underserved niches) and moving quickly to close them?",
+ options:[
+  {t:"Kirzner",ok:true},
+  {t:"Cantillon",why:"Cantillon is linked to risk-bearing: buying at certain prices and selling later at uncertain prices."},
+  {t:"Say",why:"Say is linked to coordination and value creation: combining people, money, machines and knowledge to create value."},
+  {t:"Schumpeter",why:"Schumpeter is linked to creative destruction: new combinations disrupting and replacing old ways."}],
+ explain:"The textbook: “Kirzner (alertness): You notice gaps others miss, price differences, underserved niches, pain points, and then move quickly to close them.”",
+ src:"M1 U2, p. 30"},
+{id:8,unit:"m1u2",type:"mcq",
+ q:"A cassava processor pays for tubers now at a fixed price, hoping to sell processed products later at prices nobody knows yet. Which theoretical view best explains this part of what she does?",
+ options:[
+  {t:"Cantillon’s risk-bearing view",ok:true},
+  {t:"Say’s coordination view",why:"The textbook links Say to coordinating resources. In this example, that is her organising mill time and transport, not pre-buying at an uncertain future price."},
+  {t:"Kirzner’s alertness view",why:"Alertness is about spotting gaps others miss. The scenario is about carrying price uncertainty."},
+  {t:"Schumpeter’s creative destruction",why:"Creative destruction is about new combinations replacing old industries. Nothing here replaces an old way of doing business."}],
+ explain:"Cantillon: “The entrepreneur agrees to buy at certain prices and sell later at uncertain prices. In short, you carry uncertainty that others avoid.” The textbook uses this exact cassava example: pre-buying tubers is “carrying risk”.",
+ src:"M1 U2, p. 30"},
+{id:9,unit:"m1u2",type:"fill",
+ q:"Fill in the gap: Effectuation emphasises ________ loss, meaning you risk only what you can afford to lose.",
+ answers:["affordable"], rejects:["unaffordable"],
+ explain:"The effectuation approach “emphasises affordable loss (risk only what you can afford to lose), co-creating with early partners, and flexibly re-framing goals as you learn.” It starts from your means: who you are, what you know and who you know.",
+ src:"M1 U2, p. 31"},
+{id:10,unit:"m1u2",type:"mcq",
+ q:"Of the textbook’s four risk “buckets”, which one asks: “Do people want this at this price?”",
+ options:[
+  {t:"Market risk",ok:true},
+  {t:"Financial risk",why:"Financial risk asks: “Will you run out of cash?”"},
+  {t:"Operational/regulatory risk",why:"This asks whether you can deliver consistently and stay compliant (registration, tax, consumer protection)."},
+  {t:"Reputation risk",why:"This asks whether poor service or data misuse will damage trust."}],
+ explain:"The four buckets are financial, market, operational/regulatory and reputation. Market risk is “Do people want this at this price?” A practical way to reduce it is to run five customer interviews and test a quick prototype before spending on full development.",
+ src:"M1 U2, pp. 31–32"},
+{id:11,unit:"m1u2",type:"mcq",
+ q:"After graduating, Tolu cannot find a formal job, so she starts delivering home-cooked lunches to keep money coming in. This is best described as:",
+ options:[
+  {t:"Necessity entrepreneurship",ok:true},
+  {t:"Opportunity entrepreneurship",why:"Opportunity entrepreneurship starts from a clear gap you can fill better than others. Tolu started because she had no better income option."},
+  {t:"Intrapreneurship",why:"Intrapreneurship happens inside an existing organisation. Tolu is on her own."},
+  {t:"Corporate entrepreneurship",why:"Corporate entrepreneurship is a company’s systematic approach to renewing itself through internal ventures."}],
+ explain:"The textbook: “Necessity entrepreneurship happens when you start because there are no better income options (e.g., a graduate running a home-cooked lunch delivery because formal jobs are scarce).” It can move towards opportunity by building capabilities, using digital tools and targeting a niche.",
+ src:"M1 U2, p. 32"},
+{id:12,unit:"m1u2",type:"mcq",
+ q:"Which statement best explains how Schumpeter’s “creative destruction” shows up in the rise of fintech platforms like Flutterwave and Paystack in Nigeria?",
+ options:[
+  {t:"They made digital payments faster, cheaper and more accessible. Older banking ways lost ground and banks had to improve their own digital offerings, while new opportunities opened for customers and businesses.",ok:true},
+  {t:"They copied existing bank services exactly, so nothing changed for customers.",why:"Creative destruction needs new combinations that replace old ways. Copying what already exists replaces nothing."},
+  {t:"They got the government to ban cash, which destroyed the informal sector.",why:"Nothing like this is in the textbook. The “destruction” is older products and routines losing ground to better ones, not a ban."},
+  {t:"They are an example of necessity entrepreneurship, because the founders had no other job options.",why:"That is a different idea (necessity vs opportunity entrepreneurship) and says nothing about old ways being replaced."}],
+ explain:"The answer key: Flutterwave and Paystack “disrupted traditional banking by making digital payments faster, cheaper, and more accessible. This forced many banks to improve their own digital offerings.” Older systems lost ground (destruction) while new opportunities and efficiencies were created (creative).",
+ src:"M1 U2 SAQ 1, p. 36; answer p. 146; theory p. 29"},
+
+/* ---------- M1 U3 ---------- */
+{id:13,unit:"m1u3",type:"mcq",
+ q:"Your 5-person team plans an online thrift store for learners. Some want to borrow heavily to stock a large inventory now. Others want a small trial run with just a few items. Which reflects CALCULATED risk-taking?",
+ options:[
+  {t:"The small trial run with a few items",ok:true},
+  {t:"Borrowing heavily to stock a large inventory immediately",why:"The textbook says heavy borrowing before testing “is closer to reckless risk.”"},
+  {t:"Doing nothing until the team is sure it will succeed",why:"Avoiding all risk is not calculated risk-taking. Entrepreneurs act under uncertainty but shrink the downside with small tests."},
+  {t:"Buying stock with the whole term’s fees to show commitment",why:"The textbook warns: “never bet the whole term’s fees on untested assumptions.”"}],
+ explain:"“The small trial run reflects calculated risk-taking. It reduces financial exposure while still testing whether the concept attracts buyers.” Safe tests include an MVP (such as a simple Instagram page), customer interviews and a pre-order form.",
+ src:"M1 U3 SAQ 2, p. 48; answer p. 147; see also M1 U2 p. 34"},
+{id:14,unit:"m1u3",type:"mcq",
+ q:"Which of these does the textbook describe as a disposition that may come MORE EASILY to some people (rather than a trait that is mainly trained)?",
+ options:[
+  {t:"Curiosity and tolerance for ambiguity",ok:true},
+  {t:"Opportunity scanning",why:"The textbook lists opportunity scanning among the high-value traits that are trainable."},
+  {t:"Networking",why:"Networking is listed as trainable."},
+  {t:"Disciplined follow-through",why:"Disciplined follow-through is listed as trainable, built through weekly practice loops."}],
+ explain:"“Some dispositions (curiosity, tolerance for ambiguity) may come more easily to certain people. But most high-value traits are trainable: opportunity scanning, structured creativity, networking, disciplined follow-through, and resilient habits.”",
+ src:"M1 U3, p. 42"},
+{id:15,unit:"m1u3",type:"fill",
+ q:"Fill in the gap: SCAMPER stands for Substitute, Combine, Adapt, Modify, Put to other use, ________, Reverse.",
+ answers:["eliminate","elimination"],
+ explain:"SCAMPER = Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse. The textbook’s example is food pre-orders: Combine with class timetables, and Eliminate cash handling with payment links.",
+ src:"M1 U3, p. 45 (also M1 U4, p. 56)"},
+{id:16,unit:"m1u3",type:"mcq",
+ q:"A Covenant University learner notices long waits at the campus shuttle stand and plans an app that matches learners with nearby car owners offering rides. Which answer matches the textbook on her traits and where they come from?",
+ options:[
+  {t:"Opportunity seeker, problem solver and innovator/creative thinker, from a combination of natural traits (curiosity, alertness) and nurtured skills",ok:true},
+  {t:"Reckless risk-taker, and her traits are purely natural",why:"She hasn’t taken any reckless risk. The answer key also says her traits are a combination of natural and nurtured, not purely natural."},
+  {t:"Change agent working inside the shuttle company, and her traits are purely nurtured",why:"She isn’t working inside an organisation, and the answer key says her traits are a combination, not purely nurtured."},
+  {t:"Opportunity seeker only, and these traits cannot be learned",why:"This misses problem solver and innovator. The textbook also stresses that “most high-value traits are trainable”."}],
+ explain:"The answer key: she is “an opportunity seeker (spotting an unmet need), a problem solver (reducing waiting time), and an innovator/creative thinker (suggesting a digital platform rather than a paper sign-up).” Curiosity and alertness may be partly natural, but applying digital tools and structuring a solution “reflects nurtured traits”.",
+ src:"M1 U3 SAQ 1, p. 48; answer pp. 146–147; trainable traits p. 42"},
+
+/* ---------- M1 U4 ---------- */
+{id:17,unit:"m1u4",type:"mcq",
+ q:"Your team says: “We’ve spent three weeks on this app, so we must continue,” even though users aren’t signing up. Which cognitive bias is this?",
+ options:[
+  {t:"Sunk cost fallacy",ok:true},
+  {t:"Confirmation bias",why:"Confirmation bias is noticing only feedback that agrees with your idea. The reasoning here is about past effort already spent."},
+  {t:"Halo effect",why:"The halo effect is assuming an idea is good because a popular person likes it."},
+  {t:"Survivorship bias",why:"Survivorship bias is copying success stories and ignoring the many who tried and failed."}],
+ explain:"Sunk cost fallacy: “We’ve spent three weeks; we must continue.” The textbook’s fix is to “decide based on future value, not past effort.”",
+ src:"M1 U4, p. 53"},
+{id:18,unit:"m1u4",type:"mcq",
+ q:"A very popular class rep says your snack-delivery idea is “amazing”, so you decide it must be good and skip customer tests. Which bias is at work?",
+ options:[
+  {t:"Halo effect",ok:true},
+  {t:"Availability bias",why:"Availability bias is when one loud comment or viral post feels like “everyone”. The key here is that the person is popular."},
+  {t:"Sunk cost fallacy",why:"Sunk cost is continuing because of past effort. No past effort is involved here."},
+  {t:"Survivorship bias",why:"Survivorship bias is about copying success stories and ignoring failures."}],
+ explain:"Halo effect: “a popular person likes it; you assume it’s good.” The fix: “ask for behaviour (will they pay/sign up/use?), not praise.”",
+ src:"M1 U4, p. 53"},
+{id:19,unit:"m1u4",type:"fill",
+ q:"Fill in the gap: The textbook’s reflection framework is Trigger → Action → Result → ________ → Next step.",
+ answers:["insight","insights"], rejects:["inside"],
+ explain:"The weekly reflection loop is trigger → action → result → insight → next step. In the hostel-maintenance example, the insight was that requests needed routing and clearer categories.",
+ src:"M1 U4, p. 55; answer p. 148"},
+{id:20,unit:"m1u4",type:"mcq",
+ q:"Why does the textbook say we should SEPARATE divergent and convergent thinking during brainstorming?",
+ options:[
+  {t:"They use different mental modes, and mixing them too soon kills creativity and shrinks the pool of options",ok:true},
+  {t:"Convergent thinking must always come first, so ideas are judged early",why:"It is the other way round. You diverge first (many ideas without judging), then converge. Judging too early kills creativity."},
+  {t:"Divergent thinking is only for individuals and convergent only for teams",why:"The textbook makes no such split. Both happen in team sprints, for example individual brainstorms followed by group voting."},
+  {t:"Separating them saves money on prototypes",why:"Cost is not the reason given. The reason is how the two mental modes interfere with each other."}],
+ explain:"The ITA: “Because idea generation (divergent) and selection (convergent) use different mental modes. Mixing them too soon kills creativity and reduces the pool of options.”",
+ src:"M1 U4 ITQ, p. 57; definitions p. 56"},
+{id:21,unit:"m1u4",type:"mcq",
+ q:"The textbook separates early “signals” from “proof”. Which of these counts as PROOF?",
+ options:[
+  {t:"Customers paying deposits or pre-paying",ok:true},
+  {t:"People joining your waitlist",why:"Joining a waitlist is listed as a signal, not proof."},
+  {t:"People clicking your pre-order page",why:"Clicking a pre-order page is listed as a signal."},
+  {t:"People opening your message",why:"Opening your message is listed as a signal."}],
+ explain:"Signals are people opening your message, clicking a pre-order page, joining a waitlist or agreeing to a trial. Proof is repeated use, pre-payments, deposits or signed letters of intent. “Don’t scale until you’ve moved beyond compliments to behaviour.”",
+ src:"M1 U4, pp. 53–54"},
+{id:22,unit:"m1u4",type:"mcq",
+ q:"Hostel electricity on your campus is unreliable. Which approach shows the critical thinking the textbook recommends before you propose a solution?",
+ options:[
+  {t:"Question the first assumption (supply or distribution?), use the Five Whys to trace the root cause, and gather evidence such as learner surveys, maintenance logs and talks with hostel staff",ok:true},
+  {t:"Buy more generators straight away, since the problem is obvious",why:"The answer key names “buy more generators” as exactly the kind of quick fix that critical thinking helps you avoid."},
+  {t:"Post a poll on social media and go with the most-liked idea",why:"Likes are praise, not evidence, and one loud response can feel like “everyone” (availability bias). The textbook also says surveys come after interviews, not before."},
+  {t:"Copy what another university did, because it worked for them",why:"This is survivorship bias and the “copy-paste playbooks” trap. The textbook says to start from your own local constraints."}],
+ explain:"The answer key starts by questioning the first assumption (“Is the electricity problem only due to supply, or are there distribution issues within the hostel?”), then applies the Five Whys to trace the root cause. Evidence includes “learner surveys, maintenance logs, or conversations with hostel staff”.",
+ src:"M1 U4 SAQ 1, p. 64; answer p. 148; biases p. 53; watch-outs p. 62"},
+
+/* ---------- M2 U1 ---------- */
+{id:23,unit:"m2u1",type:"fill",
+ q:"Fill in the gap: “Innovation is when something novel and useful is ________.”",
+ answers:["adopted","adopt","adopted by users","used","adopted by real users"], rejects:["adapted","adapt"],
+ explain:"Innovation = novel + useful + adopted. “Adopted means real people actually use it, not just talk about it.” Invention (first creation) and creativity (producing original ideas) are not innovation until users embrace them.",
+ src:"M2 U1, p. 70"},
+{id:24,unit:"m2u1",type:"mcq",
+ q:"A tailoring shop in Ota now lets customers pre-book fittings on WhatsApp and pay with USSD codes. Which dimensions of innovation are at play?",
+ options:[
+  {t:"Process and market innovation",ok:true},
+  {t:"Product innovation only",why:"The clothes themselves haven’t changed. What changed is the service flow (process) and how customers are reached and pay (market)."},
+  {t:"Social innovation only",why:"Social innovation has community value as its primary goal (inclusion, health, environment). This change is about service flow and customer access."},
+  {t:"Radical innovation",why:"Radical innovation “rewires how value is created”. This is a small, practical improvement, closer to incremental."}],
+ explain:"The answer key: it is process innovation (an improved service flow, shorter waiting, simpler digital payment) and market innovation (WhatsApp and USSD open access to younger, digitally active customers).",
+ src:"M2 U1 SAQ 1, p. 78; answer p. 149; dimensions pp. 71–72; radical innovation p. 70"},
+{id:25,unit:"m2u1",type:"mcq",
+ q:"A campus laundry starts hanging clothes on numbered hooks so fewer items get lost. Which dimension of innovation is this?",
+ options:[
+  {t:"Process innovation",ok:true},
+  {t:"Product/service innovation",why:"Product/service innovation is about what you offer (features, bundles, quality). The laundry service offered is the same, only how it’s delivered has improved."},
+  {t:"Market innovation",why:"Market innovation changes who you serve, how you charge or how you reach customers. None of these changed."},
+  {t:"Organisational innovation",why:"Organisational innovation is about how people work together (partnerships, suppliers, governance). This is a workflow fix."}],
+ explain:"The textbook lists “a laundry using numbered hooks to cut lost items” as a process win. Process innovation is how you create and deliver value: workflow, turnaround time, quality controls and logistics.",
+ src:"M2 U1, p. 71"},
+{id:26,unit:"m2u1",type:"mcq",
+ q:"Your WhatsApp pre-order offer gets lots of clicks but very few people actually pick up their orders. Should you continue, pivot or stop?",
+ options:[
+  {t:"Pivot: interest exists, so change the pickup window, add a small deposit or try hostel drop-offs, then re-measure",ok:true},
+  {t:"Continue exactly as you are",why:"Continuing suits the case where people return without nudging and metrics improve. Here a key behaviour (pickup) is failing."},
+  {t:"Stop the venture",why:"Stopping is for little engagement after several honest attempts. High clicks show real interest."},
+  {t:"Scale up and spend on advertising",why:"Scaling before fixing the conversion problem wastes money. The textbook says to adjust before you “burn time and money”."}],
+ explain:"The ITA: “Pivot: The interest signal is there; change the pickup window, add a small deposit, or try hostel-drop runs at peak times. Re-measure conversions next week.” You pivot when users like the idea but not the usage pattern or price.",
+ src:"M2 U1 ITQ, p. 77; decision rules p. 73"},
+{id:27,unit:"m2u1",type:"mcq",
+ q:"Which is an example of TACIT knowledge?",
+ options:[
+  {t:"A kitchen assistant who “just knows” when the puff-puff dough is ready",ok:true},
+  {t:"A one-page standard operating procedure (SOP)",why:"An SOP is written down, so it is explicit (codified) knowledge."},
+  {t:"A sales dashboard",why:"Dashboards are codified, explicit knowledge."},
+  {t:"A printed stitching quality checklist",why:"Checklists are explicit knowledge, written down and easy to share at scale."}],
+ explain:"Tacit knowledge is “the know-how in people’s heads”. It is hard to write down but powerful in action, and the puff-puff example is the textbook’s own. Explicit knowledge is codified: manuals, checklists, SOPs, data tables and dashboards.",
+ src:"M2 U1, p. 74"},
+{id:28,unit:"m2u1",type:"mcq",
+ q:"Which option correctly distinguishes invention, creativity and innovation?",
+ options:[
+  {t:"Invention is the first creation of an idea or artefact; creativity is the ability to produce original ideas; innovation is when something novel and useful is adopted",ok:true},
+  {t:"Invention and innovation are the same thing: making something new",why:"The textbook separates them. An invention is not an innovation until users embrace it."},
+  {t:"Creativity is when people adopt an idea; innovation is the ability to produce original ideas",why:"This swaps the definitions. Creativity is producing original ideas; innovation requires adoption."},
+  {t:"Innovation only happens in big tech companies with huge funding",why:"These are two of the misconceptions the textbook rejects. A corner tailor can innovate, and many changes start with a paper checklist and a phone."}],
+ explain:"“Innovation is when something novel and useful is adopted.” “By contrast, invention is the first creation of an idea or artefact, and creativity is the ability to produce original ideas. Both are wonderful, but neither becomes innovative until users embrace it.”",
+ src:"M2 U1, p. 70; TMA Q1 p. 81"},
+
+/* ---------- M2 U2 ---------- */
+{id:29,unit:"m2u2",type:"mcq",
+ q:"Which form of business ownership in Nigeria gives LIMITED liability (a separate legal entity) and is best for attracting equity investment and scaling?",
+ options:[
+  {t:"Company Limited by Shares (Ltd)",ok:true},
+  {t:"Business Name (sole proprietorship or simple partnership)",why:"A Business Name has unlimited liability (the owner is personally liable) and finds it hard to attract equity investors."},
+  {t:"Ordinary partnership",why:"An ordinary partnership usually has unlimited liability, and investors are cautious."},
+  {t:"Cooperative",why:"A cooperative usually has limited, member-based liability, but it is built on member capital and suits community ventures, not equity investors."}],
+ explain:"In the comparison table, Company Limited by Shares has liability “limited to shareholding (separate legal entity)” and is “best for equity investment, growth, and scaling”. The trade-off is a high compliance burden (CAC filings, audits, governance).",
+ src:"M2 U2, p. 87"},
+{id:30,unit:"m2u2",type:"fill",
+ q:"Fill in the gap: In the one-page plan, rough unit economics is the selling price minus ________ costs.",
+ answers:["direct","direct cost","the direct"], rejects:["indirect"],
+ explain:"Basic Financials should show “your price(s), rough unit economics (selling price minus direct costs), 3–5 key costs, and a simple break-even point.”",
+ src:"M2 U2, p. 84"},
+{id:31,unit:"m2u2",type:"fill",
+ q:"Fill in the gap: In Nigeria, you register a business online through the portal of the ________ (CAC).",
+ answers:["corporate affairs commission","the corporate affairs commission","corporate affairs commision","corporate affairs"],
+ explain:"CAC is the Corporate Affairs Commission, “the Nigerian government agency that registers and regulates businesses.” The steps are: name search and reservation → choose a structure → prepare documents → online pre-registration, upload and payment → post-incorporation tasks.",
+ src:"M2 U2, p. 88; Glossary p. 155"},
+{id:32,unit:"m2u2",type:"mcq",
+ q:"You registered a Business Name last semester. Which set of tasks should come FIRST to make you “bank and tax ready”?",
+ options:[
+  {t:"Obtain/activate a TIN with FIRS, open a business bank account, and set up bookkeeping and any required tax registrations or permits",ok:true},
+  {t:"File a patent, hire staff and buy an office",why:"None of these are post-registration tasks in the textbook. Patents are expensive, and not every idea qualifies."},
+  {t:"Convert straight to a Company Limited by Shares and issue shares",why:"Conversion happens later, as you scale or attract investors. It isn’t the first step to being bank and tax ready."},
+  {t:"Reserve a second business name with CAC",why:"Name reservation happens before registration, not after."}],
+ explain:"The ITA: “(1) Obtain/activate your TIN with FIRS; (2) open a business bank account using your CAC and TIN documents; (3) set up basic bookkeeping and confirm any tax registrations or sector permits that may apply.”",
+ src:"M2 U2 ITQ, p. 90; steps p. 89"},
+{id:33,unit:"m2u2",type:"mcq",
+ q:"What is the key difference between a NON-EQUITY joint venture and an EQUITY joint venture?",
+ options:[
+  {t:"An equity JV creates a new legal entity co-owned by the partners. A non-equity JV is a defined project with shared resources, a revenue share and an end date.",ok:true},
+  {t:"A non-equity JV has no revenue sharing at all",why:"The textbook says a non-equity JV does include a revenue share."},
+  {t:"An equity JV is just an informal shout-out or product bundle",why:"That describes informal collaboration, the lightest type of partnership."},
+  {t:"A non-equity JV never ends",why:"The textbook says a non-equity JV has an end date."}],
+ explain:"Textbook: “Joint Venture (non-equity): A defined project with shared resources, revenue share, and an end date.” “Joint Venture (equity): A new legal entity co-owned to deliver a bigger opportunity together.”",
+ src:"M2 U2, p. 90"},
+{id:34,unit:"m2u2",type:"mcq",
+ q:"A youth group in Ogun State wants to pool their savings to start a cassava processing business where every member has a say and profits are shared fairly. Which structure fits best?",
+ options:[
+  {t:"Cooperative",ok:true},
+  {t:"Business Name (sole proprietorship)",why:"A sole proprietorship is owned and controlled by one person, which doesn’t fit a group pooling savings with shared control."},
+  {t:"Company Limited by Shares",why:"Control in a company follows formal director and shareholder roles, and it carries a high compliance burden. The textbook prefers a cooperative for shared, democratic goals."},
+  {t:"Informal collaboration",why:"That is a light partnership (a shout-out or bundle), not a structure for jointly owning a business."}],
+ explain:"The answer key: “A cooperative is more suitable because it allows every member to have a say (one member, one vote), ensures profits are shared fairly, and builds collective ownership.” Risk: disagreements over leadership or funds, reduced by clear constitution rules, regular meetings and transparent records.",
+ src:"M2 U2 SAQ 2, p. 95; answer p. 150; table p. 87"},
+{id:35,unit:"m2u2",type:"mcq",
+ q:"You and two classmates want to start a laundry pick-up and delivery service on campus. Which option matches the textbook’s advice on Business Name vs Limited Liability Company?",
+ options:[
+  {t:"A Business Name is quicker, cheaper and needs less paperwork; a Ltd company protects personal assets and attracts investors. As learners, start with a Business Name and upgrade later if the service grows.",ok:true},
+  {t:"A Business Name protects your personal assets; a Ltd company is the quickest and cheapest. Start with a Ltd company.",why:"This swaps them. A Business Name has unlimited liability, and a Ltd company has a high compliance burden (CAC filings, audits, governance)."},
+  {t:"Register as a cooperative, because only cooperatives can open bank accounts",why:"The textbook never says this. A business bank account is a post-registration step for a Business Name or a company."},
+  {t:"Don’t register at all until an investor appears",why:"The textbook encourages registering early, starting with a Business Name if that is quickest, because it supports payments, banking and trust."}],
+ explain:"The answer key: a Business Name is “quick and cheaper to register” with “less paperwork and compliance requirements”. A limited company means “your personal assets are protected” and it is “easier to attract investors and scale”. Its choice: start with a Business Name, and “if the service grows, you can later upgrade to a limited liability company.”",
+ src:"M2 U2 SAQ 1, p. 95; answer p. 150; table p. 87"},
+
+/* ---------- M3 U1 ---------- */
+{id:36,unit:"m3u1",type:"mcq",
+ q:"Which type of intellectual property protects names, logos and slogans that identify your goods or services?",
+ options:[
+  {t:"Trademark",ok:true},
+  {t:"Copyright",why:"Copyright protects original works such as text, code, music, photos and designs."},
+  {t:"Patent",why:"A patent protects new inventions, i.e. how something works."},
+  {t:"Trade secret",why:"Trade secrets protect confidential business information (recipes, methods, lists) through secrecy."}],
+ explain:"“Trademarks: Names, logos, slogans that identify your goods/services. Helps prevent confusion in the market.”",
+ src:"M3 U1, p. 103"},
+{id:37,unit:"m3u1",type:"mcq",
+ q:"Your small chin-chin business has a special recipe that you protect by sharing it only with staff who sign an NDA. What kind of IP protection is this?",
+ options:[
+  {t:"Trade secret",ok:true},
+  {t:"Patent",why:"Patents cover new inventions and are “expensive and technical”. A recipe kept confidential is protected by secrecy, not by a patent filing."},
+  {t:"Design rights",why:"Design rights protect the visual look or shape of a product, not how it is made."},
+  {t:"Trademark",why:"Trademarks protect names, logos and slogans, not the recipe itself."}],
+ explain:"“Trade secrets: Confidential business information (recipes, methods, lists). Protected by secrecy measures.” Simple NDAs and limiting access to those who need to know are the textbook’s recommended steps.",
+ src:"M3 U1, pp. 103–104"},
+{id:38,unit:"m3u1",type:"fill",
+ q:"Fill in the gap: Copyright protection arises on ________, so keep evidence such as dated drafts.",
+ answers:["creation","creating","being created","creation of the work"],
+ explain:"“Copyright: Original works (text, code, music, photos, designs). Protection arises on creation; keep evidence.” That is why the textbook recommends date-stamped drafts, screenshots and file history.",
+ src:"M3 U1, p. 103"},
+{id:39,unit:"m3u1",type:"mcq",
+ q:"To save time, your team shares account passwords in the group WhatsApp chat. What does the textbook recommend?",
+ options:[
+  {t:"Move passwords into a password manager, turn on two-factor authentication, remove them from the chat, give each critical account one owner and review access monthly",ok:true},
+  {t:"It’s fine, because the WhatsApp group is private",why:"The textbook treats this as a security issue. Cyber-security hygiene is “non-negotiable”."},
+  {t:"Keep them in the chat but change them every month",why:"Changing passwords doesn’t fix the exposure. The textbook says to remove credentials from chat history and use a password manager."},
+  {t:"Email the passwords to everyone instead",why:"Email is just another place for credentials to leak. The recommendation is a password manager plus two-factor authentication."}],
+ explain:"The ITA: “Yes, move passwords into a manager, turn on two-factor authentication, and remove credentials from chat history. Assign one owner for each critical account and review access monthly.”",
+ src:"M3 U1 ITQ, p. 110; hygiene p. 105"},
+{id:40,unit:"m3u1",type:"mcq",
+ q:"You run an Instagram thrift store and join youth entrepreneurship WhatsApp groups, but you only post product pictures without introducing yourself or engaging. After two weeks you have little engagement. What is the mistake, and what is a good daily fix?",
+ options:[
+  {t:"You are pushing products instead of building relationships. Each day, comment thoughtfully on a few posts or share a useful resource.",ok:true},
+  {t:"You aren’t posting often enough. Post product pictures every hour.",why:"More advertising repeats the mistake. Networking means giving value and engaging, not only advertising."},
+  {t:"You look unpopular. Buy followers to boost your numbers.",why:"The textbook’s dilemma case warns that fake followers boost vanity metrics but “can mislead customers and harm credibility”."},
+  {t:"WhatsApp groups don’t work. Leave them and only use paid ads.",why:"The textbook recommends joining small niche communities and contributing weekly. It never says to abandon them."}],
+ explain:"The answer key: “The mistake is focusing only on pushing out products without building relationships.” A simple daily action is “to comment thoughtfully on three posts from potential customers or peers each day, or message someone with a compliment or useful resource.”",
+ src:"M3 U1 SAQ 2, p. 112; answer pp. 151–152; dilemma p. 109"},
+
+/* ---------- M3 U2 ---------- */
+{id:41,unit:"m3u2",type:"mcq",
+ q:"Which institution does the textbook describe as a “one-stop interface for MSMEs”, offering training, advisory, market linkages and access pathways to finance and formalisation?",
+ options:[
+  {t:"SMEDAN",ok:true},
+  {t:"Bank of Industry (BOI)",why:"BOI provides tailored lending to MSMEs plus advisory tools. It is not described as the one-stop interface."},
+  {t:"Tony Elumelu Foundation (TEF)",why:"TEF runs a pan-African programme of training, mentorship and seed funding through a structured application."},
+  {t:"CcHub",why:"CcHub is a Lagos innovation hub offering programmes, incubation and market-entry initiatives."}],
+ explain:"“SMEDAN (nationwide MSME support): Acts as a one-stop interface for MSMEs, offering training, advisory, market linkages, and access pathways to finance and formalisation.”",
+ src:"M3 U2, p. 119"},
+{id:42,unit:"m3u2",type:"mcq",
+ q:"Your campus laundry idea is very early: you’re still proving people want it and have no repeat customers or records yet. Compared with a BOI micro-loan, when is TEF seed funding more suitable?",
+ options:[
+  {t:"Now. TEF suits very early-stage ventures proving problem–solution fit, with training and mentorship.",ok:true},
+  {t:"Never. A BOI micro-loan is always better for early ideas.",why:"The textbook says a BOI micro-loan fits once you show repeat customers, basic records and a clear repayment plan, which you don’t have yet."},
+  {t:"Only after you have repeat customers and can repay from weekly cash flow",why:"That describes when a BOI micro-loan fits, not TEF."},
+  {t:"They are exactly the same, so it doesn’t matter",why:"The textbook distinguishes them clearly by venture stage."}],
+ explain:"The ITA: “TEF suits very early-stage ventures, proving problem-solution fit with training and mentorship. A BOI micro-loan fits once you show repeat customers, basic records, and a clear plan to repay from weekly cash flow.”",
+ src:"M3 U2 ITQ, p. 120"},
+{id:43,unit:"m3u2",type:"fill",
+ q:"Fill in the gap: “________ ties, people who know different people, often trigger breakthroughs.”",
+ answers:["weak"], rejects:["strong","wake"],
+ explain:"“Weak ties, people who know different people, often trigger breakthroughs.” The textbook suggests attending a hub open day, a pitch night or a policy forum, or volunteering at a demo day, to build them.",
+ src:"M3 U2, p. 121"},
+{id:44,unit:"m3u2",type:"mcq",
+ q:"Which Nigerian entrepreneur’s early spark was “a deep concern for emergency blood delivery”, starting with a hotline and a small riders’ network?",
+ options:[
+  {t:"Temie Giwa-Tubosun",ok:true},
+  {t:"Odunayo Eweniyi",why:"Odunayo Eweniyi’s spark was helping friends save with discipline and avoid “black tax” shocks (youth fintech/consumer savings)."},
+  {t:"Tara Fela-Durotoye",why:"Tara Fela-Durotoye’s spark was a passion for professional make-up (creative/retail, beauty)."},
+  {t:"Iyinoluwa Aboyeji",why:"Iyinoluwa Aboyeji’s spark was talent and market-access gaps in Africa’s digital economy (tech/platforms)."}],
+ explain:"Temie Giwa-Tubosun (health logistics/social enterprise): hospitals struggled to source safe blood fast enough. She started with a hotline and riders, then added simple tech. Lessons: start from an urgent problem, prove reliability in one neighbourhood, and document outcomes to build trust.",
+ src:"M3 U2, p. 116"},
+{id:45,unit:"m3u2",type:"mcq",
+ q:"Your learner team’s digital food-delivery service on campus faces two barriers: power outages and limited funds. Which pair of strategies matches the textbook’s answer?",
+ options:[
+  {t:"Use power banks and low-data tools such as WhatsApp; start with a WhatsApp catalogue or Instagram page as your MVP",ok:true},
+  {t:"Buy a large generator and build a custom app before launching",why:"This is the opposite of the lean, frugal approach, and the team’s funds are limited."},
+  {t:"Wait until power is stable and a bank loan is approved",why:"The textbook says “Don’t wait for perfect power/internet”, and a BOI loan fits only once you show repeat customers and records."},
+  {t:"Only take orders late at night, when fewer people are online",why:"This isn’t in the textbook and doesn’t address either barrier."}],
+ explain:"The answer key: for power outages, “use affordable backup options like rechargeable power banks, or run the business primarily on low-data tools such as WhatsApp”. For limited funds, “begin with a simple WhatsApp catalogue or Instagram page as an MVP”.",
+ src:"M3 U2 SAQ 1, p. 126; answer p. 152; watch-outs p. 123"},
+
+/* ---------- M3 U3 ---------- */
+{id:46,unit:"m3u3",type:"mcq",
+ q:"You sell handmade Ankara laptop sleeves. Most buyers are learners who want low-cost transactions and often have limited mobile data. Which payment option is most suitable?",
+ options:[
+  {t:"Bank transfer or USSD",ok:true},
+  {t:"Card payments only",why:"The answer key says cards and wallets “often need stronger internet access or app downloads, which could limit adoption.”"},
+  {t:"Wallets only",why:"Wallets suit repeat buyers with stored value but often need app downloads and data."},
+  {t:"Cash on delivery only",why:"COD can increase orders but “raises failed deliveries”. The textbook says to try it only in low-risk zones first."}],
+ explain:"“The most suitable payment option here is bank transfer or USSD payments. These methods work reliably on basic phones, do not require high data usage, and are common among learners in Nigeria.”",
+ src:"M3 U3 SAQ 1, p. 140; answer p. 153; ITQ p. 133; COD p. 132"},
+{id:47,unit:"m3u3",type:"mcq",
+ q:"Instead of building an app, your team tests a campus snack-delivery service by taking orders in WhatsApp groups and tracking feedback in a Google Form, with all the work done manually behind the scenes. What kind of prototype is this?",
+ options:[
+  {t:"A concierge / “Wizard-of-Oz” prototype",ok:true},
+  {t:"A fake door test",why:"A fake door test is a landing page with a “Buy” button that leads to a short form, used to measure interest before any real service exists. Here you are actually delivering the service."},
+  {t:"An A/B test",why:"An A/B test compares two versions (e.g., two headlines or prices for a day each). Nothing is being compared here."},
+  {t:"A marketplace storefront",why:"A marketplace (e.g., Jumia, Konga) is a sales channel, not a prototyping method."}],
+ explain:"“This is an example of a concierge or ‘Wizard-of-Oz’ prototype.” Simple tools simulate how the final service might work. Advantages: it saves money and time (no coding), lets you observe real customer behaviour quickly, and is easy to change as feedback comes in.",
+ src:"M3 U3 SAQ 2, p. 140; answer pp. 153–154; method p. 135"},
+{id:48,unit:"m3u3",type:"mcq",
+ q:"Which is an ADVANTAGE of selling on a marketplace (e.g., Jumia, Konga) rather than on your own standalone store?",
+ options:[
+  {t:"Traffic already exists, and there are built-in trust signals such as ratings",ok:true},
+  {t:"You get full control of branding and customer data",why:"Full control of branding, data and experience is an advantage of a standalone store. On marketplaces it is harder to collect customer data."},
+  {t:"You set all the policies yourself",why:"Setting your own policies is a standalone-store advantage. Marketplace “rules can change”."},
+  {t:"There are no fees",why:"Fees are listed as a disadvantage of marketplaces."}],
+ explain:"Marketplace pros: “traffic already exists, built-in trust signals (ratings, escrow-like processes), basic logistics and returns frameworks, low setup effort.” Cons: fees, less branding control, harder data collection, changing rules, competitors side by side.",
+ src:"M3 U3, p. 131"},
+{id:49,unit:"m3u3",type:"mcq",
+ q:"Your group shares a WhatsApp catalogue with 20 classmates. 10 click through, 6 ask questions and 3 buy. What is the conversion rate from click-through to purchase?",
+ options:[
+  {t:"30%",ok:true},
+  {t:"15%",why:"15% is 3 ÷ 20, which measures purchases against everyone the catalogue was shared with, not against those who clicked through."},
+  {t:"60%",why:"60% is 6 ÷ 10, the share of click-throughs who asked questions, not who bought."},
+  {t:"50%",why:"50% is 10 ÷ 20, the click-through rate, not a purchase rate."}],
+ explain:"Conversion rate = purchases ÷ visits. Taking click-throughs as the visits: 3 ÷ 10 = 0.3 = 30%. (The textbook asks this question in the TMA but doesn’t print the answer. The 30% is calculated from its own formula.)",
+ src:"M3 U3 TMA Q4, p. 143; formula p. 136"},
+{id:50,unit:"m3u3",type:"mcq",
+ q:"A customer orders from you on WhatsApp. Which THREE messages does the textbook say to send to build trust before delivery?",
+ options:[
+  {t:"(1) A summary with item, price, delivery fee and timeframe; (2) a secure payment link or transfer instructions; (3) a confirmation with a receipt and the expected delivery day or slot",ok:true},
+  {t:"(1) Ask for their card number; (2) ask for the PIN and OTP; (3) confirm the payment",why:"The trust stack says to “never ask for card PINs/OTP”."},
+  {t:"(1) A thank-you sticker; (2) a discount code; (3) a request for a review",why:"None of these tells the customer the price, how to pay safely or when delivery will come."},
+  {t:"(1) Delivery confirmation; (2) the price; (3) a demand for cash on delivery only",why:"It skips a secure payment link and a receipt, and the textbook warns that cash on delivery “raises failed deliveries”."}],
+ explain:"The ITA: “(1) A summary with item, price, delivery fee and timeframe; (2) a secure payment link or transfer instructions; (3) a confirmation with receipt and expected delivery day/slot.”",
+ src:"M3 U3 ITQ, p. 134; trust stack pp. 133–134; COD p. 132"}
+];
+
+/* ===== Quiz engine ===== */
+const PASS = 50; // pass mark in %
+const KEY = 'ent211-quiz-v1';
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} },
+  clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+};
+const HKEY = 'ent211-quiz-history';
+const history = {
+  get(){ try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } },
+  add(r){ try{ const h=history.get(); h.unshift(r); localStorage.setItem(HKEY, JSON.stringify(h.slice(0,10))); }catch(e){} }
+};
+function historyHtml(){
+  const h = history.get(); if(!h.length) return '';
+  const best = h.filter(r=>r.total===Q.length).reduce((m,r)=>Math.max(m,r.pct), -1);
+  return `<h3 style="margin:22px 0 4px">Your attempts</h3>
+    ${best>=0?`<p class="muted" style="margin:0">Best full-quiz score: <strong>${best}%</strong></p>`:''}
+    <div class="histwrap"><table class="hist"><tr><th>When</th><th>Questions</th><th>Right</th><th>Wrong</th><th>Score</th></tr>
+    ${h.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(r.label.replace(' (shuffled)',''))}</td><td style="color:var(--good)">${r.right}</td><td style="color:var(--bad)">${r.total-r.right}</td><td><strong class="${r.pct>=PASS?'pass':'fail'}">${r.pct}%</strong></td></tr>`).join('')}
+    </table></div>`;
+}
+const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
+const app = document.getElementById('app');
+let S = null; // session: {order:[ids], i, results:{id:bool}, label, optOrder:{id:[idx]}}
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){
+  return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/[’'`"“”.,!?;:()\-_/]/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/^(the|a|an)\s+/,'');
+}
+// Edit distance where swapping two neighbouring letters counts as one typo
+function dist(a,b){
+  const m=a.length,n=b.length, d=[];
+  for(let i=0;i<=m;i++){ d[i]=[i]; } for(let j=0;j<=n;j++){ d[0][j]=j; }
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+    const c = a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function tolFor(len){ return len<=3 ? 0 : len<=7 ? 1 : len<=12 ? 2 : Math.ceil(len*0.15); }
+function fillCorrect(input, answers, rejects){
+  const x = norm(input); if(!x) return false;
+  const words = x.split(' ');
+  // words that are a small edit away but mean something different (e.g. "certainty" vs "uncertainty")
+  if ((rejects||[]).some(r=>{ const rr=norm(r); return x===rr || words.includes(rr); })) return false;
+  return answers.some(a=>{
+    const y = norm(a);
+    if (x===y) return true;
+    if (dist(x,y) <= tolFor(y.length)) return true;
+    // accept the answer inside a short phrase, e.g. "it is adopted"
+    if (words.length <= y.split(' ').length + 3){
+      const re = new RegExp('(^| )'+y.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
+      if (re.test(x)) return true;
+      if (y.indexOf(' ')<0) return words.some(w=> w.length>3 && dist(w,y) <= tolFor(y.length));
+    }
+    return false;
+  });
+}
+function save(){ if(S) store.set(S); }
+
+function startSession(ids, label){
+  S = {order: ids, i: 0, results: {}, label, optOrder: {}};
+  ids.forEach(id=>{ const q=byId[id]; if(q.type==='mcq') S.optOrder[id]=shuffle(q.options.map((_,k)=>k)); });
+  save(); renderQuestion();
+}
+
+function renderStart(){
+  const saved = store.get();
+  const canResume = saved && saved.order && saved.i < saved.order.length;
+  const counts = {mcq:0,fill:0}; Q.forEach(q=>counts[q.type]++);
+  app.innerHTML = `
+    <div class="tag">ENT211 · Entrepreneurship and Innovation</div>
+    <h1 style="margin-top:10px">Practice quiz</h1>
+    <p class="muted">${Q.length} questions covering all 9 units of the course manual, one at a time with instant feedback.</p>
+    <div class="stats">
+      <div class="stat"><b>${counts.mcq}</b><span>Multiple choice</span></div>
+      <div class="stat"><b>${counts.fill}</b><span>Fill in the gap</span></div>
+    </div>
+    <ul>
+      <li><strong>Pass mark: ${PASS}%</strong> (${Math.ceil(Q.length*PASS/100)} of ${Q.length}).</li>
+      <li>Fill-in-the-gap answers accept small spelling, capital-letter and wording differences.</li>
+      <li>Many questions are scenarios that test how you apply the ideas. Every multiple-choice answer explains why each wrong option is wrong.</li>
+      <li>Every answer shows the textbook page it came from.</li>
+    </ul>
+    <div class="row" style="margin-top:16px">
+      ${canResume ? `<button class="btn primary" id="resume">Resume (question ${saved.i+1} of ${saved.order.length})</button><button class="btn" id="start">Start over</button>` : `<button class="btn primary" id="start">Start quiz</button>`}
+      <button class="btn" id="startShuf">Start shuffled</button>
+    </div>
+    <p class="hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> choose an option, <kbd>Enter</kbd> submits or goes to the next question.</p>
+    ${historyHtml()}`;
+  document.getElementById('start').onclick = ()=>startSession(Q.map(q=>q.id),'All questions');
+  document.getElementById('startShuf').onclick = ()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if (canResume) document.getElementById('resume').onclick = ()=>{ S = saved; renderQuestion(); };
+}
+
+function tally(){
+  const answered = S.order.filter(id=>id in S.results);
+  const right = answered.filter(id=>S.results[id]).length;
+  return {answered: answered.length, right, wrong: answered.length-right, left: S.order.length-answered.length,
+          pct: answered.length ? Math.round(100*right/answered.length) : null};
+}
+function scoreHtml(){
+  const t = tally();
+  const pctTxt = t.pct===null ? '–' : t.pct+'%';
+  const cls = t.pct===null ? '' : (t.pct>=PASS ? 'ok' : 'low');
+  const dots = S.order.map((id,k)=>{
+    const st = id in S.results ? (S.results[id] ? 'r' : 'w') : '';
+    return `<span class="dot ${st} ${k===S.i?'cur':''}" title="Question ${k+1}${st==='r'?': right':st==='w'?': wrong':''}"></span>`;
+  }).join('');
+  return `<div class="score" aria-label="Your score so far">
+      <div class="s right"><b>${t.right}</b><span>Right</span></div>
+      <div class="s wrong"><b>${t.wrong}</b><span>Wrong</span></div>
+      <div class="s"><b>${t.left}</b><span>To go</span></div>
+      <div class="s pct"><b class="${cls}">${pctTxt}</b><span>Score so far</span></div>
+    </div>
+    <div class="dots" aria-hidden="true">${dots}</div>
+    <div class="legend"><span><i style="background:var(--good)"></i>Right</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i style="background:var(--surface-2);border:1px solid var(--border)"></i>Not answered</span><span>Pass mark ${PASS}%</span></div>`;
+}
+function updateScore(){ const el=document.getElementById('score'); if(el) el.innerHTML = scoreHtml(); }
+
+function header(q){
+  const n = S.i+1, total = S.order.length;
+  const typeName = {mcq:'Multiple choice',fill:'Fill in the gap'}[q.type];
+  return `<div class="qhead"><span>Question ${n} of ${total}</span><span class="tag type">${typeName}</span></div>
+    <div id="score">${scoreHtml()}</div>
+    <div class="tag">${esc(UNITS[q.unit])}</div>
+    <div class="qtext">${esc(q.q)}</div>`;
+}
+
+function renderQuestion(){
+  if (S.i >= S.order.length) return renderResults();
+  const q = byId[S.order[S.i]];
+  if (q.type==='mcq'){
+    const order = S.optOrder[q.id] || q.options.map((_,k)=>k);
+    app.innerHTML = header(q) + `<div class="opts">${order.map((k,pos)=>`<button class="opt" data-k="${k}"><span class="k">${String.fromCharCode(65+pos)}</span><span>${esc(q.options[k].t)}</span></button>`).join('')}</div><div id="fb"></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMcq(q, +b.dataset.k));
+  } else {
+    app.innerHTML = header(q) + `<input type="text" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">
+      <div class="actions"><button class="btn primary" id="sub">Check answer</button></div><div id="fb"></div>`;
+    const inp=document.getElementById('fillIn'); inp.focus({preventScroll:true});
+    document.getElementById('sub').onclick=()=>answerFill(q, inp.value);
+  }
+  app.scrollIntoView({block:'start'});
+  scrollTo({top:0});
+}
+
+function nextBtn(){
+  const last = S.i === S.order.length-1;
+  return `<div class="actions"><button class="btn primary" id="next">${last?'See my results':'Next question →'}</button></div>`;
+}
+function bindNext(){ const b=document.getElementById('next'); b.onclick=()=>{ S.i++; save(); renderQuestion(); }; b.focus({preventScroll:true}); }
+function srcLine(q){ return `<div class="src">📍 Source: ${esc(q.src)} (printed page numbers in the ENT211 manual)</div>`; }
+
+function answerMcq(q, k){
+  const correctK = q.options.findIndex(o=>o.ok);
+  const right = k===correctK;
+  S.results[q.id] = right; save(); updateScore();
+  app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===correctK) b.classList.add('correct'); else if(bk===k) b.classList.add('wrong'); });
+  const wrongs = (S.optOrder[q.id]||q.options.map((_,i)=>i)).filter(i=>i!==correctK);
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    ${right?'':`<p>You chose “${esc(q.options[k].t.replace(/\.$/,''))}”. The correct answer is <strong>“${esc(q.options[correctK].t.replace(/\.$/,''))}”</strong>.</p>`}
+    <h4>Why this is correct</h4><p>${esc(q.explain)}</p>
+    <h4>Why the other options are wrong</h4>
+    <ul>${wrongs.map(i=>`<li><strong>${esc(q.options[i].t)}</strong>: ${esc(q.options[i].why)}</li>`).join('')}</ul>
+    ${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function answerFill(q, val){
+  if(!val.trim()){ document.getElementById('fillIn').focus(); return; }
+  const right = fillCorrect(val, q.answers, q.rejects);
+  S.results[q.id] = right; save(); updateScore();
+  const inp=document.getElementById('fillIn'); inp.disabled=true; inp.style.borderColor = right?'var(--good)':'var(--bad)';
+  document.getElementById('sub').remove();
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    <p>${right?'You wrote':'You wrote'} “${esc(val)}”. ${right && norm(val)!==norm(q.answers[0]) ? 'Accepted. ' : ''}The textbook answer is <strong>“${esc(q.answers[0])}”</strong>.</p>
+    <h4>Why</h4><p>${esc(q.explain)}</p>${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function renderResults(){
+  const ids = S.order, total = ids.length;
+  const correct = ids.filter(id=>S.results[id]).length;
+  const pct = Math.round(100*correct/total);
+  const passed = pct >= PASS;
+  const per = {};
+  ids.forEach(id=>{ const u=byId[id].unit; per[u]=per[u]||{c:0,t:0}; per[u].t++; if(S.results[id]) per[u].c++; });
+  const missed = ids.filter(id=>!S.results[id]);
+  if (!S.recorded){ history.add({at: Date.now(), label: S.label, right: correct, total, pct}); S.recorded = true; }
+  const weak = Object.keys(UNITS).filter(u=>per[u] && per[u].c<per[u].t)
+    .sort((a,b)=>(per[a].c/per[a].t)-(per[b].c/per[b].t));
+  app.innerHTML = `
+    <div class="tag">${esc(S.label)} · results</div>
+    <div class="result-big ${passed?'pass':'fail'}">${pct}%</div>
+    <div class="score" style="margin-top:12px">
+      <div class="s right"><b>${correct}</b><span>Right</span></div>
+      <div class="s wrong"><b>${total-correct}</b><span>Wrong</span></div>
+      <div class="s"><b>${total}</b><span>Questions</span></div>
+      <div class="s pct"><b class="${passed?'ok':'low'}">${pct}%</b><span>Final score</span></div>
+    </div>
+    <p style="font-size:18px;margin:0"><strong>${correct} of ${total}</strong> correct · Pass mark <strong>${PASS}%</strong> · <strong class="${passed?'pass':'fail'}">${passed?'PASSED':'NOT YET PASSED'}</strong></p>
+    <h3 style="margin-top:22px">Score by unit</h3>
+    <div class="units">${Object.keys(UNITS).filter(u=>per[u]).map(u=>{ const r=per[u].c/per[u].t; const col=r>=.5?'var(--good)':'var(--bad)'; return `<div class="urow"><span>${esc(UNITS[u])}</span><b style="text-align:right">${per[u].c}/${per[u].t}</b><div class="ub"><span style="width:${(100*r).toFixed(0)}%;background:${col}"></span></div></div>`; }).join('')}</div>
+    <h3>Topics to revise</h3>
+    ${weak.length? `<ol class="revise">${weak.map(u=>`<li><a href="summary.html#${u}">${esc(UNITS[u])}</a>: ${per[u].t-per[u].c} missed<br><span class="muted" style="font-size:14px">${ids.filter(id=>byId[id].unit===u && !S.results[id]).map(id=>'Q'+(Q.indexOf(byId[id])+1)+' ('+esc(byId[id].src.split(';')[0])+')').join(' · ')}</span></li>`).join('')}</ol>` : `<p>Nothing missed. Excellent work! 🎉</p>`}
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="retryMissed" ${missed.length?'':'disabled'}>Retry the ${missed.length} I missed (shuffled)</button>
+      <button class="btn" id="retryAll">Retry all ${Q.length} (shuffled)</button>
+    </div>
+    <p class="hint">Question numbers (Q1–Q${Q.length}) refer to the quiz's original order.</p>
+    ${historyHtml()}`;
+  document.getElementById('retryAll').onclick=()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if(missed.length) document.getElementById('retryMissed').onclick=()=>startSession(shuffle(missed),'Missed questions (shuffled)');
+  store.set(Object.assign({}, S, {i: S.order.length}));
+}
+
+document.addEventListener('keydown',e=>{
+  if (/^[1-4]$/.test(e.key)){
+    const b = app.querySelectorAll('.opt:not(:disabled)')[+e.key-1]; if (b){ b.click(); e.preventDefault(); }
+  } else if (e.key==='Enter'){
+    const nx=document.getElementById('next'); if(nx){ nx.click(); e.preventDefault(); return; }
+    const sb=document.getElementById('sub'); if(sb && e.target.id==='fillIn'){ sb.click(); e.preventDefault(); }
+  }
+});
+renderStart();
+</script>
+</body>
+</html>

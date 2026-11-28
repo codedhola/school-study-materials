@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST211 Practice Quiz</title>
+<meta name="description" content="50-question GST211 Philosophy, Logic and Human Existence quiz with instant feedback and explanations from the course textbook.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470; --border:#e2dfd6;
+  --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --good:#16794a; --good-soft:#e2f4ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a5b00; --warn-soft:#fdf1dc;
+  --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+    --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+    --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+  --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+  --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:0 0 6px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:11px 18px;border-radius:999px;font:600 15px var(--font);cursor:pointer;text-decoration:none;min-height:44px}
+.btn.small{padding:6px 12px;font-size:14px;min-height:34px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
+.tag.type{background:var(--surface-2);color:var(--muted)}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.score .s{background:var(--surface-2);border-radius:10px;padding:7px 6px;text-align:center;min-width:0}
+.score .s b{display:block;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.score .s span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.score .s.right b{color:var(--good)} .score .s.wrong b{color:var(--bad)}
+.score .s.pct b.ok{color:var(--good)} .score .s.pct b.low{color:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border)}
+.dot.r{background:var(--good);border-color:var(--good)}
+.dot.w{background:var(--bad);border-color:var(--bad)}
+.dot.cur{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:-10px 0 16px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.hist{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.hist th,.hist td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+.hist th{color:var(--muted);font-weight:600;font-size:13px}
+.histwrap{overflow-x:auto;margin-top:6px}
+.qtext{font-size:18.5px;font-weight:600;line-height:1.45;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:12px;padding:12px 14px;font:16px/1.45 var(--font);cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--surface-2);font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;border:2px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);color:var(--text);font:16px/1.5 var(--font)}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.neutral{background:var(--surface-2)}
+.fb h3{margin:0 0 6px;font-size:17px}
+.fb.good h3{color:var(--good)} .fb.bad h3{color:var(--bad)}
+.fb h4{margin:14px 0 4px;font-size:15px}
+.fb ul{margin:4px 0;padding-left:20px}
+.fb li{margin:4px 0}
+.src{font-size:13.5px;color:var(--muted);margin-top:10px}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text)}
+.extra{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result-big{font-size:46px;font-weight:800;line-height:1;margin:8px 0}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.units{display:grid;gap:8px;margin:12px 0}
+.urow{display:grid;grid-template-columns:1fr 54px;gap:4px 10px;align-items:center;font-size:14.5px}
+.urow .ub{grid-column:1/-1;height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.urow .ub span{display:block;height:100%}
+.revise{margin:8px 0;padding-left:20px}
+.revise li{margin:6px 0}
+.hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+kbd{font:12px var(--font);border:1px solid var(--border);border-radius:5px;padding:0 5px;background:var(--surface-2)}
+@media (max-width:520px){ .card{padding:18px 16px} .qtext{font-size:17.5px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <a class="btn small" href="summary.html">Study notes</a>
+</div></div>
+<div class="wrap"><div class="card" id="app" aria-live="polite"></div></div>
+
+<script>
+/* ===== Question bank: every answer is checked against the GST211 textbook ===== */
+const UNITS = {
+  m1u1:"M1 U1 · Origin & Meaning of Philosophy",
+  m1u2:"M1 U2 · Methods in Philosophy",
+  m2u1:"M2 U1 · Philosophical Concepts",
+  m2u2:"M2 U2 · History & Nature of Philosophy",
+  m3u1:"M3 U1 · Ethics & Ethical Theories",
+  m3u2:"M3 U2 · Renaissance & Modern Philosophy",
+  m4u1:"M4 U1 · Contemporary Philosophy",
+  m4u2:"M4 U2 · Existentialism",
+  m5u1:"M5 U1 · Who Is a Man?",
+  m5u2:"M5 U2 · African Philosophy",
+  m6u1:"M6 U1 · Meaning of Logic",
+  m6u2:"M6 U2 · Fallacy"
+};
+const Q = [
+/* ---------- M1 U1 ---------- */
+{id:1,unit:"m1u1",type:"fill",
+ q:"Fill in the gap: The term “philosophy” is derived from two Greek words, “Philo” (love) and “Sophia” (________).",
+ answers:["wisdom"],
+ explain:"The term “philosophy” is derived from two Greek words, “Philo” (love) and “Sophia” (wisdom), which together mean “the love of wisdom”.",
+ src:"M1 U1, p. 9"},
+{id:2,unit:"m1u1",type:"mcq",
+ q:"Who preferred to call himself a “philosopher” rather than a “wise man”, and is credited with the term “philosophy”?",
+ options:[
+  {t:"Pythagoras",ok:true},
+  {t:"Socrates",why:"The answer key calls Socrates “the father of Western philosophy”, but the term is attributed to Pythagoras."},
+  {t:"Thales of Miletus",why:"Thales is “considered the first philosopher”, known for saying water is the fundamental principle. He didn’t coin the term."},
+  {t:"Aristotle",why:"Aristotle is known for logic, scientific classification and political philosophy, not for coining the term."}],
+ explain:"“The term is attributed to the ancient Greek thinker Pythagoras, who preferred to call himself a ‘philosopher’ rather than a ‘wise man.’” A philosopher is a seeker of wisdom, not someone who claims to have it.",
+ src:"M1 U1, p. 9"},
+{id:3,unit:"m1u1",type:"mcq",
+ q:"Which branch of philosophy is the study of knowledge and belief?",
+ options:[
+  {t:"Epistemology",ok:true},
+  {t:"Metaphysics",why:"Metaphysics is the study of reality and existence."},
+  {t:"Aesthetics",why:"Aesthetics is the study of beauty and art."},
+  {t:"Ethics",why:"Ethics is the study of morality and human values."}],
+ explain:"“Epistemology: is the study of knowledge and belief.” Unit 2 adds “and its limitations”.",
+ src:"M1 U1, p. 9; also p. 28"},
+{id:4,unit:"m1u1",type:"mcq",
+ q:"According to the answer key, who is widely regarded as the FATHER of Western philosophy?",
+ options:[
+  {t:"Socrates",ok:true},
+  {t:"Thales of Miletus",why:"Thales “is often cited as the first philosopher in the Western tradition”, which is a different title."},
+  {t:"Pythagoras",why:"Pythagoras is credited with the term “philosopher”."},
+  {t:"Plato",why:"Plato established the Theory of Forms and the Academy, but the answer key names Socrates as the father."}],
+ explain:"“Socrates (c. 470–399 BCE) is widely regarded as the father of Western philosophy due to his foundational influence on ethics, epistemology, and critical thinking.”",
+ src:"Answers to SAQs, M1 U1 Q2, p. 86"},
+{id:5,unit:"m1u1",type:"mcq",
+ q:"What was the PRE-SOCRATIC period of philosophy mainly concerned with?",
+ options:[
+  {t:"The fundamental nature of the universe (cosmology)",ok:true},
+  {t:"The relationship between faith and reason",why:"This was the focus of the Medieval period."},
+  {t:"Rationalism, empiricism, existentialism and analytical philosophy",why:"These were emphasised in the Modern and Contemporary periods."},
+  {t:"Ethics, metaphysics and political philosophy, explored by Socrates, Plato and Aristotle",why:"This describes the Classical period."}],
+ explain:"“Pre-Socratic Period: this era was concerned with the fundamental nature of the universe (cosmology).”",
+ src:"M1 U1, p. 9"},
+
+/* ---------- M1 U2 ---------- */
+{id:6,unit:"m1u2",type:"mcq",
+ q:"Who are the proponents of the PHENOMENOLOGICAL method?",
+ options:[
+  {t:"Edmund Husserl and Martin Heidegger",ok:true},
+  {t:"Bertrand Russell and Ludwig Wittgenstein",why:"They are the proponents of the Analytical method."},
+  {t:"Hans-Georg Gadamer and Friedrich Schleiermacher",why:"They are the proponents of the Hermeneutical method."},
+  {t:"Charles Peirce, William James and John Dewey",why:"They are the proponents of the Pragmatic method."}],
+ explain:"“Phenomenological Method: This method emphasises the direct study of human experiences and consciousness without preconceived notions. Proponent: Edmund Husserl, Martin Heidegger.”",
+ src:"M1 U2, p. 15"},
+{id:7,unit:"m1u2",type:"mcq",
+ q:"Which philosophical method evaluates ideas by their practical consequences and usefulness in solving real-world problems?",
+ options:[
+  {t:"Pragmatic method",ok:true},
+  {t:"Speculative method",why:"The speculative method involves abstract reasoning and theorising beyond empirical verification."},
+  {t:"Intuitive method",why:"The intuitive method is based on direct insight or instinctive understanding."},
+  {t:"Hermeneutical method",why:"The hermeneutical method is concerned with interpreting texts, meanings and experiences."}],
+ explain:"“Pragmatic Method: This method evaluates ideas based on their practical consequences and usefulness in solving real-world problems.” Proponents: Charles Peirce, William James, John Dewey.",
+ src:"M1 U2, p. 15"},
+{id:8,unit:"m1u2",type:"mcq",
+ q:"Henri Bergson is the textbook’s proponent of which method?",
+ options:[
+  {t:"Intuitive method",ok:true},
+  {t:"Empirical method",why:"The empirical method’s proponents are John Locke, David Hume and Francis Bacon."},
+  {t:"Dialectical method",why:"The dialectical method’s proponents are Socrates, Hegel and Karl Marx."},
+  {t:"Analytical method",why:"The analytical method’s proponents are Bertrand Russell and Ludwig Wittgenstein."}],
+ explain:"“Intuitive Method: It is based on direct insight or instinctive understanding rather than systematic analysis. Proponent: Henri Bergson.”",
+ src:"M1 U2, p. 16"},
+{id:9,unit:"m1u2",type:"fill",
+ q:"Fill in the gap: The ________ method “involves a dialogue between opposing viewpoints, leading to the resolution of contradictions and the development of new ideas.”",
+ answers:["dialectical","dialectic","socratic"], rejects:["analytical","analytic"],
+ explain:"This is the Dialectical method. Its proponents are Socrates (Socratic Method), G.W.F. Hegel (Dialectical Idealism) and Karl Marx (Dialectical Materialism).",
+ src:"M1 U2, p. 15"},
+
+/* ---------- M2 U1 ---------- */
+{id:10,unit:"m2u1",type:"mcq",
+ q:"What are NORMATIVE concepts?",
+ options:[
+  {t:"Concepts that prescribe how things ought to be, such as morality, virtue and duty",ok:true},
+  {t:"Concepts that describe observable phenomena, such as justice, truth and beauty",why:"These are Descriptive concepts."},
+  {t:"Concepts used in logical analysis, such as identity, necessity and causality",why:"These are Analytical concepts."},
+  {t:"Concepts that deal with knowledge and belief, such as truth, justification and rationality",why:"These are Epistemological concepts."}],
+ explain:"“Normative Concepts: These are concepts that prescribe how things ought to be, such as ‘morality,’ ‘virtue,’ and ‘duty.’”",
+ src:"M2 U1, p. 22"},
+{id:11,unit:"m2u1",type:"mcq",
+ q:"“Existence”, “being” and “substance” are examples of which type of philosophical concept?",
+ options:[
+  {t:"Metaphysical concepts",ok:true},
+  {t:"Epistemological concepts",why:"Epistemological examples are truth, justification and rationality."},
+  {t:"Political and social concepts",why:"Political and social examples are freedom, equality and authority."},
+  {t:"Normative concepts",why:"Normative examples are morality, virtue and duty."}],
+ explain:"“Metaphysical Concepts: These are concepts that explore the fundamental nature of reality, such as ‘existence,’ ‘being,’ and ‘substance.’”",
+ src:"M2 U1, p. 22"},
+{id:12,unit:"m2u1",type:"mcq",
+ q:"Two students argue about whether people truly choose their actions or whether every choice is fixed by prior causes. Which category of fundamental problem is this?",
+ options:[
+  {t:"A metaphysical problem (free will vs determinism)",ok:true},
+  {t:"An epistemological problem",why:"Epistemological problems concern knowledge: its limits, scepticism, and the reliability of perception and reason."},
+  {t:"An aesthetic problem",why:"Aesthetic problems concern beauty, art and interpretation."},
+  {t:"A political and social problem",why:"These concern government authority, rights and duties, and justice and equality."}],
+ explain:"Under Metaphysical Problems the textbook lists “The problem of free will vs. determinism”, along with the nature of reality and of time and space.",
+ src:"M2 U1, p. 23"},
+{id:13,unit:"m2u1",type:"fill",
+ q:"Fill in the gap: “A concept is a fundamental building block of ________, representing an abstract idea or a mental construct that helps categorize and interpret the world.”",
+ answers:["thought","thinking"],
+ explain:"“A concept is a fundamental building block of thought, representing an abstract idea or a mental construct that helps categorize and interpret the world.”",
+ src:"M2 U1, p. 21"},
+
+/* ---------- M2 U2 ---------- */
+{id:14,unit:"m2u2",type:"mcq",
+ q:"Thales of Miletus, considered the first philosopher, proposed that the fundamental principle of everything is:",
+ options:[
+  {t:"Water",ok:true},
+  {t:"Constant change (“everything flows”)",why:"That was Heraclitus."},
+  {t:"Pleasure and the absence of pain",why:"That is Epicurus’ hedonism."},
+  {t:"Ideal Forms",why:"The Theory of Forms belongs to Plato."}],
+ explain:"“Thales of Miletus – Is considered the first philosopher, he proposed that water is the fundamental principle of everything.”",
+ src:"M2 U2, p. 28"},
+{id:15,unit:"m2u2",type:"mcq",
+ q:"Which Pre-Socratic philosopher argued that change is an ILLUSION and that reality is unchanging?",
+ options:[
+  {t:"Parmenides",ok:true},
+  {t:"Heraclitus",why:"Heraclitus held the opposite view: things are in constant change and “everything flows”."},
+  {t:"Epicurus",why:"Epicurus was a Hellenistic philosopher who advocated hedonism."},
+  {t:"Zeno of Citium",why:"Zeno founded Stoicism, emphasising virtue and rationality."}],
+ explain:"“Parmenides – who argued that change is an illusion and that reality is unchanging.”",
+ src:"M2 U2, p. 28"},
+{id:16,unit:"m2u2",type:"mcq",
+ q:"Who formulated the Ontological Argument for God’s existence?",
+ options:[
+  {t:"St. Anselm",ok:true},
+  {t:"Thomas Aquinas",why:"Aquinas developed Thomism, integrating Aristotle’s philosophy with Christianity."},
+  {t:"William of Ockham",why:"Ockham proposed Ockham’s razor, emphasising simplicity in reasoning."},
+  {t:"Boethius",why:"Boethius wrote “The Consolation of Philosophy” on fate and free will."}],
+ explain:"“St. Anselm (1033–1109 CE) – Who formulated the Ontological Argument for God’s existence.”",
+ src:"M2 U2, p. 30"},
+{id:17,unit:"m2u2",type:"mcq",
+ q:"What was the central focus of MEDIEVAL philosophy?",
+ options:[
+  {t:"Reconciling faith with reason",ok:true},
+  {t:"Shifting from mythological to rational explanations of the world",why:"This describes Ancient philosophy."},
+  {t:"Critiquing universal truths and emphasising subjective experience",why:"This describes Postmodernism (contemporary philosophy)."},
+  {t:"Rejecting religion in favour of science alone",why:"Medieval philosophy was “dominated by religious and theological concerns”. It didn’t reject religion."}],
+ explain:"“The medieval period (5th – 15th century CE) was characterised by the fusion of philosophical thought with religious doctrines, particularly within Christianity, Islam, and Judaism. The focus was on reconciling faith with reason.”",
+ src:"M2 U2, pp. 29–30"},
+{id:18,unit:"m2u2",type:"fill",
+ q:"Fill in the gap: Zeno of Citium founded ________, emphasizing virtue and rationality.",
+ answers:["stoicism","stoic"], rejects:["hedonism"],
+ explain:"“Zeno of Citium – Founded Stoicism, emphasizing virtue and rationality.” He belongs to Hellenistic philosophy (3rd century BCE – 3rd century CE), alongside Epicurus (hedonism).",
+ src:"M2 U2, p. 29"},
+
+/* ---------- M3 U1 ---------- */
+{id:19,unit:"m3u1",type:"mcq",
+ q:"Which type of ethics studies how people ACTUALLY behave and what moral beliefs they hold?",
+ options:[
+  {t:"Descriptive ethics",ok:true},
+  {t:"Normative ethics",why:"Normative ethics establishes standards for what people SHOULD do."},
+  {t:"Meta-ethics",why:"Meta-ethics explores the nature, meaning and foundation of moral principles."},
+  {t:"Applied ethics",why:"Applied ethics examines specific issues such as medical, business and environmental ethics."}],
+ explain:"“Descriptive Ethics: Studies how people actually behave and what moral beliefs they hold, often analysed in the social sciences.”",
+ src:"M3 U1, p. 35"},
+{id:20,unit:"m3u1",type:"mcq",
+ q:"Immanuel Kant is a major proponent of which ethical theory?",
+ options:[
+  {t:"Deontology (duty-based ethics)",ok:true},
+  {t:"Utilitarianism",why:"Utilitarianism, the most common form of consequentialism, was advocated by Jeremy Bentham and John Stuart Mill."},
+  {t:"Virtue ethics",why:"Aristotle is a key figure in virtue ethics."},
+  {t:"Social contract theory",why:"Hobbes, Locke and Rousseau are its key contributors."}],
+ explain:"“Deontology (Duty-Based Ethics): This theory argues that morality is based on adherence to rules or duties. Immanuel Kant is a major proponent of this theory.”",
+ src:"M3 U1, p. 35"},
+{id:21,unit:"m3u1",type:"mcq",
+ q:"A hospital manager decides which patients get scarce oxygen purely by asking which choice will save the most lives overall. Which ethical theory is the manager using?",
+ options:[
+  {t:"Consequentialism (utilitarianism)",ok:true},
+  {t:"Deontology",why:"Deontology judges actions by rules or duties, not by their outcomes."},
+  {t:"Divine command theory",why:"Divine command theory bases morality on divine authority, not on counting outcomes."},
+  {t:"Ethical relativism",why:"Relativism says morality depends on cultural or personal perspective, not on maximising good outcomes."}],
+ explain:"“Consequentialism: This theory determines morality based on the consequences of actions. The most common form is Utilitarianism.” Judging by which choice saves the most lives is judging by consequences.",
+ src:"M3 U1, p. 35"},
+{id:22,unit:"m3u1",type:"mcq",
+ q:"Which ethical theory proposes that morality arises from agreements within a society to promote collective well-being?",
+ options:[
+  {t:"Social contract theory",ok:true},
+  {t:"Virtue ethics",why:"Virtue ethics focuses on character and virtues."},
+  {t:"Divine command theory",why:"Divine command theory says moral principles are dictated by divine authority."},
+  {t:"Meta-ethics",why:"Meta-ethics is a type of ethics, not an ethical theory. It explores the nature of moral principles."}],
+ explain:"“Social Contract Theory: It proposes that morality arises from agreements within a society to promote collective well-being. Thomas Hobbes, John Locke, and Jean-Jacques Rousseau are key contributors to this theory.”",
+ src:"M3 U1, p. 36"},
+{id:23,unit:"m3u1",type:"fill",
+ q:"Fill in the gap: Virtue ethics “focuses on ________ and virtues rather than specific actions.”",
+ answers:["character"],
+ explain:"“Virtue Ethics: This theory focuses on character and virtues rather than specific actions. Aristotle is one of the key figures in virtue ethics.”",
+ src:"M3 U1, p. 35"},
+
+/* ---------- M3 U2 ---------- */
+{id:24,unit:"m3u2",type:"mcq",
+ q:"Who founded modern rationalism with “Cogito, ergo sum” (“I think, therefore I am”)?",
+ options:[
+  {t:"René Descartes",ok:true},
+  {t:"Immanuel Kant",why:"Kant bridged rationalism and empiricism with transcendental idealism."},
+  {t:"John Locke",why:"Locke advocated empiricism: knowledge based on experience."},
+  {t:"David Hume",why:"Hume was a leading empiricist who questioned causality."}],
+ explain:"“René Descartes (1596-1650) – Founded modern rationalism with his Cogito, ergo sum (‘I think, therefore I am’).”",
+ src:"M3 U2, p. 42"},
+{id:25,unit:"m3u2",type:"mcq",
+ q:"How does the textbook distinguish RATIONALISTS from EMPIRICISTS?",
+ options:[
+  {t:"Rationalists emphasised reason as the primary source of knowledge, while empiricists stressed sensory experience",ok:true},
+  {t:"Rationalists stressed sensory experience, while empiricists emphasised reason",why:"This swaps the two."},
+  {t:"Rationalists relied on faith, while empiricists relied on tradition",why:"Modern philosophy is marked by a “Critique of Tradition”, and neither school is defined by faith."},
+  {t:"Both rejected the possibility of knowledge",why:"Both schools tried to establish how knowledge is possible."}],
+ explain:"“Rationalism and Empiricism: Rationalists emphasised reason as the primary source of knowledge, while empiricists stressed sensory experience.”",
+ src:"M3 U2, p. 42"},
+{id:26,unit:"m3u2",type:"mcq",
+ q:"Which Renaissance thinker emphasised political realism and power dynamics in The Prince?",
+ options:[
+  {t:"Niccolò Machiavelli",ok:true},
+  {t:"Pico Della Mirandola",why:"Pico advocated human potential and free will in his Oration on the Dignity of Man."},
+  {t:"Erasmus of Rotterdam",why:"Erasmus promoted Christian humanism and moral philosophy."},
+  {t:"Francis Bacon",why:"Bacon advanced empirical reasoning and the scientific method."}],
+ explain:"“Niccolò Machiavelli (1469-1527) – He laid emphasis on political realism and power dynamics in The Prince.”",
+ src:"M3 U2, p. 41"},
+{id:27,unit:"m3u2",type:"fill",
+ q:"Fill in the gap: The Renaissance characteristic that “focuses on human potential, dignity, and the study of classical antiquity” is called ________.",
+ answers:["humanism"],
+ explain:"“Humanism: which focuses on human potential, dignity, and the study of classical antiquity.” Other Renaissance characteristics include the rejection of scholasticism and the revival of classical texts.",
+ src:"M3 U2, p. 41"},
+
+/* ---------- M4 U1 ---------- */
+{id:28,unit:"m4u1",type:"mcq",
+ q:"When did contemporary philosophy emerge?",
+ options:[
+  {t:"In the late 19th century, continuing to the present day",ok:true},
+  {t:"From the 14th to the 17th century",why:"This is the Renaissance period."},
+  {t:"From the 17th to the 19th century",why:"This is the Modern period."},
+  {t:"From the 5th to the 15th century",why:"This is the Medieval period."}],
+ explain:"“Contemporary philosophy refers to the period of philosophical thought that emerged in the late 19th century and continues to the present day.”",
+ src:"M4 U1, p. 47"},
+{id:29,unit:"m4u1",type:"mcq",
+ q:"Which school of contemporary philosophy focuses on logic, language and scientific methodology?",
+ options:[
+  {t:"Analytic philosophy",ok:true},
+  {t:"Continental philosophy",why:"Continental philosophy emphasises existentialism, phenomenology, post-structuralism and critical theory."},
+  {t:"Postmodernism",why:"Postmodernism critiques universal truths and emphasises subjective experience."},
+  {t:"Feminist and postcolonial philosophy",why:"This school examines gender, race and power structures."}],
+ explain:"“Analytic Philosophy: is a school of thought that focuses on logic, language, and scientific methodology.” Key figures include Wittgenstein, Russell, Quine and Rawls.",
+ src:"M4 U1, pp. 48–49"},
+{id:30,unit:"m4u1",type:"mcq",
+ q:"Jacques Derrida is associated with:",
+ options:[
+  {t:"Deconstruction and post-structuralism",ok:true},
+  {t:"Language and meaning",why:"That is Ludwig Wittgenstein (analytic)."},
+  {t:"Political philosophy and justice",why:"That is John Rawls (analytic)."},
+  {t:"Power, knowledge and discourse",why:"That is Michel Foucault (continental)."}],
+ explain:"Under Continental Philosophy: “Jacques Derrida (1930–2004) – Deconstruction and post-structuralism.”",
+ src:"M4 U1, p. 49"},
+
+/* ---------- M4 U2 ---------- */
+{id:31,unit:"m4u2",type:"fill",
+ q:"Fill in the gap: Sartre’s famous phrase is “existence precedes ________”.",
+ answers:["essence"], rejects:["existence"],
+ explain:"“Sartre’s famous phrase, ‘existence precedes essence,’ means we are not born with meaning we make it ourselves.”",
+ src:"M4 U2, p. 54"},
+{id:32,unit:"m4u2",type:"mcq",
+ q:"Søren Kierkegaard and Gabriel Marcel represent which type of existentialism?",
+ options:[
+  {t:"Theistic existentialism",ok:true},
+  {t:"Atheistic existentialism",why:"Atheistic existentialism is represented by Jean-Paul Sartre and Albert Camus."},
+  {t:"Nihilistic existentialism",why:"Nihilistic existentialism is represented by Friedrich Nietzsche."},
+  {t:"Absurdist existentialism",why:"Absurdist existentialism is Camus’ direction."}],
+ explain:"“Theistic Existentialism: Thinkers like Søren Kierkegaard and Gabriel Marcel. This branch holds that meaning comes from God, but it’s up to individuals to establish a personal relationship with Him.”",
+ src:"M4 U2, p. 54"},
+{id:33,unit:"m4u2",type:"mcq",
+ q:"Ada wanted to study art but chose law only because “that’s what is expected of people like me,” ignoring her own values. Which existentialist idea describes this?",
+ options:[
+  {t:"Sartre’s “bad faith”",ok:true},
+  {t:"Authenticity",why:"Authenticity is the opposite: making choices that reflect your true self, not following the crowd."},
+  {t:"The Übermensch",why:"Nietzsche’s Übermensch rises above conventional morality to create their own path, the reverse of what Ada did."},
+  {t:"The absurd",why:"The absurd is about life lacking inherent meaning (Camus), not about conforming to social roles."}],
+ explain:"“Sartre’s idea of ‘bad faith’ suggests that people sometimes avoid freedom by conforming to societal roles.”",
+ src:"M4 U2, p. 54"},
+{id:34,unit:"m4u2",type:"mcq",
+ q:"What lesson does Camus draw from the story of Sisyphus, who eternally rolls a rock up a hill?",
+ options:[
+  {t:"To embrace the struggle rather than despair",ok:true},
+  {t:"That traditional values are dead (“God is dead”)",why:"That is Nietzsche’s claim (nihilistic existentialism)."},
+  {t:"That meaning comes from a personal relationship with God",why:"That is theistic existentialism (Kierkegaard, Marcel)."},
+  {t:"That suicide is the right response to an absurd life",why:"Camus says suicide is “not a solution”."}],
+ explain:"“Camus’ story of Sisyphus (who eternally rolls a rock up a hill) teaches us to embrace the struggle rather than despair.”",
+ src:"M4 U2, pp. 54–55"},
+
+/* ---------- M5 U1 ---------- */
+{id:35,unit:"m5u1",type:"mcq",
+ q:"From the philosophical perspective, how does Aristotle define man?",
+ options:[
+  {t:"As a rational animal",ok:true},
+  {t:"As a being who defines himself through existence",why:"That is the existentialist (Sartre) view."},
+  {t:"As a social construct shaped by culture, norms and values",why:"That is the sociological perspective."},
+  {t:"As a product of natural selection and genetic inheritance",why:"That is the scientific perspective."}],
+ explain:"“Philosophical Perspective: Philosophers like Aristotle define man as a rational animal, while existentialists like Sartre see man as a being who defines himself through existence.”",
+ src:"M5 U1, p. 60"},
+{id:36,unit:"m5u1",type:"mcq",
+ q:"What does Fides et Ratio, as articulated by Pope John Paul II, teach about faith and reason?",
+ options:[
+  {t:"They are two complementary means of understanding reality",ok:true},
+  {t:"They are opposed, so one must choose between them",why:"The textbook says the opposite: they are “complementary”."},
+  {t:"Reason alone is enough to understand man",why:"Through faith man “understands his divine purpose”, which reason alone does not give."},
+  {t:"Faith is only for religious leaders",why:"The concept is about how every person understands reality and their purpose."}],
+ explain:"“The concept of Fides et Ratio (Faith and Reason) as articulated by Pope John Paul II explains that faith and reason are two complementary means of understanding reality. Through reason, man acquires knowledge of the physical world, and through faith, he understands his divine purpose.”",
+ src:"M5 U1, pp. 60–61"},
+{id:37,unit:"m5u1",type:"mcq",
+ q:"Which of these is a quality of man’s TRANSCENDENTAL nature?",
+ options:[
+  {t:"The quest for ultimate truth beyond empirical evidence",ok:true},
+  {t:"Physical limitations such as ageing, suffering and mortality",why:"This is part of man’s TEMPORAL nature."},
+  {t:"Societal existence within political, economic and cultural frameworks",why:"This is part of man’s TEMPORAL nature."},
+  {t:"Moral decisions that affect his immediate circumstances",why:"The textbook lists this under the TEMPORAL nature. Moral and ethical GROWTH toward virtues is the transcendental quality."}],
+ explain:"The three transcendental qualities are spiritual aspirations (meaning, God, eternity), the quest for ultimate truth (“Seeking knowledge beyond empirical evidence”), and moral and ethical growth (justice, love, truth).",
+ src:"M5 U1, p. 61; ITA pp. 62–63"},
+
+/* ---------- M5 U2 ---------- */
+{id:38,unit:"m5u2",type:"mcq",
+ q:"Which method of African philosophy studies collective African thought as expressed in myths, proverbs and oral traditions?",
+ options:[
+  {t:"Ethnophilosophy",ok:true},
+  {t:"Conversationalism",why:"Conversationalism is engaging in critical dialogue to construct African philosophy."},
+  {t:"Sage philosophy",why:"Sage philosophy studies the wisdom and critical reflections of African sages (individuals)."},
+  {t:"Critical reconstructionism",why:"This re-examines traditional thought with contemporary philosophical methods."}],
+ explain:"“Ethno philosophy talks about the study of collective African thought as expressed in myths, proverbs, and oral traditions.”",
+ src:"M5 U2, p. 67"},
+{id:39,unit:"m5u2",type:"mcq",
+ q:"Which African philosopher criticised ethnophilosophy and argued for individual philosophical discourse?",
+ options:[
+  {t:"Paulin Hountondji (Benin)",ok:true},
+  {t:"Placide Tempels (Belgium)",why:"Tempels authored Bantu Philosophy and introduced African ontology."},
+  {t:"Léopold Sédar Senghor (Senegal)",why:"Senghor advocated Negritude: African identity and emotional reasoning."},
+  {t:"John Mbiti (Kenya)",why:"Mbiti analysed African religion and philosophy, highlighting communalism."}],
+ explain:"“Paulin Hountondji (Benin): Criticized ethno philosophy and argued for individual philosophical discourse.”",
+ src:"M5 U2, p. 68"},
+{id:40,unit:"m5u2",type:"mcq",
+ q:"Which of these is an argument used by critics who say there is NOT an African philosophy?",
+ options:[
+  {t:"Lack of individual authorship, because much African thought is communal and oral",ok:true},
+  {t:"Sage philosophy shows a rational and critical tradition",why:"This is an argument FOR the existence of African philosophy."},
+  {t:"Pre-colonial societies had structured belief systems and moral codes",why:"This is an argument FOR the existence of African philosophy."},
+  {t:"Wiredu and Hountondji provided systematic analysis of African concepts",why:"This is an argument FOR the existence of African philosophy."}],
+ explain:"Critics argue: “Lack of Individual Authorship: Much of African thought is communal and oral, lacking specific philosophical texts”. They also cite a mythological and religious basis, and the ethnophilosophy vs universal philosophy problem.",
+ src:"M5 U2, pp. 68–69"},
+{id:41,unit:"m5u2",type:"fill",
+ q:"Fill in the gap: African philosophy’s humanism is “centred on human dignity and interconnectedness (e.g., ________ philosophy).”",
+ answers:["ubuntu"],
+ explain:"“Humanism: it is centred on human dignity and interconnectedness (e.g., Ubuntu philosophy).” The other characteristics are communalism, rationality and metaphysical considerations.",
+ src:"M5 U2, p. 67"},
+
+/* ---------- M6 U1 ---------- */
+{id:42,unit:"m6u1",type:"mcq",
+ q:"Which type of logic moves from specific observations to general conclusions, where the conclusion is probable but not certain?",
+ options:[
+  {t:"Inductive logic",ok:true},
+  {t:"Deductive logic",why:"Deductive logic reasons from general premises to a specific conclusion, and if the premises are true the conclusion MUST be true."},
+  {t:"Abductive logic",why:"Abductive logic infers the most likely explanation from given evidence."},
+  {t:"Modal logic",why:"Modal logic examines necessity and possibility."}],
+ explain:"“Inductive Logic – Moves from specific observations to general conclusions. The conclusion is probable but not certain.”",
+ src:"M6 U1, p. 74"},
+{id:43,unit:"m6u1",type:"mcq",
+ q:"In the argument “Since the library closes at 6 pm, we must leave by 5:45,” what is the word “since”?",
+ options:[
+  {t:"A premise indicator",ok:true},
+  {t:"A conclusion indicator",why:"Conclusion indicators include therefore, thus, consequently, hence and it follows that."},
+  {t:"A formal fallacy",why:"A single connecting word is not a fallacy. Fallacies are errors in reasoning."},
+  {t:"A disjunctive proposition",why:"A disjunctive proposition presents alternatives (“either… or”)."}],
+ explain:"Premise indicators “signal that a statement is serving as a premise”: Because, Since, For, Given that, In view of the fact that. Here the closing time is the reason (premise) for leaving early (conclusion).",
+ src:"M6 U1, p. 75"},
+{id:44,unit:"m6u1",type:"mcq",
+ q:"“If it rains, the ground will be wet” is which type of proposition?",
+ options:[
+  {t:"Hypothetical proposition",ok:true},
+  {t:"Categorical proposition",why:"A categorical proposition relates categories or classes, e.g., “All men are mortal”."},
+  {t:"Disjunctive proposition",why:"A disjunctive proposition presents alternatives, e.g., “It is either day or night”."},
+  {t:"Existential proposition",why:"An existential proposition affirms or denies existence, e.g., “Some birds can fly”."}],
+ explain:"“Hypothetical Proposition – Contains a conditional statement (e.g., ‘If it rains, the ground will be wet’).”",
+ src:"M6 U1, p. 75"},
+{id:45,unit:"m6u1",type:"fill",
+ q:"Fill in the gap: “A proposition is the meaning or ________ of a statement. It asserts something about reality and has a truth value (true or false).”",
+ answers:["content","contents"], rejects:["context"],
+ explain:"“A proposition is the meaning or content of a statement. It asserts something about reality and has a truth value (true or false).” A statement is the declarative sentence itself.",
+ src:"M6 U1, p. 74"},
+
+/* ---------- M6 U2 ---------- */
+{id:46,unit:"m6u2",type:"mcq",
+ q:"“You cannot believe what John says about climate change; he dropped out of college.” Which fallacy is this?",
+ options:[
+  {t:"Ad hominem (personal attack)",ok:true},
+  {t:"Straw man",why:"A straw man misrepresents the opponent’s argument. Here the argument isn’t restated at all; the person is attacked."},
+  {t:"Appeal to authority",why:"Appeal to authority believes something because an authority figure says so."},
+  {t:"Red herring",why:"A red herring introduces an irrelevant topic to distract from the issue."}],
+ explain:"“Ad Hominem (Personal Attack): Attacking the person making the argument instead of addressing the argument.” This is the textbook’s own example.",
+ src:"M6 U2, p. 81"},
+{id:47,unit:"m6u2",type:"mcq",
+ q:"“If we let students use phones in class for research, soon nobody will read a single book again.” Which fallacy is this?",
+ options:[
+  {t:"Slippery slope",ok:true},
+  {t:"Hasty generalisation",why:"A hasty generalisation draws a broad conclusion from too little evidence (e.g., two rude people, so all are rude)."},
+  {t:"False dilemma",why:"A false dilemma offers only two options when more exist."},
+  {t:"Post hoc (false cause)",why:"Post hoc assumes that because one event followed another, the first caused it."}],
+ explain:"“Slippery Slope: Arguing that a small step will inevitably lead to extreme consequences.” The textbook’s parallel example: allowing calculators means “soon they won’t know basic math at all.”",
+ src:"M6 U2, p. 81"},
+{id:48,unit:"m6u2",type:"mcq",
+ q:"“If it rains, the ground will be wet. The ground is wet, therefore, it must have rained.” Which fallacy is this?",
+ options:[
+  {t:"Affirming the consequent (a formal fallacy)",ok:true},
+  {t:"Denying the antecedent",why:"Denying the antecedent reasons from the condition NOT happening (“I am not in London, so I am not in England”)."},
+  {t:"Undistributed middle",why:"Undistributed middle assumes two things sharing a property are the same (“all cats are dogs”)."},
+  {t:"Circular reasoning",why:"Circular reasoning uses the conclusion as a premise. That is an informal fallacy."}],
+ explain:"“Affirming the Consequent: Assuming that because a result occurs, a specific cause must be responsible.” The ground could be wet for other reasons. This is the textbook’s own example.",
+ src:"M6 U2, p. 80"},
+{id:49,unit:"m6u2",type:"mcq",
+ q:"What is the difference between FORMAL and INFORMAL fallacies?",
+ options:[
+  {t:"Formal fallacies are errors in an argument’s logical structure; informal fallacies are errors in content and reasoning",ok:true},
+  {t:"Formal fallacies are errors in content; informal fallacies are errors in structure",why:"This swaps the two."},
+  {t:"Formal fallacies appear only in writing; informal ones only in speech",why:"The difference is structure vs content, not the medium."},
+  {t:"Informal fallacies are not real errors",why:"Informal fallacies are genuine errors in reasoning that can mislead."}],
+ explain:"Formal fallacies (errors in logical structure) “occur when the logical form of an argument is invalid.” Informal fallacies (errors in content and reasoning) “occur due to errors in reasoning rather than logical structure.”",
+ src:"M6 U2, p. 80"},
+{id:50,unit:"m6u2",type:"mcq",
+ q:"“I am trustworthy because I always tell the truth.” Which fallacy is this?",
+ options:[
+  {t:"Circular reasoning",ok:true},
+  {t:"Ad hominem",why:"Ad hominem attacks a person. No one is being attacked here."},
+  {t:"Red herring",why:"A red herring changes the subject. This argument stays on topic but assumes its conclusion."},
+  {t:"Appeal to authority",why:"No authority figure is being cited."}],
+ explain:"“Circular Reasoning: Using the conclusion as a premise.” Being trustworthy and always telling the truth amount to the same claim, so the premise simply restates the conclusion.",
+ src:"M6 U2, p. 81"}
+];
+
+/* ===== Quiz engine ===== */
+const PASS = 50; // pass mark in %
+const KEY = 'gst211-quiz-v1';
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} },
+  clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+};
+const HKEY = 'gst211-quiz-history';
+const history = {
+  get(){ try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } },
+  add(r){ try{ const h=history.get(); h.unshift(r); localStorage.setItem(HKEY, JSON.stringify(h.slice(0,10))); }catch(e){} }
+};
+function historyHtml(){
+  const h = history.get(); if(!h.length) return '';
+  const best = h.filter(r=>r.total===Q.length).reduce((m,r)=>Math.max(m,r.pct), -1);
+  return `<h3 style="margin:22px 0 4px">Your attempts</h3>
+    ${best>=0?`<p class="muted" style="margin:0">Best full-quiz score: <strong>${best}%</strong></p>`:''}
+    <div class="histwrap"><table class="hist"><tr><th>When</th><th>Questions</th><th>Right</th><th>Wrong</th><th>Score</th></tr>
+    ${h.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(r.label.replace(' (shuffled)',''))}</td><td style="color:var(--good)">${r.right}</td><td style="color:var(--bad)">${r.total-r.right}</td><td><strong class="${r.pct>=PASS?'pass':'fail'}">${r.pct}%</strong></td></tr>`).join('')}
+    </table></div>`;
+}
+const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
+const app = document.getElementById('app');
+let S = null; // session: {order:[ids], i, results:{id:bool}, label, optOrder:{id:[idx]}}
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){
+  return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/[’'`"“”.,!?;:()\-_/]/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/^(the|a|an)\s+/,'');
+}
+// Edit distance where swapping two neighbouring letters counts as one typo
+function dist(a,b){
+  const m=a.length,n=b.length, d=[];
+  for(let i=0;i<=m;i++){ d[i]=[i]; } for(let j=0;j<=n;j++){ d[0][j]=j; }
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+    const c = a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function tolFor(len){ return len<=3 ? 0 : len<=7 ? 1 : len<=12 ? 2 : Math.ceil(len*0.15); }
+function fillCorrect(input, answers, rejects){
+  const x = norm(input); if(!x) return false;
+  const words = x.split(' ');
+  // words that are a small edit away but mean something different (e.g. "certainty" vs "uncertainty")
+  if ((rejects||[]).some(r=>{ const rr=norm(r); return x===rr || words.includes(rr); })) return false;
+  return answers.some(a=>{
+    const y = norm(a);
+    if (x===y) return true;
+    if (dist(x,y) <= tolFor(y.length)) return true;
+    // accept the answer inside a short phrase, e.g. "it is adopted"
+    if (words.length <= y.split(' ').length + 3){
+      const re = new RegExp('(^| )'+y.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
+      if (re.test(x)) return true;
+      if (y.indexOf(' ')<0) return words.some(w=> w.length>3 && dist(w,y) <= tolFor(y.length));
+    }
+    return false;
+  });
+}
+function save(){ if(S) store.set(S); }
+
+function startSession(ids, label){
+  S = {order: ids, i: 0, results: {}, label, optOrder: {}};
+  ids.forEach(id=>{ const q=byId[id]; if(q.type==='mcq') S.optOrder[id]=shuffle(q.options.map((_,k)=>k)); });
+  save(); renderQuestion();
+}
+
+function renderStart(){
+  const saved = store.get();
+  const canResume = saved && saved.order && saved.i < saved.order.length;
+  const counts = {mcq:0,fill:0}; Q.forEach(q=>counts[q.type]++);
+  app.innerHTML = `
+    <div class="tag">GST211 · Philosophy, Logic and Human Existence</div>
+    <h1 style="margin-top:10px">Practice quiz</h1>
+    <p class="muted">${Q.length} questions covering all 12 units of the textbook, one at a time with instant feedback.</p>
+    <div class="stats">
+      <div class="stat"><b>${counts.mcq}</b><span>Multiple choice</span></div>
+      <div class="stat"><b>${counts.fill}</b><span>Fill in the gap</span></div>
+    </div>
+    <ul>
+      <li><strong>Pass mark: ${PASS}%</strong> (${Math.ceil(Q.length*PASS/100)} of ${Q.length}).</li>
+      <li>Fill-in-the-gap answers accept small spelling, capital-letter and wording differences.</li>
+      <li>Many questions are scenarios that test how you apply the ideas. Every multiple-choice answer explains why each wrong option is wrong.</li>
+      <li>Every answer shows the textbook page it came from.</li>
+    </ul>
+    <div class="row" style="margin-top:16px">
+      ${canResume ? `<button class="btn primary" id="resume">Resume (question ${saved.i+1} of ${saved.order.length})</button><button class="btn" id="start">Start over</button>` : `<button class="btn primary" id="start">Start quiz</button>`}
+      <button class="btn" id="startShuf">Start shuffled</button>
+    </div>
+    <p class="hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> choose an option, <kbd>Enter</kbd> submits or goes to the next question.</p>
+    ${historyHtml()}`;
+  document.getElementById('start').onclick = ()=>startSession(Q.map(q=>q.id),'All questions');
+  document.getElementById('startShuf').onclick = ()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if (canResume) document.getElementById('resume').onclick = ()=>{ S = saved; renderQuestion(); };
+}
+
+function tally(){
+  const answered = S.order.filter(id=>id in S.results);
+  const right = answered.filter(id=>S.results[id]).length;
+  return {answered: answered.length, right, wrong: answered.length-right, left: S.order.length-answered.length,
+          pct: answered.length ? Math.round(100*right/answered.length) : null};
+}
+function scoreHtml(){
+  const t = tally();
+  const pctTxt = t.pct===null ? '–' : t.pct+'%';
+  const cls = t.pct===null ? '' : (t.pct>=PASS ? 'ok' : 'low');
+  const dots = S.order.map((id,k)=>{
+    const st = id in S.results ? (S.results[id] ? 'r' : 'w') : '';
+    return `<span class="dot ${st} ${k===S.i?'cur':''}" title="Question ${k+1}${st==='r'?': right':st==='w'?': wrong':''}"></span>`;
+  }).join('');
+  return `<div class="score" aria-label="Your score so far">
+      <div class="s right"><b>${t.right}</b><span>Right</span></div>
+      <div class="s wrong"><b>${t.wrong}</b><span>Wrong</span></div>
+      <div class="s"><b>${t.left}</b><span>To go</span></div>
+      <div class="s pct"><b class="${cls}">${pctTxt}</b><span>Score so far</span></div>
+    </div>
+    <div class="dots" aria-hidden="true">${dots}</div>
+    <div class="legend"><span><i style="background:var(--good)"></i>Right</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i style="background:var(--surface-2);border:1px solid var(--border)"></i>Not answered</span><span>Pass mark ${PASS}%</span></div>`;
+}
+function updateScore(){ const el=document.getElementById('score'); if(el) el.innerHTML = scoreHtml(); }
+
+function header(q){
+  const n = S.i+1, total = S.order.length;
+  const typeName = {mcq:'Multiple choice',fill:'Fill in the gap'}[q.type];
+  return `<div class="qhead"><span>Question ${n} of ${total}</span><span class="tag type">${typeName}</span></div>
+    <div id="score">${scoreHtml()}</div>
+    <div class="tag">${esc(UNITS[q.unit])}</div>
+    <div class="qtext">${esc(q.q)}</div>`;
+}
+
+function renderQuestion(){
+  if (S.i >= S.order.length) return renderResults();
+  const q = byId[S.order[S.i]];
+  if (q.type==='mcq'){
+    const order = S.optOrder[q.id] || q.options.map((_,k)=>k);
+    app.innerHTML = header(q) + `<div class="opts">${order.map((k,pos)=>`<button class="opt" data-k="${k}"><span class="k">${String.fromCharCode(65+pos)}</span><span>${esc(q.options[k].t)}</span></button>`).join('')}</div><div id="fb"></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMcq(q, +b.dataset.k));
+  } else {
+    app.innerHTML = header(q) + `<input type="text" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">
+      <div class="actions"><button class="btn primary" id="sub">Check answer</button></div><div id="fb"></div>`;
+    const inp=document.getElementById('fillIn'); inp.focus({preventScroll:true});
+    document.getElementById('sub').onclick=()=>answerFill(q, inp.value);
+  }
+  app.scrollIntoView({block:'start'});
+  scrollTo({top:0});
+}
+
+function nextBtn(){
+  const last = S.i === S.order.length-1;
+  return `<div class="actions"><button class="btn primary" id="next">${last?'See my results':'Next question →'}</button></div>`;
+}
+function bindNext(){ const b=document.getElementById('next'); b.onclick=()=>{ S.i++; save(); renderQuestion(); }; b.focus({preventScroll:true}); }
+function srcLine(q){ return `<div class="src">📍 Source: ${esc(q.src)} (GST211 textbook page numbers)</div>`; }
+
+function answerMcq(q, k){
+  const correctK = q.options.findIndex(o=>o.ok);
+  const right = k===correctK;
+  S.results[q.id] = right; save(); updateScore();
+  app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===correctK) b.classList.add('correct'); else if(bk===k) b.classList.add('wrong'); });
+  const wrongs = (S.optOrder[q.id]||q.options.map((_,i)=>i)).filter(i=>i!==correctK);
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    ${right?'':`<p>You chose “${esc(q.options[k].t.replace(/\.$/,''))}”. The correct answer is <strong>“${esc(q.options[correctK].t.replace(/\.$/,''))}”</strong>.</p>`}
+    <h4>Why this is correct</h4><p>${esc(q.explain)}</p>
+    <h4>Why the other options are wrong</h4>
+    <ul>${wrongs.map(i=>`<li><strong>${esc(q.options[i].t)}</strong>: ${esc(q.options[i].why)}</li>`).join('')}</ul>
+    ${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function answerFill(q, val){
+  if(!val.trim()){ document.getElementById('fillIn').focus(); return; }
+  const right = fillCorrect(val, q.answers, q.rejects);
+  S.results[q.id] = right; save(); updateScore();
+  const inp=document.getElementById('fillIn'); inp.disabled=true; inp.style.borderColor = right?'var(--good)':'var(--bad)';
+  document.getElementById('sub').remove();
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    <p>${right?'You wrote':'You wrote'} “${esc(val)}”. ${right && norm(val)!==norm(q.answers[0]) ? 'Accepted. ' : ''}The textbook answer is <strong>“${esc(q.answers[0])}”</strong>.</p>
+    <h4>Why</h4><p>${esc(q.explain)}</p>${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function renderResults(){
+  const ids = S.order, total = ids.length;
+  const correct = ids.filter(id=>S.results[id]).length;
+  const pct = Math.round(100*correct/total);
+  const passed = pct >= PASS;
+  const per = {};
+  ids.forEach(id=>{ const u=byId[id].unit; per[u]=per[u]||{c:0,t:0}; per[u].t++; if(S.results[id]) per[u].c++; });
+  const missed = ids.filter(id=>!S.results[id]);
+  if (!S.recorded){ history.add({at: Date.now(), label: S.label, right: correct, total, pct}); S.recorded = true; }
+  const weak = Object.keys(UNITS).filter(u=>per[u] && per[u].c<per[u].t)
+    .sort((a,b)=>(per[a].c/per[a].t)-(per[b].c/per[b].t));
+  app.innerHTML = `
+    <div class="tag">${esc(S.label)} · results</div>
+    <div class="result-big ${passed?'pass':'fail'}">${pct}%</div>
+    <div class="score" style="margin-top:12px">
+      <div class="s right"><b>${correct}</b><span>Right</span></div>
+      <div class="s wrong"><b>${total-correct}</b><span>Wrong</span></div>
+      <div class="s"><b>${total}</b><span>Questions</span></div>
+      <div class="s pct"><b class="${passed?'ok':'low'}">${pct}%</b><span>Final score</span></div>
+    </div>
+    <p style="font-size:18px;margin:0"><strong>${correct} of ${total}</strong> correct · Pass mark <strong>${PASS}%</strong> · <strong class="${passed?'pass':'fail'}">${passed?'PASSED':'NOT YET PASSED'}</strong></p>
+    <h3 style="margin-top:22px">Score by unit</h3>
+    <div class="units">${Object.keys(UNITS).filter(u=>per[u]).map(u=>{ const r=per[u].c/per[u].t; const col=r>=.5?'var(--good)':'var(--bad)'; return `<div class="urow"><span>${esc(UNITS[u])}</span><b style="text-align:right">${per[u].c}/${per[u].t}</b><div class="ub"><span style="width:${(100*r).toFixed(0)}%;background:${col}"></span></div></div>`; }).join('')}</div>
+    <h3>Topics to revise</h3>
+    ${weak.length? `<ol class="revise">${weak.map(u=>`<li><a href="summary.html#${u}">${esc(UNITS[u])}</a>: ${per[u].t-per[u].c} missed<br><span class="muted" style="font-size:14px">${ids.filter(id=>byId[id].unit===u && !S.results[id]).map(id=>'Q'+(Q.indexOf(byId[id])+1)+' ('+esc(byId[id].src.split(';')[0])+')').join(' · ')}</span></li>`).join('')}</ol>` : `<p>Nothing missed. Excellent work! 🎉</p>`}
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="retryMissed" ${missed.length?'':'disabled'}>Retry the ${missed.length} I missed (shuffled)</button>
+      <button class="btn" id="retryAll">Retry all ${Q.length} (shuffled)</button>
+    </div>
+    <p class="hint">Question numbers (Q1–Q${Q.length}) refer to the quiz's original order.</p>
+    ${historyHtml()}`;
+  document.getElementById('retryAll').onclick=()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if(missed.length) document.getElementById('retryMissed').onclick=()=>startSession(shuffle(missed),'Missed questions (shuffled)');
+  store.set(Object.assign({}, S, {i: S.order.length}));
+}
+
+document.addEventListener('keydown',e=>{
+  if (/^[1-4]$/.test(e.key)){
+    const b = app.querySelectorAll('.opt:not(:disabled)')[+e.key-1]; if (b){ b.click(); e.preventDefault(); }
+  } else if (e.key==='Enter'){
+    const nx=document.getElementById('next'); if(nx){ nx.click(); e.preventDefault(); return; }
+    const sb=document.getElementById('sub'); if(sb && e.target.id==='fillIn'){ sb.click(); e.preventDefault(); }
+  }
+});
+renderStart();
+</script>
+</body>
+</html>

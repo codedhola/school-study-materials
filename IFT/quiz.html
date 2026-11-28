@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFT211 Practice Quiz</title>
+<meta name="description" content="50-question IFT211 Digital Logic Design quiz with instant feedback and explanations from the course textbook.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470; --border:#e2dfd6;
+  --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --good:#16794a; --good-soft:#e2f4ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a5b00; --warn-soft:#fdf1dc;
+  --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+    --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+    --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+  --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+  --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:0 0 6px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:11px 18px;border-radius:999px;font:600 15px var(--font);cursor:pointer;text-decoration:none;min-height:44px}
+.btn.small{padding:6px 12px;font-size:14px;min-height:34px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
+.tag.type{background:var(--surface-2);color:var(--muted)}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.score .s{background:var(--surface-2);border-radius:10px;padding:7px 6px;text-align:center;min-width:0}
+.score .s b{display:block;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.score .s span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.score .s.right b{color:var(--good)} .score .s.wrong b{color:var(--bad)}
+.score .s.pct b.ok{color:var(--good)} .score .s.pct b.low{color:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border)}
+.dot.r{background:var(--good);border-color:var(--good)}
+.dot.w{background:var(--bad);border-color:var(--bad)}
+.dot.cur{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:-10px 0 16px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.hist{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.hist th,.hist td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+.hist th{color:var(--muted);font-weight:600;font-size:13px}
+.histwrap{overflow-x:auto;margin-top:6px}
+.qtext{font-size:18.5px;font-weight:600;line-height:1.45;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:12px;padding:12px 14px;font:16px/1.45 var(--font);cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--surface-2);font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;border:2px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);color:var(--text);font:16px/1.5 var(--font)}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.neutral{background:var(--surface-2)}
+.fb h3{margin:0 0 6px;font-size:17px}
+.fb.good h3{color:var(--good)} .fb.bad h3{color:var(--bad)}
+.fb h4{margin:14px 0 4px;font-size:15px}
+.fb ul{margin:4px 0;padding-left:20px}
+.fb li{margin:4px 0}
+.src{font-size:13.5px;color:var(--muted);margin-top:10px}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text)}
+.extra{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result-big{font-size:46px;font-weight:800;line-height:1;margin:8px 0}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.units{display:grid;gap:8px;margin:12px 0}
+.urow{display:grid;grid-template-columns:1fr 54px;gap:4px 10px;align-items:center;font-size:14.5px}
+.urow .ub{grid-column:1/-1;height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.urow .ub span{display:block;height:100%}
+.revise{margin:8px 0;padding-left:20px}
+.revise li{margin:6px 0}
+.hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+kbd{font:12px var(--font);border:1px solid var(--border);border-radius:5px;padding:0 5px;background:var(--surface-2)}
+@media (max-width:520px){ .card{padding:18px 16px} .qtext{font-size:17.5px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <a class="btn small" href="summary.html">Study notes</a>
+</div></div>
+<div class="wrap"><div class="card" id="app" aria-live="polite"></div></div>
+
+<script>
+/* ===== Question bank: every answer is checked against the IFT211 textbook ===== */
+const UNITS = {
+  m1u1:"M1 U1 · Number Systems",
+  m1u2:"M1 U2 · Boolean Algebra",
+  m1u3:"M1 U3 · Minimisation",
+  m2u1:"M2 U1 · Physical Properties",
+  m2u2:"M2 U2 · Combinational Circuits",
+  m2u3:"M2 U3 · Programmable Logic",
+  m3u1:"M3 U1 · Sequential Basics",
+  m3u2:"M3 U2 · Flip-Flops and Timing",
+  m3u3:"M3 U3 · Sequential Design",
+  m4u1:"M4 U1 · Registers and Counters",
+  m4u2:"M4 U2 · Memory",
+  m4u3:"M4 U3 · Advanced Devices"
+};
+const Q = [
+/* M1 U1 */
+{id:1,unit:"m1u1",type:"mcq",
+ q:"What is 49₁₀ in binary?",
+ options:[
+  {t:"110001",ok:true},
+  {t:"100011",why:"That is the remainders read in the wrong order (top to bottom). Read them in REVERSE."},
+  {t:"110010",why:"110010 = 50."},
+  {t:"101001",why:"101001 = 41."}],
+ explain:"Divide by 2 repeatedly and read the remainders in reverse: “placing the remainders in reverse order, 4910 = 1100012.” Check: 32 + 16 + 1 = 49.",
+ src:"M1 U1, pp. 13–14"},
+{id:2,unit:"m1u1",type:"mcq",
+ q:"What is 156₁₀ in hexadecimal?",
+ options:[
+  {t:"9C",ok:true},
+  {t:"C9",why:"Remainders are read in reverse: the LAST quotient (9) is the most significant digit."},
+  {t:"9B",why:"156 ÷ 16 = 9 remainder 12, and 12 is C, not B."},
+  {t:"156",why:"That is the decimal number unchanged."}],
+ explain:"“156 ÷ 16 = 9 remainder 12 → 12 in hex is C; 9 ÷ 16 = 0 remainder 9. Hence, 156₁₀ becomes 9C16”.",
+ src:"M1 U1, p. 16"},
+{id:3,unit:"m1u1",type:"mcq",
+ q:"Convert 10010110₂ to octal.",
+ options:[
+  {t:"226",ok:true},
+  {t:"96",why:"96 is the HEX value (1001 0110), not octal."},
+  {t:"150",why:"150 is the DECIMAL value."},
+  {t:"462",why:"The groups are read in the wrong order."}],
+ explain:"Pad to 9 bits and group in threes: 010 010 110 = 2 2 6. “Therefore 100101102 = 2268”.",
+ src:"M1 U1, p. 15"},
+{id:4,unit:"m1u1",type:"mcq",
+ q:"What is −5 in 4-bit 2’s complement?",
+ options:[
+  {t:"1011",ok:true},
+  {t:"1101",why:"1101 is −5 in SIGN-MAGNITUDE."},
+  {t:"1010",why:"1010 is −5 in 1’s COMPLEMENT (flip only). 2’s complement also adds 1."},
+  {t:"0101",why:"0101 is +5."}],
+ explain:"“+5 = 0101; Flip bits → 1010; Add 1 → 1010 + 0001 = 1011. So, −5 = 1011 (in 2’s complement)”.",
+ src:"M1 U1, p. 26"},
+{id:5,unit:"m1u1",type:"mcq",
+ q:"What is the range of 4-bit 2’s complement numbers?",
+ options:[
+  {t:"−8 to +7",ok:true},
+  {t:"−7 to +7",why:"That is the range for sign-magnitude and 1’s complement, which waste a code on −0."},
+  {t:"0 to 15",why:"That is the UNSIGNED 4-bit range."},
+  {t:"−16 to +15",why:"That would need 5 bits."}],
+ explain:"“In 4-bit 2’s complement, the range is: From −8 to +7”. There is “Only one zero”.",
+ src:"M1 U1, p. 27"},
+{id:6,unit:"m1u1",type:"mcq",
+ q:"Which signed representation has two zeros, +0 = 0000 and −0 = 1111?",
+ options:[
+  {t:"1’s complement",ok:true},
+  {t:"Sign-magnitude",why:"Sign-magnitude also has two zeros, but they are 0000 and 1000."},
+  {t:"2’s complement",why:"2’s complement has only one zero (0000)."},
+  {t:"BCD",why:"BCD encodes decimal digits. It isn't a signed format."}],
+ explain:"“So yes — 1’s complement has two representations of 0: +0 = 0000; −0 = 1111”.",
+ src:"M1 U1, p. 25"},
+{id:7,unit:"m1u1",type:"mcq",
+ q:"In 1’s complement addition, a carry out of the MSB is added back to the result. What is this called?",
+ options:[
+  {t:"End-around carry",ok:true},
+  {t:"Overflow discard",why:"In 2’s complement the overflow is ignored; in 1’s complement it is ADDED BACK."},
+  {t:"Borrow",why:"A borrow belongs to subtraction."},
+  {t:"Hidden bit",why:"The hidden bit is the implied leading 1 in a floating-point mantissa."}],
+ explain:"“If you add a positive and a negative number, and a carry is produced, you add the carry back to the result (called an end-around carry).”",
+ src:"M1 U1, p. 25"},
+{id:8,unit:"m1u1",type:"mcq",
+ q:"Is 10101010 a valid BCD number?",
+ options:[
+  {t:"No, because each group 1010 equals 10, which is outside the valid BCD range 0000–1001",ok:true},
+  {t:"Yes, any 8 bits are valid BCD",why:"Only 0000–1001 are valid in each 4-bit group."},
+  {t:"Yes, it represents 170",why:"170 is its pure binary value, but BCD encodes each digit separately."},
+  {t:"No, because BCD uses 3 bits per digit",why:"BCD uses 4 bits per digit."}],
+ explain:"“1010 is not valid in BCD… No, 10101010 is not a valid BCD because both digit groups represent 10, which is outside the valid BCD range (0000 to 1001).”",
+ src:"M1 U1, p. 31"},
+{id:9,unit:"m1u1",type:"fill",
+ q:"Fill in the gap: In IEEE 754 single precision, the exponent is stored with a bias of ________.",
+ answers:["127"],
+ explain:"“In single-precision, the exponent is stored using an 8-bit field, and the bias is 127.” For 5.75 = 1.0111 × 2², the stored exponent is 2 + 127 = 129.",
+ src:"M1 U1, pp. 32–33"},
+{id:10,unit:"m1u1",type:"mcq",
+ q:"How many bits does the mantissa (fraction) have in IEEE 754 DOUBLE precision?",
+ options:[
+  {t:"52 bits",ok:true},
+  {t:"23 bits",why:"23 bits is single precision."},
+  {t:"11 bits",why:"11 bits is the double-precision EXPONENT."},
+  {t:"64 bits",why:"64 bits is the total size."}],
+ explain:"Table: Single = 32 bits (1 sign, 8 exponent, 23 mantissa); Double = 64 bits (1 sign, 11 exponent, 52 mantissa).",
+ src:"M1 U1, p. 32"},
+/* M1 U2 */
+{id:11,unit:"m1u2",type:"mcq",
+ q:"Which is one of De Morgan’s theorems?",
+ options:[
+  {t:"(A · B)' = A' + B'",ok:true},
+  {t:"(A · B)' = A' · B'",why:"Breaking the bar changes AND to OR: (AB)' = A' + B'."},
+  {t:"A + A' = 1",why:"That is the complement law."},
+  {t:"A + AB = A",why:"That is the absorption law."}],
+ explain:"“De Morgan's Theorems: (A * B)' = A' + B'; (A + B)' = A' * B'”.",
+ src:"M1 U2, p. 37"},
+{id:12,unit:"m1u2",type:"mcq",
+ q:"Simplify F = A + AB.",
+ options:[
+  {t:"A",ok:true},
+  {t:"AB",why:"A + AB keeps A whenever A = 1, whatever B is."},
+  {t:"A + B",why:"That would be A + A'B."},
+  {t:"1",why:"F is 0 when A = 0."}],
+ explain:"SAQ answer: “F = A + AB = A(1 + B) = A.” This is the absorption law, “A + A·B = A”.",
+ src:"M1 U2, p. 47; M1 U3, p. 50; Answers p. 134"},
+{id:13,unit:"m1u2",type:"mcq",
+ q:"Which gate outputs 1 ONLY when its inputs are DIFFERENT?",
+ options:[
+  {t:"XOR",ok:true},
+  {t:"XNOR",why:"XNOR outputs 1 when the inputs are the SAME."},
+  {t:"OR",why:"OR also outputs 1 when both inputs are 1."},
+  {t:"NAND",why:"NAND outputs 1 unless all inputs are 1."}],
+ explain:"“XOR Gate: Outputs 1 when inputs are different. XNOR Gate: Outputs 1 when inputs are the same.”",
+ src:"M1 U2, p. 38"},
+{id:14,unit:"m1u2",type:"mcq",
+ q:"F(A, B, C) = 1 for minterms 1, 2 and 5. What is the canonical SOP expression?",
+ options:[
+  {t:"A′B′C + A′BC′ + AB′C",ok:true},
+  {t:"(A + B + C′)(A + B′ + C)(A′ + B + C′)",why:"That is a POS (product of maxterms) form."},
+  {t:"A′B′C + A′BC + AB′C",why:"Minterm 2 is 010 = A′BC′, not A′BC (which is minterm 3)."},
+  {t:"AB + C",why:"That isn't canonical: each term must contain every variable."}],
+ explain:"ITA: “Minterm 1: A′B′C; Minterm 2: A′BC′; Minterm 5: AB′C. So, F(A,B,C)=A′B′C+A′BC′+AB′C.”",
+ src:"M1 U2, p. 42"},
+{id:15,unit:"m1u2",type:"mcq",
+ q:"The canonical POS form is the AND of the maxterms for which the function output is:",
+ options:[
+  {t:"0",ok:true},
+  {t:"1",why:"Output 1 is used for canonical SOP (sum of minterms)."},
+  {t:"Don’t-care",why:"Don’t-cares are optional in simplification. They don't define the canonical form."},
+  {t:"Either 0 or 1",why:"Only the 0 rows are used."}],
+ explain:"“Product of Maxterms (Canonical POS Form): This is the AND of maxterms for which the function output is 0.”",
+ src:"M1 U2, p. 41"},
+{id:16,unit:"m1u2",type:"mcq",
+ q:"Implementing F = A′B + AB′ with basic gates needs which set of gates?",
+ options:[
+  {t:"2 NOT, 2 AND and 1 OR",ok:true},
+  {t:"1 NOT, 2 OR and 1 AND",why:"That is the circuit for F = (A + B)(C + D′)."},
+  {t:"1 AND, 1 NOT and 1 OR",why:"That is the circuit for F = (AB)′ + C."},
+  {t:"1 NOT and 1 OR",why:"That is the circuit for F = A + B′."}],
+ explain:"“Logic Gates Required: 2 NOT gates (for A' and B'); 2 AND gates (for A'B and AB'); 1 OR gate”. “This is a classic Exclusive-OR (XOR) structure!”",
+ src:"M1 U2, p. 44"},
+{id:17,unit:"m1u2",type:"fill",
+ q:"Fill in the gap: A 3-input logic gate has ________ possible input combinations.",
+ answers:["8","eight"],
+ explain:"ITA: “There are 23 = 8 input combinations.” In general, n inputs give 2ⁿ combinations.",
+ src:"M1 U2, p. 39"},
+/* M1 U3 */
+{id:18,unit:"m1u3",type:"mcq",
+ q:"Which is NOT a rule for grouping 1s in a Karnaugh map?",
+ options:[
+  {t:"Groups may contain any number of 1s, such as 3 or 5",ok:true},
+  {t:"Groups must be rectangular",why:"This IS a rule."},
+  {t:"Each group must be as large as possible",why:"This IS a rule."},
+  {t:"Overlapping groups are allowed",why:"This IS allowed if it helps simplify."}],
+ explain:"“Adjacent 1s… are grouped in powers of 2 (1, 2, 4, 8...).” The rules: groups rectangular, all 1s covered, as large as possible, overlaps allowed. Groups can wrap around the edges.",
+ src:"M1 U3, p. 51"},
+{id:19,unit:"m1u3",type:"mcq",
+ q:"Simplify F = AB + AB′.",
+ options:[
+  {t:"A",ok:true},
+  {t:"B",why:"B cancels out: B + B′ = 1."},
+  {t:"AB",why:"AB′ is also included, so the result doesn't depend on B."},
+  {t:"A + B",why:"F = 0 when A = 0, whatever B is."}],
+ explain:"“We can factor out A: F=A(B+B′) = A(1)= A. The simplified function is just F = A.”",
+ src:"M1 U3, p. 51"},
+{id:20,unit:"m1u3",type:"mcq",
+ q:"What grid size is a 3-variable K-map?",
+ options:[
+  {t:"2 × 4",ok:true},
+  {t:"2 × 2",why:"2 × 2 is for 2 variables."},
+  {t:"4 × 4",why:"4 × 4 is for 4 variables."},
+  {t:"3 × 3",why:"K-map sizes are powers of 2."}],
+ explain:"“2-variable K-map: 2x2 grid; 3-variable K-map: 2x4 grid; 4-variable K-map: 4x4 grid; 5-variable K-map: two 4x4 grids”.",
+ src:"M1 U3, p. 51"},
+{id:21,unit:"m1u3",type:"mcq",
+ q:"In the Quine-McCluskey method, how are minterms first grouped?",
+ options:[
+  {t:"By the number of 1s in their binary representation",ok:true},
+  {t:"By their decimal value",why:"Minterms are grouped by their count of 1s."},
+  {t:"By K-map adjacency",why:"Q-M is a tabular method, not a map."},
+  {t:"By whether they are don’t-cares",why:"Not the grouping rule."}],
+ explain:"The first steps are to list all minterms in binary and “Group minterms by the number of 1s in their binary representations”. Then “Pair and combine minterms that differ in only one bit, replacing the differing bit with a dash (–).”",
+ src:"M1 U3, p. 53"},
+{id:22,unit:"m1u3",type:"mcq",
+ q:"An Essential Prime Implicant is a prime implicant that:",
+ options:[
+  {t:"Covers at least one minterm not covered by any other implicant",ok:true},
+  {t:"Covers every minterm of the function",why:"Not the definition."},
+  {t:"Contains only don’t-care terms",why:"Not the definition."},
+  {t:"Has the most variables",why:"Prime implicants are as large (few variables) as possible."}],
+ explain:"ITA: an EPI “is a prime implicant that covers at least one minterm not covered by any other implicant.”",
+ src:"M1 U3, p. 55"},
+{id:23,unit:"m1u3",type:"fill",
+ q:"Fill in the gap: Input combinations that never occur and can be treated as 0 or 1 to make bigger K-map groups are called ________ conditions.",
+ answers:["don't-care","don't care","dont care","dontcare","don't-cares","don't cares"],
+ explain:"“Don’t-Care Conditions: In some cases, certain input combinations are never expected or don’t affect the output. These are marked as 'X' in the K-map and can be used flexibly during grouping”.",
+ src:"M1 U3, pp. 52, 54"},
+/* M2 U1 */
+{id:24,unit:"m2u1",type:"mcq",
+ q:"A gate’s output can supply 8 mA and each gate input needs 1 mA. What is its fan-out?",
+ options:[
+  {t:"8",ok:true},
+  {t:"1",why:"Fan-out = output current ÷ input current = 8 ÷ 1."},
+  {t:"9",why:"Divide, don't add."},
+  {t:"0.125",why:"That is input ÷ output, which is the wrong way round."}],
+ explain:"“Fan-out = Output Current Capability / Input Current Requirement. Example: If an output can supply 8 mA and each input needs 1 mA, the fan-out is 8.”",
+ src:"M2 U1, pp. 59–60"},
+{id:25,unit:"m2u1",type:"mcq",
+ q:"Tri-state logic adds which third output state?",
+ options:[
+  {t:"High-impedance (Hi-Z)",ok:true},
+  {t:"Medium voltage",why:"There is no “medium” logic level."},
+  {t:"Don’t-care (X)",why:"X is used in K-maps and truth tables, not as an output state."},
+  {t:"Inverted",why:"Inversion is done by a NOT gate."}],
+ explain:"“Tri-state logic introduces a third output state: high-impedance (Hi-Z), in addition to logical HIGH and LOW.” It allows multiple devices to share a common bus.",
+ src:"M2 U1, pp. 60–61"},
+{id:26,unit:"m2u1",type:"mcq",
+ q:"What does tpdHL mean?",
+ options:[
+  {t:"High-to-low propagation delay",ok:true},
+  {t:"Low-to-high propagation delay",why:"That is tpdLH."},
+  {t:"Hold time",why:"Hold time is a flip-flop timing parameter."},
+  {t:"High-level fan-out",why:"Not a textbook term."}],
+ explain:"“Types: tpdHL: High-to-low propagation delay; tpdLH: Low-to-high propagation delay”. Delay is measured in nanoseconds.",
+ src:"M2 U1, p. 60"},
+{id:27,unit:"m2u1",type:"fill",
+ q:"Fill in the gap: ________ refers to the number of inputs a logic gate can accept.",
+ answers:["fan-in","fan in","fanin"],
+ explain:"“Fan-in refers to the number of inputs a logic gate can accept. For instance, a 3-input AND gate has a fan-in of 3.”",
+ src:"M2 U1, p. 59"},
+/* M2 U2 */
+{id:28,unit:"m2u2",type:"mcq",
+ q:"How many select lines does a 4-to-1 multiplexer need?",
+ options:[
+  {t:"2",ok:true},
+  {t:"4",why:"4 is the number of DATA inputs."},
+  {t:"1",why:"One select line handles only 2 inputs."},
+  {t:"3",why:"3 select lines handle 8 inputs."}],
+ explain:"MUX structure: “2ⁿ inputs, 1 output, and n select lines.” “A 4-to-1 multiplexer has 4 input lines (I0 to I3), 2 select lines (S0, S1), and 1 output”.",
+ src:"M2 U2, p. 68"},
+{id:29,unit:"m2u2",type:"mcq",
+ q:"In a 4-to-1 MUX, which input reaches the output when S1 = 1 and S0 = 0?",
+ options:[
+  {t:"I2",ok:true},
+  {t:"I1",why:"I1 is selected by S1S0 = 01."},
+  {t:"I3",why:"I3 is selected by S1S0 = 11."},
+  {t:"I0",why:"I0 is selected by S1S0 = 00."}],
+ explain:"4-to-1 MUX truth table: 00 → I0; 01 → I1; 10 → I2; 11 → I3.",
+ src:"M2 U2, p. 68"},
+{id:30,unit:"m2u2",type:"mcq",
+ q:"Which device converts n input lines into a maximum of 2ⁿ unique outputs, activating only one at a time?",
+ options:[
+  {t:"Decoder",ok:true},
+  {t:"Encoder",why:"An encoder does the reverse: many inputs → binary code."},
+  {t:"Multiplexer",why:"A MUX selects one of many inputs for a single output."},
+  {t:"Comparator",why:"A comparator compares binary values."}],
+ explain:"“A decoder translates binary information from n input lines to a maximum of 2ⁿ unique output lines. Only one output is activated at a time.”",
+ src:"M2 U2, p. 69"},
+{id:31,unit:"m2u2",type:"mcq",
+ q:"In a half adder, what are Sum and Carry when A = 1 and B = 1?",
+ options:[
+  {t:"Sum = 0, Carry = 1",ok:true},
+  {t:"Sum = 1, Carry = 1",why:"1 + 1 = 10₂, so the sum bit is 0."},
+  {t:"Sum = 1, Carry = 0",why:"That is the result when exactly one input is 1."},
+  {t:"Sum = 0, Carry = 0",why:"That is the result for 0 + 0."}],
+ explain:"Half adder truth table: 0 0 → 0 0; 0 1 → 1 0; 1 0 → 1 0; 1 1 → Sum 0, Carry 1.",
+ src:"M2 U2, p. 70"},
+{id:32,unit:"m2u2",type:"mcq",
+ q:"Which is a feature of combinational circuits?",
+ options:[
+  {t:"No feedback between input and output, and no ability to store state",ok:true},
+  {t:"Output depends on past states",why:"That describes SEQUENTIAL circuits."},
+  {t:"Needs a clock signal",why:"Combinational circuits are time-independent."},
+  {t:"Built from flip-flops",why:"Their building blocks are logic gates."}],
+ explain:"Features: “Its output depends only upon the present input.” “There is no feedback between input and output.” “It is time independent.” “Combinational circuits don’t have the capability to store any state”.",
+ src:"M2 U2, p. 66"},
+/* M2 U3 */
+{id:33,unit:"m2u3",type:"mcq",
+ q:"Which RAM type uses capacitors and needs periodic refreshing?",
+ options:[
+  {t:"DRAM",ok:true},
+  {t:"SRAM",why:"SRAM uses flip-flops and needs no refresh."},
+  {t:"EEPROM",why:"EEPROM is a non-volatile ROM type."},
+  {t:"Masked ROM",why:"Masked ROM is programmed at manufacture."}],
+ explain:"“Dynamic RAM (DRAM): Slower, uses capacitors, requires refreshing, used in main memory.” SRAM is “Fast, uses flip-flops, used in CPU cache.”",
+ src:"M2 U3, p. 74; M4 U2, p. 120"},
+{id:34,unit:"m2u3",type:"mcq",
+ q:"According to p. 74, what is the structure of a PLA?",
+ options:[
+  {t:"A programmable AND array followed by a programmable OR array",ok:true},
+  {t:"A fixed AND array followed by a programmable OR array",why:"That isn't how the textbook describes a PLA on pp. 74 or 126."},
+  {t:"An array of configurable logic blocks and interconnects",why:"That describes an FPGA."},
+  {t:"Fixed memory cells holding a truth table",why:"That is closer to a ROM."}],
+ explain:"“Consists of a programmable AND array followed by a programmable OR array.” The same description appears on p. 126. (The PAL/PLA table on pp. 76–77 contradicts this; see the notes.)",
+ src:"M2 U3, p. 74; M4 U3, p. 126"},
+{id:35,unit:"m2u3",type:"mcq",
+ q:"Why are FPGAs preferred for prototyping?",
+ options:[
+  {t:"They are reprogrammable and support parallel processing",ok:true},
+  {t:"They are faster than dedicated ASICs",why:"PLDs have “Limited speed compared to dedicated ASICs”."},
+  {t:"They are non-volatile ROMs",why:"FPGAs aren't ROMs."},
+  {t:"They cannot be changed after programming",why:"The opposite: they are reprogrammable."}],
+ explain:"ITA: “Because FPGAs are reprogrammable and support parallel processing, making them ideal for iterative development and hardware simulation.”",
+ src:"M2 U3, pp. 78–79"},
+/* M3 U1 */
+{id:36,unit:"m3u1",type:"mcq",
+ q:"What is the key difference between a latch and a flip-flop?",
+ options:[
+  {t:"Latches are level-triggered; flip-flops are edge-triggered",ok:true},
+  {t:"Latches are edge-triggered; flip-flops are level-triggered",why:"Reversed."},
+  {t:"Latches store 2 bits; flip-flops store 1 bit",why:"Both store 1 bit."},
+  {t:"Only latches need a clock",why:"Flip-flops capture data on clock transitions."}],
+ explain:"SAQ answer: “Latches are level-triggered; flip-flops are edge-triggered.” Flip-flops capture data “only on clock transitions (rising or falling edge).”",
+ src:"M3 U1, p. 86; Answers p. 138"},
+{id:37,unit:"m3u1",type:"mcq",
+ q:"Which is the characteristic equation of the T flip-flop?",
+ options:[
+  {t:"Q(N+1) = Q(N) XOR T",ok:true},
+  {t:"Q(N+1) = JQ′(N) + K′Q(N)",why:"That is the JK flip-flop."},
+  {t:"Q(N+1) = Q(N)R′ + SR′",why:"That is the SR flip-flop."},
+  {t:"Q(N+1) = T′",why:"The T flip-flop holds when T = 0."}],
+ explain:"“Characteristics Equation for T Flip Flop: QN+1 = Q'NT + QNT' = QN XOR T”.",
+ src:"M3 U1, p. 93"},
+{id:38,unit:"m3u1",type:"mcq",
+ q:"What happens in a JK flip-flop when J = K = 1 stays high for too long?",
+ options:[
+  {t:"The output keeps toggling: the race-around condition",ok:true},
+  {t:"The output is reset to 0",why:"Reset is J = 0, K = 1."},
+  {t:"It enters an invalid state like the SR flip-flop",why:"JK has no invalid state. J = K = 1 toggles."},
+  {t:"The output holds its value",why:"Hold is J = K = 0."}],
+ explain:"“When the J and K both are set to 1, the input remains high for a longer duration of time, and then the output keeps on toggling… This change in output leads to race around condition.”",
+ src:"M3 U1, p. 91"},
+{id:39,unit:"m3u1",type:"mcq",
+ q:"From the excitation table, which inputs take a JK flip-flop from Q = 0 to Q = 1?",
+ options:[
+  {t:"J = 1, K = X",ok:true},
+  {t:"J = 0, K = X",why:"That keeps Q at 0 (0 → 0)."},
+  {t:"J = X, K = 1",why:"That takes Q from 1 to 0."},
+  {t:"J = X, K = 0",why:"That keeps Q at 1 (1 → 1)."}],
+ explain:"Excitation table, 0 → 1 row: S = 1, R = 0; J = 1, K = X; D = 1; T = 1.",
+ src:"M3 U1, p. 93 (figure)"},
+{id:40,unit:"m3u1",type:"fill",
+ q:"Fill in the gap: Because its two outputs are opposite and it has two stable states, a flip-flop is also known as a bistable ________.",
+ answers:["multivibrator","multi-vibrator","multi vibrator"],
+ explain:"“The digital circuit is a flip-flop which has two outputs and are of opposite states. It is also known as a Bistable Multivibrator.”",
+ src:"M3 U1, p. 87"},
+/* M3 U2 */
+{id:41,unit:"m3u2",type:"mcq",
+ q:"The minimum time AFTER the clock edge that the data input must remain stable is the:",
+ options:[
+  {t:"Hold time",ok:true},
+  {t:"Setup time",why:"Setup time is BEFORE the clock edge."},
+  {t:"Propagation delay",why:"That is the time for the output to change after the edge."},
+  {t:"Clock skew",why:"That is the difference in clock arrival times."}],
+ explain:"“Hold Time (Thold): Minimum time after the clock edge that the data input must remain stable.” Setup time is the minimum time BEFORE the edge.",
+ src:"M3 U2, p. 102"},
+{id:42,unit:"m3u2",type:"mcq",
+ q:"What is metastability, and how is it reduced?",
+ options:[
+  {t:"An uncertain output caused by setup or hold violations, reduced with synchronizer flip-flops",ok:true},
+  {t:"Mechanical switch bounce, removed with resistors",why:"Bounce is handled by debounce circuits. It isn't metastability."},
+  {t:"A permanent fault, fixed by replacing the chip",why:"Not the textbook meaning."},
+  {t:"Clock skew, fixed by removing the clock",why:"Skew can contribute to violations, but metastability is the uncertain output state."}],
+ explain:"“Metastability: Occurs when setup or hold time is violated, causing uncertain output. Designers use synchronizers to reduce the risk.”",
+ src:"M3 U2, pp. 103–104"},
+{id:43,unit:"m3u2",type:"mcq",
+ q:"Which flip-flop is used to divide a clock frequency by two?",
+ options:[
+  {t:"T flip-flop",ok:true},
+  {t:"SR flip-flop",why:"SR has an invalid state and isn't the textbook’s frequency divider."},
+  {t:"D latch",why:"A latch is level-sensitive."},
+  {t:"Buffer",why:"A buffer isn't a flip-flop."}],
+ explain:"“Frequency Division: T flip-flops divide clock frequency by two; used in counters.”",
+ src:"M3 U2, p. 103"},
+/* M3 U3 */
+{id:44,unit:"m3u3",type:"mcq",
+ q:"In which state machine does the output depend ONLY on the current state?",
+ options:[
+  {t:"Moore machine",ok:true},
+  {t:"Mealy machine",why:"A Mealy machine's output depends on the current state AND the current input."},
+  {t:"Ring counter",why:"A ring counter is a counter, not a machine type."},
+  {t:"Combinational circuit",why:"That has no state at all."}],
+ explain:"“Moore Machine: Output depends only on the current state. Mealy Machine: Output depends on the current state and current input.”",
+ src:"M3 U3, p. 107"},
+{id:45,unit:"m3u3",type:"mcq",
+ q:"Which counter has all its flip-flops triggered by a common clock, making it faster and more reliable?",
+ options:[
+  {t:"Synchronous counter",ok:true},
+  {t:"Asynchronous (ripple) counter",why:"In a ripple counter flip-flops trigger one another in turn. It is slower and prone to timing errors."},
+  {t:"Johnson counter",why:"A Johnson counter is defined by its inverted feedback."},
+  {t:"Sequence detector",why:"Not a counter."}],
+ explain:"“Synchronous Counters: All flip-flops are triggered by a common clock. Faster and more reliable.”",
+ src:"M3 U3, pp. 108–109; M4 U1, p. 115"},
+{id:46,unit:"m3u3",type:"fill",
+ q:"Fill in the gap: State ________ eliminates redundant states by merging equivalent states, reducing the flip-flops and gates needed.",
+ answers:["reduction"],
+ explain:"“State Reduction: Eliminates redundant states to simplify the design. Equivalent states can be merged without affecting behavior.” ITA: “It minimises the number of flip-flops and logic gates needed”.",
+ src:"M3 U3, pp. 108, 110"},
+/* M4 U1 */
+{id:47,unit:"m4u1",type:"mcq",
+ q:"A shift register takes data in one bit at a time but outputs all bits at once. Which type is it?",
+ options:[
+  {t:"SIPO (Serial-In Parallel-Out)",ok:true},
+  {t:"PISO",why:"PISO is parallel in, serial out: the reverse."},
+  {t:"SISO",why:"SISO has a serial output."},
+  {t:"PIPO",why:"PIPO has a parallel input."}],
+ explain:"“Serial-In Parallel-Out (SIPO): Input is serial, but output is all bits simultaneously.”",
+ src:"M4 U1, p. 114"},
+{id:48,unit:"m4u1",type:"mcq",
+ q:"How does a Johnson counter differ from a ring counter?",
+ options:[
+  {t:"It feeds the INVERTED output of the last flip-flop back to the first, giving twice as many states with the same flip-flops",ok:true},
+  {t:"It has no feedback at all",why:"Both are circular, with feedback."},
+  {t:"It uses only one flip-flop",why:"Not stated."},
+  {t:"It counts in decimal (Mod-10)",why:"That is a modulo-n (decade) counter."}],
+ explain:"ITA: “A Johnson counter feeds the inverted output of the last flip-flop into the first, allowing twice as many states with the same number of flip-flops.”",
+ src:"M4 U1, pp. 116–117"},
+/* M4 U2 */
+{id:49,unit:"m4u2",type:"mcq",
+ q:"What is the major drawback of PARTIAL address decoding?",
+ options:[
+  {t:"It can cause address overlap and conflicts between memory regions",ok:true},
+  {t:"It uses every address line",why:"That is FULL decoding."},
+  {t:"It needs refreshing",why:"Refreshing is a DRAM property."},
+  {t:"It erases ROM with UV light",why:"That is EPROM erasure."}],
+ explain:"“Partial Decoding: Uses only a subset of address lines and may cause address overlap”. ITA: “Partial decoding can lead to address overlap, which causes conflicts between memory regions”.",
+ src:"M4 U2, pp. 121, 123"},
+/* M4 U3 */
+{id:50,unit:"m4u3",type:"mcq",
+ q:"In the FPGA design flow, what does SYNTHESIS do?",
+ options:[
+  {t:"Converts HDL code into a netlist (gate-level representation)",ok:true},
+  {t:"Uploads the bitstream into the device",why:"That is the Configuration step."},
+  {t:"Performs mapping, placement and routing",why:"That is Implementation."},
+  {t:"Produces the binary programming file",why:"That is Bitstream Generation."}],
+ explain:"Design flow: Design Entry → “Synthesis: Converts HDL code into a netlist” → Implementation (mapping, placement, routing) → Bitstream Generation → Configuration.",
+ src:"M4 U3, pp. 128, 130"}
+];
+
+/* ===== Quiz engine ===== */
+const PASS = 50; // pass mark in %
+const KEY = 'ift211-quiz-v1';
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} },
+  clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+};
+const HKEY = 'ift211-quiz-history';
+const history = {
+  get(){ try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } },
+  add(r){ try{ const h=history.get(); h.unshift(r); localStorage.setItem(HKEY, JSON.stringify(h.slice(0,10))); }catch(e){} }
+};
+function historyHtml(){
+  const h = history.get(); if(!h.length) return '';
+  const best = h.filter(r=>r.total===Q.length).reduce((m,r)=>Math.max(m,r.pct), -1);
+  return `<h3 style="margin:22px 0 4px">Your attempts</h3>
+    ${best>=0?`<p class="muted" style="margin:0">Best full-quiz score: <strong>${best}%</strong></p>`:''}
+    <div class="histwrap"><table class="hist"><tr><th>When</th><th>Questions</th><th>Right</th><th>Wrong</th><th>Score</th></tr>
+    ${h.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(r.label.replace(' (shuffled)',''))}</td><td style="color:var(--good)">${r.right}</td><td style="color:var(--bad)">${r.total-r.right}</td><td><strong class="${r.pct>=PASS?'pass':'fail'}">${r.pct}%</strong></td></tr>`).join('')}
+    </table></div>`;
+}
+const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
+const app = document.getElementById('app');
+let S = null; // session: {order:[ids], i, results:{id:bool}, label, optOrder:{id:[idx]}}
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){
+  return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/[’'`"“”.,!?;:()\-_/]/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/^(the|a|an)\s+/,'');
+}
+// Edit distance where swapping two neighbouring letters counts as one typo
+function dist(a,b){
+  const m=a.length,n=b.length, d=[];
+  for(let i=0;i<=m;i++){ d[i]=[i]; } for(let j=0;j<=n;j++){ d[0][j]=j; }
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+    const c = a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function tolFor(len){ return len<=3 ? 0 : len<=7 ? 1 : len<=12 ? 2 : Math.ceil(len*0.15); }
+function fillCorrect(input, answers, rejects){
+  const x = norm(input); if(!x) return false;
+  const words = x.split(' ');
+  // words that are a small edit away but mean something different (e.g. "certainty" vs "uncertainty")
+  if ((rejects||[]).some(r=>{ const rr=norm(r); return x===rr || words.includes(rr); })) return false;
+  return answers.some(a=>{
+    const y = norm(a);
+    if (x===y) return true;
+    if (dist(x,y) <= tolFor(y.length)) return true;
+    // accept the answer inside a short phrase, e.g. "it is adopted"
+    if (words.length <= y.split(' ').length + 3){
+      const re = new RegExp('(^| )'+y.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
+      if (re.test(x)) return true;
+      if (y.indexOf(' ')<0) return words.some(w=> w.length>3 && dist(w,y) <= tolFor(y.length));
+    }
+    return false;
+  });
+}
+function save(){ if(S) store.set(S); }
+
+function startSession(ids, label){
+  S = {order: ids, i: 0, results: {}, label, optOrder: {}};
+  ids.forEach(id=>{ const q=byId[id]; if(q.type==='mcq') S.optOrder[id]=shuffle(q.options.map((_,k)=>k)); });
+  save(); renderQuestion();
+}
+
+function renderStart(){
+  const saved = store.get();
+  const canResume = saved && saved.order && saved.i < saved.order.length;
+  const counts = {mcq:0,fill:0}; Q.forEach(q=>counts[q.type]++);
+  app.innerHTML = `
+    <div class="tag">IFT211 · Digital Logic Design</div>
+    <h1 style="margin-top:10px">Practice quiz</h1>
+    <p class="muted">${Q.length} questions covering all 12 units of the textbook, one at a time with instant feedback.</p>
+    <div class="stats">
+      <div class="stat"><b>${counts.mcq}</b><span>Multiple choice</span></div>
+      <div class="stat"><b>${counts.fill}</b><span>Fill in the gap</span></div>
+    </div>
+    <ul>
+      <li><strong>Pass mark: ${PASS}%</strong> (${Math.ceil(Q.length*PASS/100)} of ${Q.length}).</li>
+      <li>Fill-in-the-gap answers accept small spelling, capital-letter and wording differences.</li>
+      <li>Many questions are scenarios that test how you apply the ideas. Every multiple-choice answer explains why each wrong option is wrong.</li>
+      <li>Every answer shows the textbook page it came from.</li>
+    </ul>
+    <div class="row" style="margin-top:16px">
+      ${canResume ? `<button class="btn primary" id="resume">Resume (question ${saved.i+1} of ${saved.order.length})</button><button class="btn" id="start">Start over</button>` : `<button class="btn primary" id="start">Start quiz</button>`}
+      <button class="btn" id="startShuf">Start shuffled</button>
+    </div>
+    <p class="hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> choose an option, <kbd>Enter</kbd> submits or goes to the next question.</p>
+    ${historyHtml()}`;
+  document.getElementById('start').onclick = ()=>startSession(Q.map(q=>q.id),'All questions');
+  document.getElementById('startShuf').onclick = ()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if (canResume) document.getElementById('resume').onclick = ()=>{ S = saved; renderQuestion(); };
+}
+
+function tally(){
+  const answered = S.order.filter(id=>id in S.results);
+  const right = answered.filter(id=>S.results[id]).length;
+  return {answered: answered.length, right, wrong: answered.length-right, left: S.order.length-answered.length,
+          pct: answered.length ? Math.round(100*right/answered.length) : null};
+}
+function scoreHtml(){
+  const t = tally();
+  const pctTxt = t.pct===null ? '–' : t.pct+'%';
+  const cls = t.pct===null ? '' : (t.pct>=PASS ? 'ok' : 'low');
+  const dots = S.order.map((id,k)=>{
+    const st = id in S.results ? (S.results[id] ? 'r' : 'w') : '';
+    return `<span class="dot ${st} ${k===S.i?'cur':''}" title="Question ${k+1}${st==='r'?': right':st==='w'?': wrong':''}"></span>`;
+  }).join('');
+  return `<div class="score" aria-label="Your score so far">
+      <div class="s right"><b>${t.right}</b><span>Right</span></div>
+      <div class="s wrong"><b>${t.wrong}</b><span>Wrong</span></div>
+      <div class="s"><b>${t.left}</b><span>To go</span></div>
+      <div class="s pct"><b class="${cls}">${pctTxt}</b><span>Score so far</span></div>
+    </div>
+    <div class="dots" aria-hidden="true">${dots}</div>
+    <div class="legend"><span><i style="background:var(--good)"></i>Right</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i style="background:var(--surface-2);border:1px solid var(--border)"></i>Not answered</span><span>Pass mark ${PASS}%</span></div>`;
+}
+function updateScore(){ const el=document.getElementById('score'); if(el) el.innerHTML = scoreHtml(); }
+
+function header(q){
+  const n = S.i+1, total = S.order.length;
+  const typeName = {mcq:'Multiple choice',fill:'Fill in the gap'}[q.type];
+  return `<div class="qhead"><span>Question ${n} of ${total}</span><span class="tag type">${typeName}</span></div>
+    <div id="score">${scoreHtml()}</div>
+    <div class="tag">${esc(UNITS[q.unit])}</div>
+    <div class="qtext">${esc(q.q)}</div>`;
+}
+
+function renderQuestion(){
+  if (S.i >= S.order.length) return renderResults();
+  const q = byId[S.order[S.i]];
+  if (q.type==='mcq'){
+    const order = S.optOrder[q.id] || q.options.map((_,k)=>k);
+    app.innerHTML = header(q) + `<div class="opts">${order.map((k,pos)=>`<button class="opt" data-k="${k}"><span class="k">${String.fromCharCode(65+pos)}</span><span>${esc(q.options[k].t)}</span></button>`).join('')}</div><div id="fb"></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMcq(q, +b.dataset.k));
+  } else {
+    app.innerHTML = header(q) + `<input type="text" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">
+      <div class="actions"><button class="btn primary" id="sub">Check answer</button></div><div id="fb"></div>`;
+    const inp=document.getElementById('fillIn'); inp.focus({preventScroll:true});
+    document.getElementById('sub').onclick=()=>answerFill(q, inp.value);
+  }
+  app.scrollIntoView({block:'start'});
+  scrollTo({top:0});
+}
+
+function nextBtn(){
+  const last = S.i === S.order.length-1;
+  return `<div class="actions"><button class="btn primary" id="next">${last?'See my results':'Next question →'}</button></div>`;
+}
+function bindNext(){ const b=document.getElementById('next'); b.onclick=()=>{ S.i++; save(); renderQuestion(); }; b.focus({preventScroll:true}); }
+function srcLine(q){ return `<div class="src">📍 Source: ${esc(q.src)} (IFT211 textbook page numbers)</div>`; }
+
+function answerMcq(q, k){
+  const correctK = q.options.findIndex(o=>o.ok);
+  const right = k===correctK;
+  S.results[q.id] = right; save(); updateScore();
+  app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===correctK) b.classList.add('correct'); else if(bk===k) b.classList.add('wrong'); });
+  const wrongs = (S.optOrder[q.id]||q.options.map((_,i)=>i)).filter(i=>i!==correctK);
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    ${right?'':`<p>You chose “${esc(q.options[k].t.replace(/\.$/,''))}”. The correct answer is <strong>“${esc(q.options[correctK].t.replace(/\.$/,''))}”</strong>.</p>`}
+    <h4>Why this is correct</h4><p>${esc(q.explain)}</p>
+    <h4>Why the other options are wrong</h4>
+    <ul>${wrongs.map(i=>`<li><strong>${esc(q.options[i].t)}</strong>: ${esc(q.options[i].why)}</li>`).join('')}</ul>
+    ${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function answerFill(q, val){
+  if(!val.trim()){ document.getElementById('fillIn').focus(); return; }
+  const right = fillCorrect(val, q.answers, q.rejects);
+  S.results[q.id] = right; save(); updateScore();
+  const inp=document.getElementById('fillIn'); inp.disabled=true; inp.style.borderColor = right?'var(--good)':'var(--bad)';
+  document.getElementById('sub').remove();
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    <p>${right?'You wrote':'You wrote'} “${esc(val)}”. ${right && norm(val)!==norm(q.answers[0]) ? 'Accepted. ' : ''}The textbook answer is <strong>“${esc(q.answers[0])}”</strong>.</p>
+    <h4>Why</h4><p>${esc(q.explain)}</p>${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function renderResults(){
+  const ids = S.order, total = ids.length;
+  const correct = ids.filter(id=>S.results[id]).length;
+  const pct = Math.round(100*correct/total);
+  const passed = pct >= PASS;
+  const per = {};
+  ids.forEach(id=>{ const u=byId[id].unit; per[u]=per[u]||{c:0,t:0}; per[u].t++; if(S.results[id]) per[u].c++; });
+  const missed = ids.filter(id=>!S.results[id]);
+  if (!S.recorded){ history.add({at: Date.now(), label: S.label, right: correct, total, pct}); S.recorded = true; }
+  const weak = Object.keys(UNITS).filter(u=>per[u] && per[u].c<per[u].t)
+    .sort((a,b)=>(per[a].c/per[a].t)-(per[b].c/per[b].t));
+  app.innerHTML = `
+    <div class="tag">${esc(S.label)} · results</div>
+    <div class="result-big ${passed?'pass':'fail'}">${pct}%</div>
+    <div class="score" style="margin-top:12px">
+      <div class="s right"><b>${correct}</b><span>Right</span></div>
+      <div class="s wrong"><b>${total-correct}</b><span>Wrong</span></div>
+      <div class="s"><b>${total}</b><span>Questions</span></div>
+      <div class="s pct"><b class="${passed?'ok':'low'}">${pct}%</b><span>Final score</span></div>
+    </div>
+    <p style="font-size:18px;margin:0"><strong>${correct} of ${total}</strong> correct · Pass mark <strong>${PASS}%</strong> · <strong class="${passed?'pass':'fail'}">${passed?'PASSED':'NOT YET PASSED'}</strong></p>
+    <h3 style="margin-top:22px">Score by unit</h3>
+    <div class="units">${Object.keys(UNITS).filter(u=>per[u]).map(u=>{ const r=per[u].c/per[u].t; const col=r>=.5?'var(--good)':'var(--bad)'; return `<div class="urow"><span>${esc(UNITS[u])}</span><b style="text-align:right">${per[u].c}/${per[u].t}</b><div class="ub"><span style="width:${(100*r).toFixed(0)}%;background:${col}"></span></div></div>`; }).join('')}</div>
+    <h3>Topics to revise</h3>
+    ${weak.length? `<ol class="revise">${weak.map(u=>`<li><a href="summary.html#${u}">${esc(UNITS[u])}</a>: ${per[u].t-per[u].c} missed<br><span class="muted" style="font-size:14px">${ids.filter(id=>byId[id].unit===u && !S.results[id]).map(id=>'Q'+(Q.indexOf(byId[id])+1)+' ('+esc(byId[id].src.split(';')[0])+')').join(' · ')}</span></li>`).join('')}</ol>` : `<p>Nothing missed. Excellent work! 🎉</p>`}
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="retryMissed" ${missed.length?'':'disabled'}>Retry the ${missed.length} I missed (shuffled)</button>
+      <button class="btn" id="retryAll">Retry all ${Q.length} (shuffled)</button>
+    </div>
+    <p class="hint">Question numbers (Q1–Q${Q.length}) refer to the quiz's original order.</p>
+    ${historyHtml()}`;
+  document.getElementById('retryAll').onclick=()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if(missed.length) document.getElementById('retryMissed').onclick=()=>startSession(shuffle(missed),'Missed questions (shuffled)');
+  store.set(Object.assign({}, S, {i: S.order.length}));
+}
+
+document.addEventListener('keydown',e=>{
+  if (/^[1-4]$/.test(e.key)){
+    const b = app.querySelectorAll('.opt:not(:disabled)')[+e.key-1]; if (b){ b.click(); e.preventDefault(); }
+  } else if (e.key==='Enter'){
+    const nx=document.getElementById('next'); if(nx){ nx.click(); e.preventDefault(); return; }
+    const sb=document.getElementById('sub'); if(sb && e.target.id==='fillIn'){ sb.click(); e.preventDefault(); }
+  }
+});
+renderStart();
+</script>
+</body>
+</html>

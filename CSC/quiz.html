@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSC233 Practice Quiz</title>
+<meta name="description" content="50-question CSC233 Programming with C++ quiz with instant feedback and explanations from the course textbook.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470; --border:#e2dfd6;
+  --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --good:#16794a; --good-soft:#e2f4ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a5b00; --warn-soft:#fdf1dc;
+  --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+    --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+    --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+  --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+  --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:0 0 6px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:11px 18px;border-radius:999px;font:600 15px var(--font);cursor:pointer;text-decoration:none;min-height:44px}
+.btn.small{padding:6px 12px;font-size:14px;min-height:34px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
+.tag.type{background:var(--surface-2);color:var(--muted)}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.score .s{background:var(--surface-2);border-radius:10px;padding:7px 6px;text-align:center;min-width:0}
+.score .s b{display:block;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.score .s span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.score .s.right b{color:var(--good)} .score .s.wrong b{color:var(--bad)}
+.score .s.pct b.ok{color:var(--good)} .score .s.pct b.low{color:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border)}
+.dot.r{background:var(--good);border-color:var(--good)}
+.dot.w{background:var(--bad);border-color:var(--bad)}
+.dot.cur{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:-10px 0 16px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.hist{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.hist th,.hist td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+.hist th{color:var(--muted);font-weight:600;font-size:13px}
+.histwrap{overflow-x:auto;margin-top:6px}
+.qtext{font-size:18.5px;font-weight:600;line-height:1.45;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:12px;padding:12px 14px;font:16px/1.45 var(--font);cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--surface-2);font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;border:2px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);color:var(--text);font:16px/1.5 var(--font)}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.neutral{background:var(--surface-2)}
+.fb h3{margin:0 0 6px;font-size:17px}
+.fb.good h3{color:var(--good)} .fb.bad h3{color:var(--bad)}
+.fb h4{margin:14px 0 4px;font-size:15px}
+.fb ul{margin:4px 0;padding-left:20px}
+.fb li{margin:4px 0}
+.src{font-size:13.5px;color:var(--muted);margin-top:10px}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text)}
+.extra{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result-big{font-size:46px;font-weight:800;line-height:1;margin:8px 0}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.units{display:grid;gap:8px;margin:12px 0}
+.urow{display:grid;grid-template-columns:1fr 54px;gap:4px 10px;align-items:center;font-size:14.5px}
+.urow .ub{grid-column:1/-1;height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.urow .ub span{display:block;height:100%}
+.revise{margin:8px 0;padding-left:20px}
+.revise li{margin:6px 0}
+.hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+kbd{font:12px var(--font);border:1px solid var(--border);border-radius:5px;padding:0 5px;background:var(--surface-2)}
+@media (max-width:520px){ .card{padding:18px 16px} .qtext{font-size:17.5px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <a class="btn small" href="summary.html">Study notes</a>
+</div></div>
+<div class="wrap"><div class="card" id="app" aria-live="polite"></div></div>
+
+<script>
+/* ===== Question bank: every answer is checked against the CSC233 textbook ===== */
+const UNITS = {
+  m1:"M1 · Programming Paradigms",
+  m2:"M2 · Basics of C++",
+  m3:"M3 · Selection Statements",
+  m4:"M4 · Iterations (Loops)",
+  m5:"M5 · Functions",
+  m6:"M6 · Arrays",
+  m7:"M7 · OOP: Classes & Objects",
+  m8:"M8 · Constructors, Destructors & Friends",
+  m9:"M9 · Overloading & Exceptions",
+  m10:"M10 · File Input/Output"
+};
+const Q = [
+/* ---------- M1 ---------- */
+{id:1,unit:"m1",type:"mcq",
+ q:"Which paradigm lets you declare WHAT you want done rather than HOW to do it, with SQL and Prolog as examples?",
+ options:[
+  {t:"Declarative paradigm",ok:true},
+  {t:"Imperative paradigm",why:"Imperative programming gives the computer a sequence of tasks, focusing on HOW to execute instructions."},
+  {t:"Event-driven paradigm",why:"Event-driven programming responds to events or user actions (e.g., JavaScript, Visual Basic)."},
+  {t:"Object-oriented paradigm",why:"OOP organises design around objects (data). Its examples are Java, Python and C++."}],
+ explain:"“Declarative Paradigm: Instead of specifying how to do something, you declare what you want to be done. SQL and Prolog are examples of this style.”",
+ src:"M1 U1, p. 16"},
+{id:2,unit:"m1",type:"mcq",
+ q:"How does procedural programming relate to imperative programming?",
+ options:[
+  {t:"Procedural programming is a type of imperative programming that organises instructions into reusable procedures or functions",ok:true},
+  {t:"They are opposites: procedural code never changes state",why:"Both change program state through instructions. Procedural is a subtype of imperative."},
+  {t:"Imperative programming is a type of procedural programming",why:"It’s the other way round: “Imperative programming is the bigger idea.”"},
+  {t:"Procedural programming is a type of object-oriented programming",why:"Procedural is organised around functions, not objects. The textbook contrasts POP with OOP."}],
+ explain:"“Imperative programming is the bigger idea… Procedural programming is a type of imperative programming that organises the instructions into reusable procedures or functions.”",
+ src:"M1 U3, p. 26"},
+{id:3,unit:"m1",type:"mcq",
+ q:"Why is the goto statement discouraged in structured programming?",
+ options:[
+  {t:"It makes code messy and hard to follow, like jumping randomly around a book",ok:true},
+  {t:"It is not a C++ keyword",why:"goto IS in the C++ keyword table. It is discouraged, not missing."},
+  {t:"It runs too slowly",why:"The textbook’s reason is readability and clear flow, not speed."},
+  {t:"It can only be used inside classes",why:"That isn’t a property of goto. The issue is unstructured jumps."}],
+ explain:"The ITA: “Because goto can make the code messy and hard to follow, like jumping randomly around a book instead of reading it page by page.” Structured programming uses sequence, selection and loops instead.",
+ src:"M1 U4, p. 32"},
+{id:4,unit:"m1",type:"fill",
+ q:"Fill in the gap: The three basic building blocks of structured programming are Sequence, Selection and ________.",
+ answers:["loop","loops","iteration","repetition"],
+ explain:"The ITA: “Sequence, Selection, and Loop.” The answer key calls the third “Iteration: Repeats actions using loops”.",
+ src:"M1 U4, p. 32; answer p. 265"},
+{id:5,unit:"m1",type:"mcq",
+ q:"In an event-driven program, what is the EVENT HANDLER?",
+ options:[
+  {t:"The block of code that runs when the event occurs",ok:true},
+  {t:"The thing that generates the event, like a button or keyboard",why:"That is the event source."},
+  {t:"The part of the code that waits for a specific event",why:"That is the event listener."},
+  {t:"A loop that runs every instruction from top to bottom",why:"Event-driven programs react to events rather than following a fixed sequence."}],
+ explain:"The three parts: Event Source (generates the event), Event Listener (waits for it), and “Event Handler: A block of code that runs when the event occurs.”",
+ src:"M1 U5, p. 36"},
+{id:6,unit:"m1",type:"mcq",
+ q:"According to the POP vs OOP comparison table, which approach does OOP follow?",
+ options:[
+  {t:"Bottom-up approach",ok:true},
+  {t:"Top-down approach",why:"The table says Procedure Oriented Programming (POP) follows the top-down approach."},
+  {t:"Random-access approach",why:"No such approach appears in the table."},
+  {t:"Sequential-only approach",why:"This isn’t a row in the table. OOP is described as bottom-up."}],
+ explain:"The table on p. 43: “POP follows Top Down approach. OOP follows Bottom Up approach.” OOP also has access specifiers (Public, Private, Protected), data hiding and overloading, which POP lacks.",
+ src:"M1 U6, p. 43 (table)"},
+
+/* ---------- M2 ---------- */
+{id:7,unit:"m2",type:"mcq",
+ q:"Which of these is a VALID C++ identifier?",
+ options:[
+  {t:"New_Student",ok:true},
+  {t:"MIX-UP",why:"Invalid: the hyphen “-” is not allowed."},
+  {t:"1FootEquals12Inches",why:"Invalid: identifiers cannot start with a number."},
+  {t:"Update Grade",why:"Invalid: spaces are not allowed."}],
+ explain:"Identifiers may use only letters, digits and underscore, and must start with a letter or underscore. The ITA marks “New_Student – Valid (letters and underscore)”.",
+ src:"M2 U1, pp. 49–50"},
+{id:8,unit:"m2",type:"mcq",
+ q:"What is the difference between a GLOBAL and a LOCAL variable?",
+ options:[
+  {t:"A global is declared outside all functions and usable anywhere; a local is declared inside a function or block and usable only there",ok:true},
+  {t:"A global can only hold integers; a local can hold any type",why:"Scope has nothing to do with type."},
+  {t:"A local is declared outside all functions; a global inside main()",why:"This swaps them."},
+  {t:"There is no difference in C++",why:"The textbook explains two scopes: “Global = everywhere, Local = only inside where it was made”."}],
+ explain:"“Global Variable: Declared outside all functions… It can be used anywhere in the program.” “Local Variable: Declared inside a function or a block (inside { }). Can only be used inside where it was created.”",
+ src:"M2 U1, pp. 53–54"},
+{id:9,unit:"m2",type:"mcq",
+ q:"How does a UNION differ from a STRUCT?",
+ options:[
+  {t:"In a union all members share the same memory location, so only one holds a value at a time; in a struct each member has its own memory",ok:true},
+  {t:"A union can only hold integers",why:"The textbook’s union example holds an int, a float and a char array."},
+  {t:"A struct shares one memory location among its members",why:"This swaps them. Struct members each have their own space."},
+  {t:"A union is a built-in type and a struct is derived",why:"Both are user-defined types."}],
+ explain:"The ITA: “In a struct, each member has its own memory space. In a union, all members share the same memory location, so only one member can hold a value at a time.”",
+ src:"M2 U2, pp. 59–60, 62"},
+{id:10,unit:"m2",type:"mcq",
+ q:"Which statement about pointers and references is correct?",
+ options:[
+  {t:"A pointer stores a memory address and can be reassigned; a reference is an alias that cannot be changed to refer to another variable after initialisation",ok:true},
+  {t:"A reference stores a memory address and a pointer is an alias",why:"This swaps their definitions."},
+  {t:"Both create a brand-new copy of the variable in memory",why:"A reference “does not create a new memory location”, and a pointer stores an address rather than a copy."},
+  {t:"Pointers are user-defined types and references are built-in",why:"The textbook lists both as derived data types."}],
+ explain:"The ITA: “A pointer stores the memory address of another variable and can be reassigned. A reference is an alias for another variable and cannot be changed to refer to a different variable after initialization.”",
+ src:"M2 U2, pp. 59, 62"},
+{id:11,unit:"m2",type:"mcq",
+ q:"What is the value of x after: int x = (2 + 3, 4 + 5);",
+ options:[
+  {t:"9",ok:true},
+  {t:"5",why:"5 is the first expression (2 + 3). The comma operator keeps the LAST one."},
+  {t:"14",why:"The comma operator doesn’t add the expressions together."},
+  {t:"It is a compilation error",why:"This is valid code using the comma operator."}],
+ explain:"The comma operator evaluates expressions left to right and uses the last. The ITA: “The output will be 9 because the comma operator evaluates 2+3 (ignored) and then 4+5”.",
+ src:"M2 U4, pp. 76–77"},
+{id:12,unit:"m2",type:"fill",
+ q:"Fill in the gap: The ________ operator (%) returns the remainder of a division, so 10 % 3 gives 1.",
+ answers:["modulus","modulo","mod"], rejects:["division"],
+ explain:"“% Modulus Returns the remainder of a division.” Example: int remainder = a % b; with a = 10 and b = 3 gives 1.",
+ src:"M2 U4, p. 73"},
+{id:13,unit:"m2",type:"mcq",
+ q:"Which header must be included to use cin and cout?",
+ options:[
+  {t:"<iostream>",ok:true},
+  {t:"<fstream>",why:"<fstream> provides file streams (ifstream, ofstream, fstream)."},
+  {t:"<cmath>",why:"<cmath> provides maths functions like sqrt() and pow()."},
+  {t:"<cctype>",why:"<cctype> provides character functions like tolower()."}],
+ explain:"cin and cout “are part of the C++ standard library and are included in the <iostream> header file.” cout uses the insertion operator <<, and cin uses the extraction operator >>.",
+ src:"M2 U5, pp. 79, 81"},
+
+/* ---------- M3 ---------- */
+{id:14,unit:"m3",type:"mcq",
+ q:"What are the three main categories of control structures in C++?",
+ options:[
+  {t:"Sequential, Selection and Iteration",ok:true},
+  {t:"Input, Output and Processing",why:"These are general computing stages, not the control-structure categories."},
+  {t:"Classes, Objects and Methods",why:"These are OOP concepts."},
+  {t:"If, Switch and Goto",why:"if and switch are selection statements, which is one category. goto is discouraged."}],
+ explain:"The ITA: “Sequential, Selection, and Iteration.” Sequential is the default order, selection makes decisions (if, switch, ternary), and iteration repeats (for, while, do-while).",
+ src:"M3 U1, pp. 85–86"},
+{id:15,unit:"m3",type:"mcq",
+ q:"int score = 75; if (score >= 90) cout << \"A\"; else if (score >= 80) cout << \"B\"; else if (score >= 70) cout << \"C\"; else cout << \"D or below\"; What is printed?",
+ options:[
+  {t:"C",ok:true},
+  {t:"A",why:"75 is not ≥ 90."},
+  {t:"B",why:"75 is not ≥ 80."},
+  {t:"C and D or below",why:"An else-if chain runs only the FIRST true block, then skips the rest."}],
+ explain:"The program “evaluates the score and prints the corresponding grade based on the first condition that is true.” 75 ≥ 70 is the first true condition, so it prints Grade C.",
+ src:"M3 U3, p. 94"},
+{id:16,unit:"m3",type:"mcq",
+ q:"In a switch statement, what happens if you leave out the break at the end of a case?",
+ options:[
+  {t:"Execution continues into the next case block (fall-through)",ok:true},
+  {t:"The program will not compile",why:"Missing break is legal C++. It changes behaviour rather than causing a compile error."},
+  {t:"Only the default case runs",why:"default runs only when no case matches, or when execution falls through to it."},
+  {t:"The switch restarts from the first case",why:"switch never loops back."}],
+ explain:"“If a break is omitted, execution will continue into the next case block. This is called fall-through behaviour”. The ITA says break “stops execution and exits the switch block, preventing fall-through.”",
+ src:"M3 U5, pp. 103, 105"},
+{id:17,unit:"m3",type:"mcq",
+ q:"What type must the switch expression evaluate to?",
+ options:[
+  {t:"An integral (integer) or enumeration type",ok:true},
+  {t:"A floating-point type such as double",why:"The textbook says to avoid using switch with floating-point expressions."},
+  {t:"Any Boolean expression with && and ||",why:"That describes if conditions. switch compares a single value against constant cases."},
+  {t:"A string only",why:"The textbook also advises avoiding switch with strings."}],
+ explain:"“The expression must evaluate to an integral or enumeration type.” The ITA lists “Integer or enumeration values.”",
+ src:"M3 U5, pp. 104–105"},
+{id:18,unit:"m3",type:"fill",
+ q:"Fill in the gap: The conditional (ternary) operator is the only operator in C++ that requires ________ operands.",
+ answers:["three","3"],
+ explain:"“It is the only operator in C++ that requires three operands: a condition, a result if the condition is true, and a result if the condition is false.” Format: (condition) ? expression_if_true : expression_if_false;",
+ src:"M3 U6, p. 108"},
+{id:19,unit:"m3",type:"mcq",
+ q:"Which line correctly rewrites if (x > y) { max = x; } else { max = y; } using the ternary operator?",
+ options:[
+  {t:"max = (x > y) ? x : y;",ok:true},
+  {t:"max = (x > y) : x ? y;",why:"The ? and : are in the wrong order. It must be condition ? true_value : false_value."},
+  {t:"max = (x > y) ? y : x;",why:"This gives the SMALLER value, because the true and false results are swapped."},
+  {t:"max = x > y, x, y;",why:"This uses the comma operator, not the ternary operator."}],
+ explain:"The ITA: “max = (x > y)? x : y;” If the condition is true, the value before the colon is used; otherwise the value after the colon.",
+ src:"M3 U6, p. 109"},
+
+/* ---------- M4 ---------- */
+{id:20,unit:"m4",type:"mcq",
+ q:"Which loop is guaranteed to execute its body AT LEAST ONCE, even if the condition is false at the start?",
+ options:[
+  {t:"do-while loop",ok:true},
+  {t:"while loop",why:"while is entry-controlled. If the condition is false at the start, the body is skipped entirely."},
+  {t:"for loop",why:"for also checks its condition before each run, so it can run zero times."},
+  {t:"None. All loops check the condition first.",why:"do-while is a post-test loop and checks AFTER the body runs."}],
+ explain:"“do-while is a post-test loop.” Its memory aid is “Enter first, check after.” The ITA: if the condition is false during the first iteration, “The loop body still executes one time.”",
+ src:"M4 U2, pp. 116–118"},
+{id:21,unit:"m4",type:"mcq",
+ q:"What does this print?  for (int i = 0; i < 3; i++) cout << i << \" \";",
+ options:[
+  {t:"0 1 2",ok:true},
+  {t:"1 2 3",why:"i starts at 0, not 1."},
+  {t:"0 1 2 3",why:"The condition i < 3 stops before 3 is printed."},
+  {t:"Nothing: it is an infinite loop",why:"i++ increases i each time, so the condition becomes false at 3."}],
+ explain:"The ITA: “Output: 0 1 2”. Initialisation sets i = 0, the condition i < 3 is checked before each run, and i++ updates after each run.",
+ src:"M4 U3, p. 124"},
+{id:22,unit:"m4",type:"mcq",
+ q:"What does this print?  for (int i = 1; i <= 5; i++) { if (i == 3) continue; cout << i << \" \"; }",
+ options:[
+  {t:"1 2 4 5",ok:true},
+  {t:"1 2",why:"That would be break, which exits the loop. continue only skips the current iteration."},
+  {t:"1 2 3 4 5",why:"When i == 3, continue skips the cout for that iteration."},
+  {t:"3",why:"continue skips printing 3. It doesn’t print only 3."}],
+ explain:"The ITA: “Output: 1 2 4 5 (it skips printing 3)”. continue “skips the rest of the current iteration and moves directly to the next iteration”.",
+ src:"M4 U4, pp. 127–129"},
+{id:23,unit:"m4",type:"fill",
+ q:"Fill in the gap: A while loop is an ________-controlled loop, meaning the condition is evaluated before the loop body is executed.",
+ answers:["entry"], rejects:["exit"],
+ explain:"“The while loop in C++ is an entry-controlled loop, meaning the loop condition is evaluated before the loop body is executed.” do-while, by contrast, checks after.",
+ src:"M4 U1, pp. 113–114"},
+{id:24,unit:"m4",type:"mcq",
+ q:"A program should keep asking for a positive number until the user enters one, and the prompt must appear at least once. Which loop is the best fit?",
+ options:[
+  {t:"do-while",ok:true},
+  {t:"for, with a fixed count of 10",why:"A for loop suits a known number of repetitions. Here we don’t know how many attempts are needed."},
+  {t:"switch",why:"switch is a selection statement, not a loop."},
+  {t:"A single if statement",why:"if checks once and cannot repeat the prompt."}],
+ explain:"The textbook’s own example validates input with do { prompt; cin >> number; } while (number <= 0);. do-while is “ideal for menu systems, retry mechanisms, and input validation.”",
+ src:"M4 U2, pp. 117, 119"},
+
+/* ---------- M5 ---------- */
+{id:25,unit:"m5",type:"mcq",
+ q:"Where does execution of every C++ program begin?",
+ options:[
+  {t:"In the main() function",ok:true},
+  {t:"In the first function written in the file",why:"Execution always starts at main(), wherever it appears."},
+  {t:"In the #include line",why:"#include brings in header files. It is not where execution starts."},
+  {t:"In the last function defined",why:"Execution starts at main()."}],
+ explain:"“Every C++ program begins execution from a function called main()”. The ITA: “main() is a special built-in function where program execution begins.”",
+ src:"M5 U1, pp. 132, 134"},
+{id:26,unit:"m5",type:"mcq",
+ q:"Which header is needed to use the library functions pow() and sqrt()?",
+ options:[
+  {t:"<cmath>",ok:true},
+  {t:"<cctype>",why:"<cctype> provides character functions such as tolower()."},
+  {t:"<iostream>",why:"<iostream> provides cin and cout."},
+  {t:"<fstream>",why:"<fstream> provides file streams."}],
+ explain:"“sqrt(16) → Square root (from <cmath>)” and “pow(2, 3) → 2³ = 8 (from <cmath>)”.",
+ src:"M5 U3, pp. 141, 144"},
+{id:27,unit:"m5",type:"mcq",
+ q:"int multiply(int a, int b) { return a * b; } belongs to which category of user-defined function?",
+ options:[
+  {t:"Parameters and a return value",ok:true},
+  {t:"No parameters and no return value",why:"multiply takes two parameters and returns their product."},
+  {t:"Parameters but no return value",why:"It returns a value (a * b). A void function like printSum would be this type."},
+  {t:"No parameters but a return value",why:"It does take parameters. getCurrentYear() is the textbook’s example of this type."}],
+ explain:"“Function with Parameters and Return Value: The most flexible type—ideal for calculations and reusable logic.” Example: int multiply(int a, int b) { return a * b; }",
+ src:"M5 U3, p. 143"},
+{id:28,unit:"m5",type:"mcq",
+ q:"A program calls greet() inside main(), but greet() is defined AFTER main() and never declared. What happens?",
+ options:[
+  {t:"A compiler error: ‘greet’ was not declared",ok:true},
+  {t:"It runs normally, because the compiler finds greet later",why:"Without a declaration (prototype) before the call, the compiler doesn’t yet know greet exists."},
+  {t:"greet() runs twice",why:"Nothing makes it run twice. The code fails to compile."},
+  {t:"Only a warning appears and greet is skipped",why:"The textbook shows this as an error. The fix is a prototype such as void greet(); above main()."}],
+ explain:"“If you write main() before your function definition without a declaration, the compiler won’t know the function exists yet.” It shows the error “‘greet’ was not declared” and fixes it with void greet(); above main().",
+ src:"M5 U4, pp. 148–150"},
+{id:29,unit:"m5",type:"fill",
+ q:"Fill in the gap: A function declaration, which tells the compiler the function’s name, return type and parameters before it is defined, is also called a function ________.",
+ answers:["prototype"],
+ explain:"“A function declaration (also known as a function prototype) tells the compiler the name, return type, and parameters of a function before it is actually defined.” Example: int add(int, int);",
+ src:"M5 U4, p. 147"},
+
+/* ---------- M6 ---------- */
+{id:30,unit:"m6",type:"mcq",
+ q:"Given int scores[3] = {90, 80, 70}; what is scores[2]?",
+ options:[
+  {t:"70",ok:true},
+  {t:"80",why:"80 is scores[1]. Indexing starts at 0."},
+  {t:"90",why:"90 is scores[0], the first element."},
+  {t:"Out of bounds",why:"Index 2 is the last valid index (size − 1). scores[3] would be out of bounds."}],
+ explain:"C++ uses zero-based indexing: “scores[0] is 90, scores[1] is 80, scores[2] is 70.” The last element is at index size − 1.",
+ src:"M6 U1, p. 155"},
+{id:31,unit:"m6",type:"mcq",
+ q:"If you do NOT initialise an array, what values does it hold?",
+ options:[
+  {t:"Local arrays may hold garbage values; global arrays are automatically set to zero",ok:true},
+  {t:"All arrays are automatically set to zero",why:"Only global arrays default to zero. Local arrays may contain garbage."},
+  {t:"All arrays are set to −1",why:"There is no such default."},
+  {t:"The program will not compile",why:"Uninitialised arrays compile. The danger is unpredictable values."}],
+ explain:"“Local arrays (declared inside a function) may have garbage values. Global arrays (declared outside any function) are automatically set to zero.”",
+ src:"M6 U2, p. 161"},
+{id:32,unit:"m6",type:"mcq",
+ q:"Why do you usually pass the array SIZE as an extra parameter when passing an array to a function?",
+ options:[
+  {t:"The function does not know how many elements the array has",ok:true},
+  {t:"Because C++ copies the whole array and needs the size to allocate memory",why:"C++ passes only the address of the first element, not a full copy."},
+  {t:"Because arrays cannot be read inside functions without it",why:"The function can read elements. It just needs the size to know where to stop."},
+  {t:"Because the size changes the data type",why:"The size doesn’t change the element type."}],
+ explain:"The ITA: “Because the function does not know how many elements the array has; size must be passed explicitly.” Passing an array passes “the memory address of the first element, not a full copy”.",
+ src:"M6 U3, pp. 164–165"},
+{id:33,unit:"m6",type:"mcq",
+ q:"How many elements does int matrix[2][3]; hold?",
+ options:[
+  {t:"6 (2 rows × 3 columns)",ok:true},
+  {t:"5",why:"Elements = rows × columns = 2 × 3 = 6, not 2 + 3."},
+  {t:"12",why:"The textbook text says “12”, but that is a slip. The index list it prints, [0][0]…[1][2], shows only 6 positions."},
+  {t:"3",why:"3 is the number of columns only."}],
+ explain:"A 2D array is declared as data_type array_name[row_size][column_size]. int matrix[2][3] has 2 rows and 3 columns, so 6 elements. The textbook’s index list shows [0][0] [0][1] [0][2] / [1][0] [1][1] [1][2]. (Its line on p. 169 claiming 3 rows, 4 columns and 12 integers is an error.)",
+ src:"M6 U4, p. 169"},
+{id:34,unit:"m6",type:"fill",
+ q:"Fill in the gap: Accessing an array index that doesn’t exist, such as scores[3] in a 3-element array, is called out-of-________ access.",
+ answers:["bounds","bound"],
+ explain:"“If you try to use an index like scores[3], which doesn’t exist, the program might crash or give you a random result. This is called out-of-bounds access”.",
+ src:"M6 U1, p. 156"},
+
+/* ---------- M7 ---------- */
+{id:35,unit:"m7",type:"mcq",
+ q:"Which OOP concept allows a Dog class to reuse the attributes and behaviours of an Animal class?",
+ options:[
+  {t:"Inheritance",ok:true},
+  {t:"Encapsulation",why:"Encapsulation keeps data and methods together and restricts access."},
+  {t:"Abstraction",why:"Abstraction shows only essential features and hides details."},
+  {t:"Polymorphism",why:"Polymorphism lets one interface have many implementations."}],
+ explain:"“Inheritance allows a class (called a child or derived class) to inherit attributes and behaviours… from another class (called a parent or base class).” Its analogy: a Dog class inheriting from an Animal class.",
+ src:"M7 U1, p. 176"},
+{id:36,unit:"m7",type:"mcq",
+ q:"What is COMPILE-TIME polymorphism in C++?",
+ options:[
+  {t:"Function overloading",ok:true},
+  {t:"Method overriding using inheritance",why:"That is RUNTIME polymorphism."},
+  {t:"Using the dot operator",why:"The dot operator accesses members. It is not polymorphism."},
+  {t:"Declaring private data members",why:"That is part of encapsulation."}],
+ explain:"Polymorphism has two types: “Compile-time (Function Overloading)” and “Runtime (Method Overriding using Inheritance)”.",
+ src:"M7 U1, p. 176"},
+{id:37,unit:"m7",type:"mcq",
+ q:"What happens if you forget the semicolon after a class declaration’s closing brace?",
+ options:[
+  {t:"A compilation error",ok:true},
+  {t:"Nothing, because the semicolon is optional",why:"The textbook says it is required: “a common mistake among beginners is forgetting this!”"},
+  {t:"The class becomes private",why:"The semicolon has nothing to do with access level."},
+  {t:"All objects are deleted",why:"It doesn’t compile at all."}],
+ explain:"The ITA: the semicolon “marks the end of the class definition; without it, you’ll get a compilation error.”",
+ src:"M7 U2, pp. 180, 182"},
+{id:38,unit:"m7",type:"mcq",
+ q:"Which operator defines a member function OUTSIDE its class, as in float Circle::area() { … }?",
+ options:[
+  {t:"The scope resolution operator ::",ok:true},
+  {t:"The dot operator .",why:"The dot operator accesses members through an object, such as c.area()."},
+  {t:"The arrow operator ->",why:"The arrow accesses members through a pointer."},
+  {t:"The ternary operator ?:",why:"The ternary operator is a compact if-else."}],
+ explain:"“Sometimes, the function is declared inside the class but defined outside using the :: (scope resolution) operator.” This keeps the class definition clean.",
+ src:"M7 U3, p. 186"},
+
+/* ---------- M8 ---------- */
+{id:39,unit:"m8",type:"mcq",
+ q:"Which statement about CONSTRUCTORS is correct?",
+ options:[
+  {t:"A constructor has the same name as the class, has no return type (not even void), and is called automatically when an object is created",ok:true},
+  {t:"A constructor must return void",why:"Constructors have NO return type, not even void."},
+  {t:"A constructor must be called manually after creating an object",why:"“You do not call a constructor explicitly”. It runs automatically."},
+  {t:"A class can have only one constructor",why:"Constructors can be overloaded with different parameter lists."}],
+ explain:"A constructor “Has the same name as the class • Does not have a return type (not even void) • Is called automatically when an object is created”.",
+ src:"M8 U1, pp. 195–196"},
+{id:40,unit:"m8",type:"mcq",
+ q:"Student(const Student &s) { name = s.name; } is an example of which kind of constructor?",
+ options:[
+  {t:"Copy constructor",ok:true},
+  {t:"Default constructor",why:"A default constructor takes NO parameters, e.g. Student()."},
+  {t:"Parameterised constructor for a new student",why:"It takes another Student object to copy from, which is what makes it a copy constructor."},
+  {t:"Destructor",why:"Destructors start with ~ and take no parameters."}],
+ explain:"“Copy Constructor: Initializes a new object by copying another object.” Example: Student(const Student &s) { name = s.name; }",
+ src:"M8 U1, pp. 197–198"},
+{id:41,unit:"m8",type:"mcq",
+ q:"Which of these is TRUE of a destructor?",
+ options:[
+  {t:"It is named ~ClassName, takes no parameters, has no return type and cannot be overloaded",ok:true},
+  {t:"It can be overloaded with different parameter lists",why:"The characteristics table says overloading is “Not allowed”."},
+  {t:"It must be called manually before the program ends",why:"It is called automatically when an object goes out of scope or is deleted."},
+  {t:"It is used to initialise member variables",why:"That is the constructor’s job. The destructor cleans up."}],
+ explain:"Destructor: name “Same as class, prefixed with ~”, return type “None (not even void)”, parameters “None”, overloading “Not allowed”, automatically called “Yes, when object is destroyed”.",
+ src:"M8 U2, pp. 202–203"},
+{id:42,unit:"m8",type:"mcq",
+ q:"What is a FRIEND function?",
+ options:[
+  {t:"A non-member function declared with the keyword friend that can access a class’s private and protected members",ok:true},
+  {t:"A public member function of the class",why:"A friend function is NOT a member of the class."},
+  {t:"A function that can be called only by other classes’ constructors",why:"No such rule exists. It is any non-member granted access with friend."},
+  {t:"A function that deletes objects",why:"That describes delete or destructors, not friend functions."}],
+ explain:"“A friend function is a function that is not a member of a class but still has access to the class’s private and protected members. It is declared inside the class using the friend keyword but is defined outside the class”.",
+ src:"M8 U3, p. 207"},
+{id:43,unit:"m8",type:"fill",
+ q:"Fill in the gap: A destructor’s name is the class name preceded by a ________ (~).",
+ answers:["tilde"],
+ explain:"A destructor “Has the same name as the class, but is preceded by a tilde (~)”, e.g. ~Book().",
+ src:"M8 U2, p. 202"},
+
+/* ---------- M9 ---------- */
+{id:44,unit:"m9",type:"mcq",
+ q:"Which pair is an INVALID function overload?",
+ options:[
+  {t:"int show(); and double show();",ok:true},
+  {t:"void print(int i); and void print(double d);",why:"Valid: the parameter types differ."},
+  {t:"void print(int i); and void print(string s);",why:"Valid: the parameter types differ."},
+  {t:"int add(int a, int b); and int add(int a, int b, int c);",why:"Valid: the number of parameters differs."}],
+ explain:"“Functions cannot be overloaded solely by return type.” The textbook’s invalid example: int show(); double show(); “Only return type is different.”",
+ src:"M9 U1, pp. 220–221"},
+{id:45,unit:"m9",type:"mcq",
+ q:"Which of these operators CANNOT be overloaded in C++?",
+ options:[
+  {t:"The scope resolution operator ::",ok:true},
+  {t:"+",why:"Arithmetic operators like + can be overloaded (e.g., adding two Point objects)."},
+  {t:"==",why:"Relational operators like == can be overloaded."},
+  {t:"[]",why:"[] is listed among the “Others” that can be overloaded."}],
+ explain:"“Note: You cannot overload ::, ., .*, sizeof, typeid.” These operators “are tied to core syntax and behaviour of the language.”",
+ src:"M9 U2, p. 226"},
+{id:46,unit:"m9",type:"mcq",
+ q:"In exception handling, what is the role of the TRY block?",
+ options:[
+  {t:"It encloses code that might produce an error",ok:true},
+  {t:"It handles the error after it occurs",why:"That is the catch block."},
+  {t:"It raises the exception when an error is detected",why:"That is throw."},
+  {t:"It ends the program immediately",why:"The aim of exception handling is to avoid crashing."}],
+ explain:"The ITA: “It encloses code that might produce an error.” throw raises the exception, and catch handles it.",
+ src:"M9 U3, pp. 230, 233"},
+{id:47,unit:"m9",type:"mcq",
+ q:"Which catch block is the generic catch-all that handles ANY type of exception?",
+ options:[
+  {t:"catch (...)",ok:true},
+  {t:"catch (int x)",why:"This catches only exceptions thrown as int values, such as throw 404;."},
+  {t:"catch (const char* msg)",why:"This catches only C-style string messages, such as throw \"Invalid access!\";."},
+  {t:"catch (all)",why:"This is not valid C++. The catch-all form uses three dots: catch (...)."}],
+ explain:"“You can also use a generic catch-all handler: catch (...) { cout << \"Unknown error occurred!\"; }” Best practice is to prefer specific catch blocks when possible.",
+ src:"M9 U3, p. 232"},
+
+/* ---------- M10 ---------- */
+{id:48,unit:"m10",type:"mcq",
+ q:"What happens when you open a file that does not exist?",
+ options:[
+  {t:"ofstream creates it automatically, but ifstream fails to open it",ok:true},
+  {t:"Both ofstream and ifstream create it",why:"ifstream is for reading. It cannot read a file that isn’t there, so it fails."},
+  {t:"Both ofstream and ifstream fail",why:"ofstream creates a new file when writing."},
+  {t:"The compiler refuses to build the program",why:"Missing files are a runtime matter. The compiler doesn’t check them."}],
+ explain:"“Note: If the file doesn’t exist, ofstream will create it automatically. ifstream will fail if the file doesn’t exist.”",
+ src:"M10 U1, p. 238"},
+{id:49,unit:"m10",type:"mcq",
+ q:"Which file open mode adds new content to the END of an existing file without erasing it?",
+ options:[
+  {t:"ios::app",ok:true},
+  {t:"ios::trunc",why:"ios::trunc clears the file’s contents if it already exists."},
+  {t:"ios::in",why:"ios::in opens a file for reading only."},
+  {t:"ios::binary",why:"ios::binary opens in binary mode for non-text data. It doesn’t control appending."}],
+ explain:"The ITA: “ios::app opens the file in append mode, adding new content at the end.” The textbook suggests it for logging.",
+ src:"M10 U3, pp. 250–251; U4, pp. 254, 256"},
+{id:50,unit:"m10",type:"mcq",
+ q:"Which function moves the READ (get) pointer to a specific position in a file?",
+ options:[
+  {t:".seekg()",ok:true},
+  {t:".seekp()",why:".seekp() moves the PUT (write) pointer."},
+  {t:".tellg()",why:".tellg() RETURNS the current read position. It doesn’t move it."},
+  {t:".tellp()",why:".tellp() returns the current write position."}],
+ explain:"“.seekg(pos) Moves the get (read) pointer to a position.” The ITA: “.seekg() moves the read (get) pointer to a specified byte location.”",
+ src:"M10 U4, pp. 255, 257"}
+];
+
+/* ===== Quiz engine ===== */
+const PASS = 50; // pass mark in %
+const KEY = 'csc233-quiz-v1';
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} },
+  clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+};
+const HKEY = 'csc233-quiz-history';
+const history = {
+  get(){ try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } },
+  add(r){ try{ const h=history.get(); h.unshift(r); localStorage.setItem(HKEY, JSON.stringify(h.slice(0,10))); }catch(e){} }
+};
+function historyHtml(){
+  const h = history.get(); if(!h.length) return '';
+  const best = h.filter(r=>r.total===Q.length).reduce((m,r)=>Math.max(m,r.pct), -1);
+  return `<h3 style="margin:22px 0 4px">Your attempts</h3>
+    ${best>=0?`<p class="muted" style="margin:0">Best full-quiz score: <strong>${best}%</strong></p>`:''}
+    <div class="histwrap"><table class="hist"><tr><th>When</th><th>Questions</th><th>Right</th><th>Wrong</th><th>Score</th></tr>
+    ${h.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(r.label.replace(' (shuffled)',''))}</td><td style="color:var(--good)">${r.right}</td><td style="color:var(--bad)">${r.total-r.right}</td><td><strong class="${r.pct>=PASS?'pass':'fail'}">${r.pct}%</strong></td></tr>`).join('')}
+    </table></div>`;
+}
+const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
+const app = document.getElementById('app');
+let S = null; // session: {order:[ids], i, results:{id:bool}, label, optOrder:{id:[idx]}}
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){
+  return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/[’'`"“”.,!?;:()\-_/]/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/^(the|a|an)\s+/,'');
+}
+// Edit distance where swapping two neighbouring letters counts as one typo
+function dist(a,b){
+  const m=a.length,n=b.length, d=[];
+  for(let i=0;i<=m;i++){ d[i]=[i]; } for(let j=0;j<=n;j++){ d[0][j]=j; }
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+    const c = a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function tolFor(len){ return len<=3 ? 0 : len<=7 ? 1 : len<=12 ? 2 : Math.ceil(len*0.15); }
+function fillCorrect(input, answers, rejects){
+  const x = norm(input); if(!x) return false;
+  const words = x.split(' ');
+  // words that are a small edit away but mean something different (e.g. "certainty" vs "uncertainty")
+  if ((rejects||[]).some(r=>{ const rr=norm(r); return x===rr || words.includes(rr); })) return false;
+  return answers.some(a=>{
+    const y = norm(a);
+    if (x===y) return true;
+    if (dist(x,y) <= tolFor(y.length)) return true;
+    // accept the answer inside a short phrase, e.g. "it is adopted"
+    if (words.length <= y.split(' ').length + 3){
+      const re = new RegExp('(^| )'+y.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
+      if (re.test(x)) return true;
+      if (y.indexOf(' ')<0) return words.some(w=> w.length>3 && dist(w,y) <= tolFor(y.length));
+    }
+    return false;
+  });
+}
+function save(){ if(S) store.set(S); }
+
+function startSession(ids, label){
+  S = {order: ids, i: 0, results: {}, label, optOrder: {}};
+  ids.forEach(id=>{ const q=byId[id]; if(q.type==='mcq') S.optOrder[id]=shuffle(q.options.map((_,k)=>k)); });
+  save(); renderQuestion();
+}
+
+function renderStart(){
+  const saved = store.get();
+  const canResume = saved && saved.order && saved.i < saved.order.length;
+  const counts = {mcq:0,fill:0}; Q.forEach(q=>counts[q.type]++);
+  app.innerHTML = `
+    <div class="tag">CSC233 · Programming with C++</div>
+    <h1 style="margin-top:10px">Practice quiz</h1>
+    <p class="muted">${Q.length} questions covering all 44 units of the textbook, one at a time with instant feedback.</p>
+    <div class="stats">
+      <div class="stat"><b>${counts.mcq}</b><span>Multiple choice</span></div>
+      <div class="stat"><b>${counts.fill}</b><span>Fill in the gap</span></div>
+    </div>
+    <ul>
+      <li><strong>Pass mark: ${PASS}%</strong> (${Math.ceil(Q.length*PASS/100)} of ${Q.length}).</li>
+      <li>Fill-in-the-gap answers accept small spelling, capital-letter and wording differences.</li>
+      <li>Many questions are scenarios that test how you apply the ideas. Every multiple-choice answer explains why each wrong option is wrong.</li>
+      <li>Every answer shows the textbook page it came from.</li>
+    </ul>
+    <div class="row" style="margin-top:16px">
+      ${canResume ? `<button class="btn primary" id="resume">Resume (question ${saved.i+1} of ${saved.order.length})</button><button class="btn" id="start">Start over</button>` : `<button class="btn primary" id="start">Start quiz</button>`}
+      <button class="btn" id="startShuf">Start shuffled</button>
+    </div>
+    <p class="hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> choose an option, <kbd>Enter</kbd> submits or goes to the next question.</p>
+    ${historyHtml()}`;
+  document.getElementById('start').onclick = ()=>startSession(Q.map(q=>q.id),'All questions');
+  document.getElementById('startShuf').onclick = ()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if (canResume) document.getElementById('resume').onclick = ()=>{ S = saved; renderQuestion(); };
+}
+
+function tally(){
+  const answered = S.order.filter(id=>id in S.results);
+  const right = answered.filter(id=>S.results[id]).length;
+  return {answered: answered.length, right, wrong: answered.length-right, left: S.order.length-answered.length,
+          pct: answered.length ? Math.round(100*right/answered.length) : null};
+}
+function scoreHtml(){
+  const t = tally();
+  const pctTxt = t.pct===null ? '–' : t.pct+'%';
+  const cls = t.pct===null ? '' : (t.pct>=PASS ? 'ok' : 'low');
+  const dots = S.order.map((id,k)=>{
+    const st = id in S.results ? (S.results[id] ? 'r' : 'w') : '';
+    return `<span class="dot ${st} ${k===S.i?'cur':''}" title="Question ${k+1}${st==='r'?': right':st==='w'?': wrong':''}"></span>`;
+  }).join('');
+  return `<div class="score" aria-label="Your score so far">
+      <div class="s right"><b>${t.right}</b><span>Right</span></div>
+      <div class="s wrong"><b>${t.wrong}</b><span>Wrong</span></div>
+      <div class="s"><b>${t.left}</b><span>To go</span></div>
+      <div class="s pct"><b class="${cls}">${pctTxt}</b><span>Score so far</span></div>
+    </div>
+    <div class="dots" aria-hidden="true">${dots}</div>
+    <div class="legend"><span><i style="background:var(--good)"></i>Right</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i style="background:var(--surface-2);border:1px solid var(--border)"></i>Not answered</span><span>Pass mark ${PASS}%</span></div>`;
+}
+function updateScore(){ const el=document.getElementById('score'); if(el) el.innerHTML = scoreHtml(); }
+
+function header(q){
+  const n = S.i+1, total = S.order.length;
+  const typeName = {mcq:'Multiple choice',fill:'Fill in the gap'}[q.type];
+  return `<div class="qhead"><span>Question ${n} of ${total}</span><span class="tag type">${typeName}</span></div>
+    <div id="score">${scoreHtml()}</div>
+    <div class="tag">${esc(UNITS[q.unit])}</div>
+    <div class="qtext">${esc(q.q)}</div>`;
+}
+
+function renderQuestion(){
+  if (S.i >= S.order.length) return renderResults();
+  const q = byId[S.order[S.i]];
+  if (q.type==='mcq'){
+    const order = S.optOrder[q.id] || q.options.map((_,k)=>k);
+    app.innerHTML = header(q) + `<div class="opts">${order.map((k,pos)=>`<button class="opt" data-k="${k}"><span class="k">${String.fromCharCode(65+pos)}</span><span>${esc(q.options[k].t)}</span></button>`).join('')}</div><div id="fb"></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMcq(q, +b.dataset.k));
+  } else {
+    app.innerHTML = header(q) + `<input type="text" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">
+      <div class="actions"><button class="btn primary" id="sub">Check answer</button></div><div id="fb"></div>`;
+    const inp=document.getElementById('fillIn'); inp.focus({preventScroll:true});
+    document.getElementById('sub').onclick=()=>answerFill(q, inp.value);
+  }
+  app.scrollIntoView({block:'start'});
+  scrollTo({top:0});
+}
+
+function nextBtn(){
+  const last = S.i === S.order.length-1;
+  return `<div class="actions"><button class="btn primary" id="next">${last?'See my results':'Next question →'}</button></div>`;
+}
+function bindNext(){ const b=document.getElementById('next'); b.onclick=()=>{ S.i++; save(); renderQuestion(); }; b.focus({preventScroll:true}); }
+function srcLine(q){ return `<div class="src">📍 Source: ${esc(q.src)} (CSC233 textbook page numbers)</div>`; }
+
+function answerMcq(q, k){
+  const correctK = q.options.findIndex(o=>o.ok);
+  const right = k===correctK;
+  S.results[q.id] = right; save(); updateScore();
+  app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===correctK) b.classList.add('correct'); else if(bk===k) b.classList.add('wrong'); });
+  const wrongs = (S.optOrder[q.id]||q.options.map((_,i)=>i)).filter(i=>i!==correctK);
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    ${right?'':`<p>You chose “${esc(q.options[k].t.replace(/\.$/,''))}”. The correct answer is <strong>“${esc(q.options[correctK].t.replace(/\.$/,''))}”</strong>.</p>`}
+    <h4>Why this is correct</h4><p>${esc(q.explain)}</p>
+    <h4>Why the other options are wrong</h4>
+    <ul>${wrongs.map(i=>`<li><strong>${esc(q.options[i].t)}</strong>: ${esc(q.options[i].why)}</li>`).join('')}</ul>
+    ${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function answerFill(q, val){
+  if(!val.trim()){ document.getElementById('fillIn').focus(); return; }
+  const right = fillCorrect(val, q.answers, q.rejects);
+  S.results[q.id] = right; save(); updateScore();
+  const inp=document.getElementById('fillIn'); inp.disabled=true; inp.style.borderColor = right?'var(--good)':'var(--bad)';
+  document.getElementById('sub').remove();
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    <p>${right?'You wrote':'You wrote'} “${esc(val)}”. ${right && norm(val)!==norm(q.answers[0]) ? 'Accepted. ' : ''}The textbook answer is <strong>“${esc(q.answers[0])}”</strong>.</p>
+    <h4>Why</h4><p>${esc(q.explain)}</p>${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function renderResults(){
+  const ids = S.order, total = ids.length;
+  const correct = ids.filter(id=>S.results[id]).length;
+  const pct = Math.round(100*correct/total);
+  const passed = pct >= PASS;
+  const per = {};
+  ids.forEach(id=>{ const u=byId[id].unit; per[u]=per[u]||{c:0,t:0}; per[u].t++; if(S.results[id]) per[u].c++; });
+  const missed = ids.filter(id=>!S.results[id]);
+  if (!S.recorded){ history.add({at: Date.now(), label: S.label, right: correct, total, pct}); S.recorded = true; }
+  const weak = Object.keys(UNITS).filter(u=>per[u] && per[u].c<per[u].t)
+    .sort((a,b)=>(per[a].c/per[a].t)-(per[b].c/per[b].t));
+  app.innerHTML = `
+    <div class="tag">${esc(S.label)} · results</div>
+    <div class="result-big ${passed?'pass':'fail'}">${pct}%</div>
+    <div class="score" style="margin-top:12px">
+      <div class="s right"><b>${correct}</b><span>Right</span></div>
+      <div class="s wrong"><b>${total-correct}</b><span>Wrong</span></div>
+      <div class="s"><b>${total}</b><span>Questions</span></div>
+      <div class="s pct"><b class="${passed?'ok':'low'}">${pct}%</b><span>Final score</span></div>
+    </div>
+    <p style="font-size:18px;margin:0"><strong>${correct} of ${total}</strong> correct · Pass mark <strong>${PASS}%</strong> · <strong class="${passed?'pass':'fail'}">${passed?'PASSED':'NOT YET PASSED'}</strong></p>
+    <h3 style="margin-top:22px">Score by unit</h3>
+    <div class="units">${Object.keys(UNITS).filter(u=>per[u]).map(u=>{ const r=per[u].c/per[u].t; const col=r>=.5?'var(--good)':'var(--bad)'; return `<div class="urow"><span>${esc(UNITS[u])}</span><b style="text-align:right">${per[u].c}/${per[u].t}</b><div class="ub"><span style="width:${(100*r).toFixed(0)}%;background:${col}"></span></div></div>`; }).join('')}</div>
+    <h3>Topics to revise</h3>
+    ${weak.length? `<ol class="revise">${weak.map(u=>`<li><a href="summary.html#${u}">${esc(UNITS[u])}</a>: ${per[u].t-per[u].c} missed<br><span class="muted" style="font-size:14px">${ids.filter(id=>byId[id].unit===u && !S.results[id]).map(id=>'Q'+(Q.indexOf(byId[id])+1)+' ('+esc(byId[id].src.split(';')[0])+')').join(' · ')}</span></li>`).join('')}</ol>` : `<p>Nothing missed. Excellent work! 🎉</p>`}
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="retryMissed" ${missed.length?'':'disabled'}>Retry the ${missed.length} I missed (shuffled)</button>
+      <button class="btn" id="retryAll">Retry all ${Q.length} (shuffled)</button>
+    </div>
+    <p class="hint">Question numbers (Q1–Q${Q.length}) refer to the quiz's original order.</p>
+    ${historyHtml()}`;
+  document.getElementById('retryAll').onclick=()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if(missed.length) document.getElementById('retryMissed').onclick=()=>startSession(shuffle(missed),'Missed questions (shuffled)');
+  store.set(Object.assign({}, S, {i: S.order.length}));
+}
+
+document.addEventListener('keydown',e=>{
+  if (/^[1-4]$/.test(e.key)){
+    const b = app.querySelectorAll('.opt:not(:disabled)')[+e.key-1]; if (b){ b.click(); e.preventDefault(); }
+  } else if (e.key==='Enter'){
+    const nx=document.getElementById('next'); if(nx){ nx.click(); e.preventDefault(); return; }
+    const sb=document.getElementById('sub'); if(sb && e.target.id==='fillIn'){ sb.click(); e.preventDefault(); }
+  }
+});
+renderStart();
+</script>
+</body>
+</html>

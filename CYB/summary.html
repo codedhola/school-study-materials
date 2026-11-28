@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYB211 Study Notes</title>
+<meta name="description" content="CYB211 Introduction to Cybersecurity and Strategy: unit-by-unit study notes built from the course textbook.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470;
+  --border:#e2dfd6; --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --warn:#9a5b00; --warn-soft:#fdf1dc; --exam:#7a2e8c; --exam-soft:#f4e8f7;
+  --def:#1f4f99; --def-soft:#e8eef9; --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --radius:12px; --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3;
+    --border:#33383f; --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --warn:#f0b35a; --warn-soft:#3a2d17; --exam:#d79be6; --exam-soft:#352339;
+    --def:#8fb3ef; --def-soft:#1d2a40; --extra:#f29b85; --extra-soft:#3d2420;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3;
+  --border:#33383f; --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --warn:#f0b35a; --warn-soft:#3a2d17; --exam:#d79be6; --exam-soft:#352339;
+  --def:#8fb3ef; --def-soft:#1d2a40; --extra:#f29b85; --extra-soft:#3d2420;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:7px 12px;border-radius:999px;font:600 14px var(--font);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+#tocToggle{display:none}
+.layout{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 74px);overflow:auto;padding:20px 0 24px}
+nav.toc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px;line-height:1.35}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+nav.toc .mod{font-size:12px;color:var(--muted);margin:14px 10px 4px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+nav.toc .tick{width:16px;flex:none;color:var(--accent);font-weight:700}
+main{padding:24px 0 80px;min-width:0}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:24px}
+.hero h1{margin:0 0 4px;font-size:clamp(24px,4vw,34px);line-height:1.2}
+.hero .sub{color:var(--muted);margin:0 0 14px}
+.progress{margin-top:16px;font-size:14px;color:var(--muted)}
+.bar{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:6px;border:1px solid var(--border)}
+.bar > span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+section.unit{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:0 0 28px;box-shadow:var(--shadow);scroll-margin-top:72px}
+section.unit > header{border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:8px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+section.unit h2{margin:4px 0 6px;font-size:clamp(21px,3vw,27px);line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:14px}
+.studied{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:var(--text)}
+.studied input{width:18px;height:18px;accent-color:var(--accent)}
+.module-banner{margin:36px 0 14px;padding:0 4px}
+.module-banner .kicker{color:var(--muted)}
+.module-banner h2{margin:2px 0 0;font-size:20px}
+h3{font-size:17px;margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+h3 .ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font-size:14px;background:var(--surface-2);flex:none}
+h4{font-size:15.5px;margin:18px 0 4px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:3px 0}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text);white-space:nowrap;vertical-align:1px}
+.extra{display:inline-block;max-width:100%;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra);vertical-align:1px}
+p.extra{white-space:normal;max-width:100%}
+.note-extra{border-left:4px solid var(--extra);background:var(--extra-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+dl.defs{margin:8px 0;display:grid;gap:10px}
+dl.defs div{background:var(--def-soft);border-radius:10px;padding:10px 14px}
+dl.defs dt{font-weight:700;color:var(--def)}
+dl.defs dd{margin:2px 0 0}
+.box{border-radius:10px;padding:12px 16px;margin:10px 0}
+.box.exam{background:var(--exam-soft)}
+.box.exam h3{margin-top:0;color:var(--exam)}
+.box.recap{background:var(--accent-soft)}
+.box.recap h3{margin-top:0;color:var(--accent-text)}
+.box.src{background:var(--surface-2);font-size:14.5px}
+.box.src h3{margin-top:0}
+.example{border:1px dashed var(--border);border-radius:10px;padding:10px 14px;margin:10px 0}
+.example strong:first-child{color:var(--warn)}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl.wide table{min-width:640px}
+.tbl.wide::before{content:"Swipe sideways to see the whole table →";display:none;font-size:12.5px;color:var(--muted);padding:6px 10px 0}
+@media (max-width:700px){.tbl.wide::before{display:block}}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:700}
+tr:last-child td{border-bottom:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600}
+.flow i{font-style:normal;color:var(--muted)}
+.totop{position:fixed;right:16px;bottom:16px;z-index:15;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px 16px 40px}
+@media (max-width:959px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  #tocToggle{display:inline-flex}
+  nav.toc{position:fixed;top:55px;left:0;right:0;bottom:0;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none;overflow:auto;overscroll-behavior:contain;background:var(--surface);padding:16px;z-index:19;display:none;border-top:1px solid var(--border)}
+  nav.toc.open{display:block}
+  section.unit{padding:18px 16px}
+  .hero{padding:18px 16px}
+}
+@media print{
+  .topbar,nav.toc,.totop,.studied{display:none!important}
+  .layout{display:block}
+  section.unit{break-inside:auto;box-shadow:none}
+}
+pre{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:10px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+:not(pre)>code{background:var(--surface-2);padding:0 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <button class="btn" id="tocToggle" aria-expanded="false" aria-controls="toc">☰ Contents</button>
+  <a class="btn primary" href="quiz.html">Take the quiz →</a>
+</div></div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol id="tocList"></ol>
+</nav>
+
+<main>
+<div class="hero">
+  <div class="kicker">CYB211</div>
+  <h1>Introduction to Cybersecurity and Strategy</h1>
+  <p class="sub">Page numbers are the page numbers printed in the CYB211 manual. Examples without a page number are my own illustrations of the textbook's ideas. <span class="extra">Not in textbook</span> marks anything added from outside the manual.</p>
+  <div class="progress"><span id="progText">0 of 12 units marked as studied</span><div class="bar"><span id="progBar"></span></div></div>
+</div>
+
+<!-- ================= MODULE ONE ================= -->
+<div class="module-banner" id="m1"><div class="kicker">Module One · p. 11</div><h2>Foundations and Core Principles</h2></div>
+
+<section class="unit" id="m1u1" data-toc="M1 U1 · Introduction to Cybersecurity" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 1</div><h2>Introduction to Cybersecurity</h2>
+<div class="meta"><span class="pg">pp. 12–19</span><label class="studied"><input type="checkbox" data-unit="m1u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Cybersecurity protects computers, networks and data from people who shouldn't get in or who want to damage things. Its foundation is the <strong>CIA triad</strong>: keep data private (<strong>Confidentiality</strong>), accurate and unaltered (<strong>Integrity</strong>), and reachable when needed (<strong>Availability</strong>) <span class="pg">pp. 13, 16</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Historical evolution</strong> <span class="pg">p. 13</span>:
+  <ul>
+    <li>Attackers act for financial gain, terrorism, politics or espionage.</li>
+    <li>"Early cyber threats were primarily viruses and phishing attacks, while modern threats include sophisticated ransomware, malicious AI, and large-scale data breaches."</li>
+    <li>Defences moved from basic antivirus to threat intelligence, incident response and network security.</li>
+  </ul></li>
+<li><strong>Why cybersecurity matters</strong> <span class="pg">pp. 13–14</span>:
+  <ul>
+    <li>It protects assets and all kinds of data, including <strong>PHI</strong> (protected health information) and <strong>PII</strong> (personally identifiable information).</li>
+    <li>It safeguards personal data, supports remote working, improves data management, strengthens security posture, sustains trust, optimises access control, and improves productivity through automated backups and firewalls.</li>
+  </ul></li>
+<li><strong>Bottlenecks (challenges)</strong> <span class="pg">pp. 15–16</span>: complexity; cost; a <strong>false sense of security</strong> (complacency); constantly evolving threats; the need for constant 24/7 monitoring; regular updates, which can be disruptive and introduce bugs.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>CIA element <span class="pg">pp. 16–17</span></th><th>Meaning</th><th>Best practices</th></tr>
+<tr><td><strong>Confidentiality</strong></td><td>"Roughly equivalent to privacy": preventing unauthorised access to sensitive information</td><td>Follow data-handling policies; use encryption and 2FA; keep access control lists and file permissions up to date</td></tr>
+<tr><td><strong>Integrity</strong></td><td>Consistency, accuracy and trustworthiness of data over its whole lifecycle; it must not be changed in transit or by unauthorised people</td><td>Train staff on compliance; use backup and recovery; use version control, access control, data logs and <strong>checksums</strong></td></tr>
+<tr><td><strong>Availability</strong></td><td>Information consistently and readily accessible to authorised parties</td><td>Redundancy, failover and RAID; keep systems updated; network/server monitoring; a data recovery and business continuity plan</td></tr>
+</table></div>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Cybersecurity</dt><dd>"Cybersecurity is the practice of securing computer systems and networks against unauthorised access or being otherwise damaged or made inaccessible by mitigating information risks and vulnerabilities." <span class="pg">p. 13</span></dd></div>
+<div><dt>CIA triad</dt><dd>"The CIA triad refers to confidentiality, integrity and availability, describing a model designed to guide policies for information security (infosec) within an organisation." <span class="pg">p. 16</span></dd></div>
+</dl>
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul><li>Turning on two-factor authentication for your email protects <strong>confidentiality</strong>. A checksum on a downloaded file protects <strong>integrity</strong>. A backup generator for a server room protects <strong>availability</strong>.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on the SAQs and TMA</p>
+<ul><li>Defining cybersecurity; five reasons it is important; four bottlenecks; differentiating C, I and A; the history of attacks and defences <span class="pg">pp. 18–19</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Cybersecurity protects systems, networks and data from digital attacks. It spans network, information, application and operational security, and ensures confidentiality, integrity and availability <span class="pg">p. 18</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 13–18 · SAQs p. 18 · TMA p. 19 · Answers from p. 105.</div>
+</section>
+
+<section class="unit" id="m1u2" data-toc="M1 U2 · Cyber Crime: Vulnerabilities" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 2</div><h2>Cyber Crime: A Market of Vulnerabilities</h2>
+<div class="meta"><span class="pg">pp. 20–24</span><label class="studied"><input type="checkbox" data-unit="m1u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A <strong>vulnerability</strong> is a weakness, in software, settings, passwords or human behaviour, that an attacker can exploit. The unit covers five main ones (Figure 1) <span class="pg">pp. 21, 23</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Vulnerability <span class="pg">pp. 21–22</span></th><th>What happens</th></tr>
+<tr><td><strong>Buffer overflow</strong></td><td>An application stores more data than its buffer can hold, and the excess is used to overwrite nearby memory addresses. It is hard to identify and hard to carry out (the attacker must know the buffer capacity). Web servers are vulnerable</td></tr>
+<tr><td><strong>Injection</strong></td><td>An application sends untrusted information to an interpreter. SQL and XML parsers are common targets</td></tr>
+<tr><td><strong>Exposure of sensitive data</strong></td><td>Arguably "the most dangerous and frequently happening type". Data is attacked at rest with malware, or in transit with techniques such as Man-in-the-Middle</td></tr>
+<tr><td><strong>Broken session management and authentication</strong></td><td>Exploits weak spots in sessions and authentication between two systems, often because of inadequate encryption</td></tr>
+<tr><td><strong>Security misconfiguration</strong></td><td>Default settings and passwords, missing patches, outdated software, weak passwords or poor access control. Easy to avoid, yet common</td></tr>
+</table></div>
+<p>The unit cites more than <strong>575 million dollars</strong> of harm caused by digital crime <span class="pg">pp. 22, 24</span>.</p>
+<p class="note-extra">Textbook slip: the in-text answers on p. 23 are mixed up (the answer for "5 digital security vulnerabilities" is about version control and checksums). Use the five vulnerabilities in the table above (Figure 1, p. 23).</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Digital security</dt><dd>"Digital security is an all-encompassing term which includes the tools you can use to secure your identity, assets and technology in the online and mobile world." <span class="pg">p. 21</span></dd></div>
+<div><dt>Digital security vulnerabilities</dt><dd>"weaknesses in systems, networks, or software that can be exploited by attackers to gain unauthorised access, disrupt operations, or steal data." <span class="pg">p. 21</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Defining digital security and vulnerabilities; the five vulnerabilities; injection examples (SQL, XML) <span class="pg">p. 24</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Vulnerabilities such as buffer overflow, injection, sensitive-data exposure, broken sessions and misconfiguration let criminals gain unauthorised access. Unlawful access is "the most devastating thing that could happen to an organisation" <span class="pg">p. 23</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 21–24 · Figure 1 p. 23 (image).</div>
+</section>
+
+<!-- ================= MODULE TWO ================= -->
+<div class="module-banner" id="m2"><div class="kicker">Module Two · p. 25</div><h2>Tools for CIA Triad and Types of Cyberattacks</h2></div>
+
+<section class="unit" id="m2u1" data-toc="M2 U1 · CIA Triad Tools" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 1</div><h2>CIA Triad Tools</h2>
+<div class="meta"><span class="pg">pp. 26–32</span><label class="studied"><input type="checkbox" data-unit="m2u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Each part of the CIA triad has its own toolkit. <strong>Confidentiality</strong> uses locks and identity checks. <strong>Integrity</strong> uses backups and checks that data hasn't changed. <strong>Availability</strong> uses spare (redundant) equipment <span class="pg">pp. 27–30</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>CIA goal</th><th>Tools (figures on pp. 27, 29)</th></tr>
+<tr><td><strong>Confidentiality</strong></td><td>Encryption · Access control · Authentication · Authorisation · Physical security</td></tr>
+<tr><td><strong>Integrity</strong></td><td>Backups · Checksums · Data correcting codes (error-correcting codes)</td></tr>
+<tr><td><strong>Availability</strong></td><td>Physical redundancies · Computational redundancies</td></tr>
+</table></div>
+<ul>
+<li><strong>Encryption</strong> <span class="pg">p. 27</span>: data is transformed with an encryption key and read with a decryption key.
+  <ul>
+    <li><strong>Symmetric</strong> encryption uses the same key for both. It is fast but needs secure key exchange.</li>
+    <li><strong>Asymmetric</strong> encryption uses a public key to encrypt and a private key to decrypt. Key distribution is secure, but it is slower.</li>
+  </ul></li>
+<li><strong>Access control</strong> <span class="pg">p. 27</span>: rules for limiting access. Users present credentials, and "credentials that can't be transferred provide the most security".</li>
+<li><strong>Authentication</strong> <span class="pg">p. 28</span>: confirms identity using <strong>something you have</strong> (a smart card), <strong>something you know</strong> (a password) or <strong>something you are</strong> (a fingerprint).</li>
+<li><strong>Authorisation</strong> <span class="pg">p. 28</span>: decides what an authenticated user is allowed to do. It is "normally preceded by authentication".</li>
+<li><strong>Backups</strong> <span class="pg">p. 29</span>: periodic copies of data. Windows backup files often use the <strong>.BAK</strong> extension.</li>
+<li><strong>Checksum</strong> <span class="pg">p. 29</span>: a number computed from a file's whole contents. Even flipping one bit likely changes it.</li>
+<li><strong>Error-correcting codes</strong> <span class="pg">p. 29</span>: prevent silent corruption. They support integrity rather than securing data directly.</li>
+<li><strong>Physical redundancy</strong> keeps information available despite physical challenges. <strong>Computational redundancy</strong> is a fault-tolerant fallback against accidental faults <span class="pg">p. 30</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Encryption</dt><dd>"Encryption is a method of transforming information to make it unreadable for unauthorised users by using an algorithm." <span class="pg">p. 27</span></dd></div>
+<div><dt>Authentication vs authorisation (ITA)</dt><dd>"An authentication is a process that ensures and confirms a user's identity or role, while Authorisation is a security mechanism which gives permission to do or have something." <span class="pg">p. 30</span></dd></div>
+<div><dt>Checksum</dt><dd>"A checksum is a numerical value used to verify the integrity of a file or a data transfer." <span class="pg">p. 29</span></dd></div>
+</dl>
+<p class="note-extra">Textbook slip: this unit's SAQs and TMA (on attack types) actually belong to the next unit.</p>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Tools for each CIA goal; authentication vs authorisation; symmetric vs asymmetric; the three authentication factors.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Confidentiality ensures only authorised users access data, integrity keeps data accurate and unaltered, and availability keeps systems accessible when needed. The tools above uphold each one <span class="pg">pp. 30–31</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 27–31 · Figures pp. 27, 29.</div>
+</section>
+
+<section class="unit" id="m2u2" data-toc="M2 U2 · Types of Cyber Attacks" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 2</div><h2>Types of Cyber Attacks</h2>
+<div class="meta"><span class="pg">pp. 33–38</span><label class="studied"><input type="checkbox" data-unit="m2u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Cyberattacks fall into two groups. <strong>Web-based attacks</strong> target websites and online apps. <strong>System-based attacks</strong> target operating systems, software or hardware, mostly through malware <span class="pg">p. 34</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>Web-based attack <span class="pg">pp. 34–36</span></th><th>How it works</th></tr>
+<tr><td>Injection</td><td>Data is injected into a web app to manipulate it (SQL, code, log and XML injection)</td></tr>
+<tr><td>DNS spoofing</td><td>False data in a DNS resolver's cache makes it return an incorrect IP address, diverting traffic. It can go undetected for a long time</td></tr>
+<tr><td>Session hijacking</td><td>Stealing the cookies that store a user's session gives access to the user's data</td></tr>
+<tr><td>Phishing</td><td>The attacker masquerades as a trustworthy entity to steal credentials or card numbers</td></tr>
+<tr><td>Brute force</td><td>Trial and error: many guesses to find passwords or PINs</td></tr>
+<tr><td>Denial of Service (DoS)</td><td>Makes a resource unavailable by flooding it with traffic or crashing it, using a single system and connection. Types: <strong>volume-based</strong> (bits per second), <strong>protocol</strong> (packets), <strong>application layer</strong> (requests per second)</td></tr>
+<tr><td>Man-in-the-middle</td><td>The attacker intercepts the client–server connection and can read, insert and modify data</td></tr>
+<tr><td>File inclusion</td><td>Uses the include functionality to access or execute files on the web server</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>System-based attack <span class="pg">p. 36</span></th><th>Key feature</th></tr>
+<tr><td><strong>Virus</strong></td><td>Self-replicating. It spreads by inserting copies of itself into other programs when executed, without the user's knowledge</td></tr>
+<tr><td><strong>Worm</strong></td><td>Its primary function is to replicate itself to spread to uninfected computers. It often comes from email attachments that appear to be from trusted senders</td></tr>
+<tr><td><strong>Trojan horse</strong></td><td>Appears to be a normal application, but runs malicious code in the background. It misleads the user about its true intent</td></tr>
+</table></div>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>SQL injection (ITA)</dt><dd>"A SQL injection attack occurs when an attacker inserts malicious SQL queries into input fields (like login forms) to access, modify, or delete database information without proper authorisation." <span class="pg">p. 37</span></dd></div>
+<div><dt>Denial of Service</dt><dd>"a cyberattack in which the perpetrator tries to make a computer or network resource unavailable to its intended users by disrupting the services of a host connected to the internet." <span class="pg">p. 35</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Five web-based attacks; two system-based attacks; virus vs worm; web-based vs system-based; man-in-the-middle <span class="pg">pp. 37–38</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Cyberattacks are deliberate attempts to compromise confidentiality, integrity or availability. Web-based attacks exploit websites and apps, and system-based attacks target hardware, software or the OS <span class="pg">p. 37</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 34–38.</div>
+</section>
+
+<!-- ================= MODULE THREE ================= -->
+<div class="module-banner" id="m3"><div class="kicker">Module Three · p. 39</div><h2>Basics of Network Security</h2></div>
+
+<section class="unit" id="m3u1" data-toc="M3 U1 · Introduction to Network" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 1</div><h2>Introduction to Network</h2>
+<div class="meta"><span class="pg">pp. 40–48</span><label class="studied"><input type="checkbox" data-unit="m3u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A network is two or more devices connected to share resources and data. Each device (node) has an address. Data travels in <strong>packets</strong>, following rules called <strong>protocols</strong>, organised in layers by the <strong>TCP/IP model</strong> <span class="pg">pp. 41–45</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>IP address</strong> <span class="pg">p. 41</span>: 4 bytes separated by periods (e.g. 136.102.233.49). The first R bytes identify the network and the remaining H bytes the host.</li>
+<li><strong>InterNIC</strong> allocates address ranges. <strong>DNS</strong> translates textual names into numeric IP addresses <span class="pg">p. 41</span>.</li>
+<li><strong>Ports</strong> <span class="pg">p. 42</span>: an IP address identifies a host, and a <strong>port number</strong> identifies an application on it. Table 1: HTTP 80, FTP 20 and 21, Gopher 70, SMTP 25, POP3 110, Telnet 23, Finger 79.</li>
+<li><strong>Packet switching</strong> <span class="pg">p. 42</span>: messages are split into packets with a <strong>header</strong> (source and destination addresses, sequencing information) and data, then reassembled at the destination.</li>
+<li><strong>Network types</strong> <span class="pg">pp. 42–43</span>:
+  <ul>
+    <li><strong>WAN:</strong> cities, countries, continents. Uses long-distance telecoms and costs more. "The Internet is just a giant WAN." Technologies: ATM, ISDN.</li>
+    <li><strong>LAN:</strong> a room or building. Cheapest and often fastest. Technologies: <strong>Ethernet</strong> (bus topology, broadcast), <strong>Token Ring</strong> (ring), <strong>FDDI</strong> (optical fibre, two counter-rotating rings).</li>
+  </ul></li>
+<li><strong>Interconnection devices</strong> <span class="pg">p. 44</span>:
+  <ul>
+    <li><strong>Bridge:</strong> links two <em>similar</em> LANs using the same protocol.</li>
+    <li><strong>Router:</strong> connects <em>different</em> networks using different protocols.</li>
+    <li><strong>B-router:</strong> combines a bridge and a router.</li>
+    <li><strong>Gateway:</strong> connects two different systems by translating between protocols.</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>TCP/IP layer <span class="pg">pp. 44–45</span></th><th>Role</th></tr>
+<tr><td>Application</td><td>Combines the OSI application, presentation and session layers. HTTP, FTP, SMTP</td></tr>
+<tr><td>Transport</td><td>TCP and UDP</td></tr>
+<tr><td>Internet</td><td>"Lies at the heart of TCP/IP". IP moves data from place A to place B</td></tr>
+<tr><td>Network (access)</td><td>Same as the OSI physical, data link and network layers. Maps IP to physical addresses</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Protocol <span class="pg">pp. 45–46</span></th><th>Connection?</th><th>Reliability</th></tr>
+<tr><td><strong>IP</strong></td><td>Connectionless (datagram)</td><td>Delivery not guaranteed; no error detection. The header uses 32 bits each for the source and destination addresses; packets are at most <strong>64 KB</strong></td></tr>
+<tr><td><strong>TCP</strong></td><td><strong>Connection-oriented</strong></td><td>Guarantees safe delivery: error detection and correct order (sequence and acknowledgement numbers). <strong>65,536 ports</strong></td></tr>
+<tr><td><strong>UDP</strong></td><td>Connectionless</td><td>No error detection, so it is <strong>very fast</strong>; good for small repeated data such as the time. Also 65,536 ports</td></tr>
+</table></div>
+<ul>
+<li><strong>Application protocols</strong> <span class="pg">p. 47</span>: FTP (file transfer), Telnet (remote terminal), NNTP (newsgroups), SMTP (email), SNMP (network management).</li>
+<li><strong>ARPANET</strong>, the first network interconnection, was in the USA in 1966 according to the textbook <span class="pg">p. 45</span>.</li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Network</dt><dd>"A network can be explained as a group of computers and other devices connected in some way to be able to interchange data." <span class="pg">p. 41</span></dd></div>
+<div><dt>Protocols (ITA)</dt><dd>"Protocols are the rules that govern the communications between two Computers connected to the network." <span class="pg">p. 47</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>LAN vs WAN; TCP vs UDP vs IP; the four TCP/IP layers; port numbers; bridge vs router vs gateway; the structure of an IP packet (TMA) <span class="pg">p. 48</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>This unit covered networks, internet addresses, packet transmission, LANs and WANs, interconnection, the TCP/IP model, IP, TCP, UDP and application protocols <span class="pg">p. 48</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 41–48 · Table 1 (ports) p. 42 and Figures pp. 41–46 (images).</div>
+</section>
+
+<section class="unit" id="m3u2" data-toc="M3 U2 · Network &amp; Data Security" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 2</div><h2>Concepts of Network and Data Security</h2>
+<div class="meta"><span class="pg">pp. 49–56</span><label class="studied"><input type="checkbox" data-unit="m3u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Data crossing public networks faces threats. Cryptography and related techniques protect it: hashing (message digest), proving identity (authentication, OTP), scrambling (encryption), signing (digital signatures) and hiding messages inside other files (steganography) <span class="pg">pp. 50–53</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Security threats</strong> <span class="pg">p. 50</span>:
+  <ul>
+    <li><strong>Interruption:</strong> attacks availability, e.g. a user can't reach their web server.</li>
+    <li><strong>Integrity</strong> and <strong>privacy breach</strong>: see the note below.</li>
+    <li><strong>Authenticity:</strong> the attacker poses as a genuine individual.</li>
+    <li>"No method in the present-day world can deliver 100% security." Cryptography is the most widely used protection.</li>
+  </ul></li>
+<li><strong>Message digest</strong> <span class="pg">p. 51</span>: a hash value is sent instead of the data, and the receiver compares its own hash with it. Example: <strong>MD5</strong>, used to check passwords.</li>
+<li><strong>User authentication</strong> <span class="pg">p. 51</span>: username and password plus a <strong>One Time Password (OTP)</strong> by SMS or email, which is <strong>two-factor authentication</strong>. Biometrics and physical tokens are other options.</li>
+<li><strong>Encryption</strong> <span class="pg">pp. 51–52</span>:
+  <ul>
+    <li><strong>Symmetric:</strong> the same key locks and unlocks, so the key must be sent by another medium and key distribution is hard.</li>
+    <li><strong>Asymmetric (public key):</strong> to send a secret to B, A encrypts with <strong>B's public key</strong> and B decrypts with <strong>B's private key</strong>.</li>
+  </ul></li>
+<li><strong>Digital signature</strong> <span class="pg">p. 52</span>:
+  <ul>
+    <li>The sender encrypts the data with <strong>their own private key</strong> and attaches it. The receiver decrypts it with the <strong>sender's public key</strong> and compares it with the original.</li>
+    <li>It validates the data, authenticates the sender and <strong>prevents later denial</strong>, as in the shareholder email example.</li>
+  </ul></li>
+<li><strong>Steganography</strong> <span class="pg">p. 53</span>:
+  <ul>
+    <li>Hides a secret message invisibly inside a cover file (image, audio, video).</li>
+    <li>For example, change the <strong>least significant bits</strong> of each pixel's 24 bits to hide 3 bits per pixel.</li>
+    <li>Tools: QuickStego, Xiao, OpenStego. Uses: secret messages, digital watermarks for intellectual property rights.</li>
+  </ul></li>
+<li><strong>Data security and passwords</strong> <span class="pg">pp. 53–54</span>:
+  <ul>
+    <li>Use NDAs, file permissions (read/write/execute), firewalls and antimalware, and encrypt sensitive data on networked machines.</li>
+    <li>A good password is <strong>8 to 15 characters</strong> with mixed case, numbers and punctuation, randomly distributed.</li>
+  </ul></li>
+</ul>
+<p class="note-extra">Textbook slip on p. 50: the descriptions of "Integrity" and "Privacy breach" appear swapped. The text under <em>Integrity</em> describes an unauthorised person accessing data (a confidentiality or privacy problem), and the text under <em>Privacy breach</em> describes data being altered in transit (an integrity problem). Check which wording your lecturer uses.</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Data encryption (ITA)</dt><dd>"Data encryption is a technique used to convert data into an unreadable form before transmitting it over the internet." <span class="pg">p. 54</span></dd></div>
+<div><dt>Steganography (ITA)</dt><dd>"It is a technique of hiding secret messages in a document file, image file, program, or protocol, etc. such that the embedded message is invisible and can be retrieved using special software." <span class="pg">p. 54</span></dd></div>
+<div><dt>Data security</dt><dd>"Data security is about keeping your data safe from malicious or accidental damage." <span class="pg">p. 53</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Steganography vs encryption; how a digital signature works (whose key); symmetric vs asymmetric; message digest; OTP and two-factor authentication <span class="pg">pp. 55–56</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>This unit covered threats to data (interruption, privacy breach, integrity, authenticity) and the protections: message digest, authentication, encryption, digital signature, steganography and data security <span class="pg">p. 55</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 50–55 · Steganography figure p. 53.</div>
+</section>
+<!-- ================= MODULE FOUR ================= -->
+<div class="module-banner" id="m4"><div class="kicker">Module Four · p. 57</div><h2>Cybercrime</h2></div>
+
+<section class="unit" id="m4u1" data-toc="M4 U1 · Introduction to Cybercrime" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 1</div><h2>Introduction to Cybercrime</h2>
+<div class="meta"><span class="pg">pp. 58–64</span><label class="studied"><input type="checkbox" data-unit="m4u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Cybercrime is any crime where a computer, network or connected device is the <strong>tool</strong> or the <strong>target</strong>. Most is done for money, but some is political or personal <span class="pg">p. 59</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>History</strong> <span class="pg">p. 59</span>:
+  <ul>
+    <li><strong>1970s:</strong> "phreakers" exploited computerised phone systems for free long-distance calls. They were the first hackers.</li>
+    <li><strong>1990, Operation Sundevil:</strong> FBI agents seized 42 computers and over 20,000 floppy disks used for credit-card and phone fraud. Over 100 agents took two years.</li>
+    <li>The <strong>Electronic Frontier Foundation</strong> was formed to defend consumers' rights against wrongful prosecution.</li>
+  </ul></li>
+<li><strong>Three categories</strong> <span class="pg">p. 60</span>:
+  <ul>
+    <li><strong>Individual:</strong> distributing malicious or illegal information, e.g. cyberstalking or trafficking.</li>
+    <li><strong>Government:</strong> the <em>least common but most serious</em>, also called <strong>cyber terrorism</strong>, e.g. hacking government or military sites.</li>
+    <li><strong>Property:</strong> stealing bank or card details.</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Type of cybercrime <span class="pg">pp. 60–62</span></th><th>Key idea</th></tr>
+<tr><td>DDoS</td><td>Overwhelms a site with traffic from many sources, often <strong>botnets</strong></td></tr>
+<tr><td>Botnets</td><td>Networks of compromised devices ("bots" or "zombies") remotely controlled by a <strong>botmaster / bot herder</strong></td></tr>
+<tr><td>Identity theft</td><td>Using someone's personal information to steal funds or commit fraud in their name</td></tr>
+<tr><td>Cyberstalking</td><td>Online harassment to instil fear. The stalker usually knows the victim</td></tr>
+<tr><td>Social engineering</td><td>Direct contact (email or phone), posing as customer service to win trust and get passwords or bank details</td></tr>
+<tr><td>PUPs (Potentially Unwanted Programs)</td><td>Less frightening malware, including adware and spyware, that can uninstall needed software</td></tr>
+<tr><td>Phishing</td><td>Malicious email attachments or URLs, e.g. fake emails asking users to change their password or update billing information</td></tr>
+<tr><td>Prohibited content</td><td>Distressing or illegal material, on the everyday internet and the dark web</td></tr>
+<tr><td>Online scams</td><td>"Too good to be true" offers that install malware</td></tr>
+<tr><td>Exploit kits</td><td>Ready-made tools, bought on dark-web forums, that exploit software bugs to take control of a computer</td></tr>
+</table></div>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Cybercrime</dt><dd>"Cybercrime is a criminal activity that either targets or uses a computer, a computer network or a networked device." <span class="pg">p. 59</span></dd></div>
+<div><dt>Botnet (ITA)</dt><dd>"Botnets are networks of compromised computers that are controlled remotely by hackers." <span class="pg">p. 62</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Defining cybercrime; the three categories; four types; PUPs; exploit kits; botnets; the history (phreakers, Operation Sundevil) <span class="pg">p. 63</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>This unit covered the definition, history and categories of cybercrime and its types: DDoS, botnets, identity theft, cyberstalking, social engineering, PUPs, phishing, prohibited content, online scams and exploit kits <span class="pg">p. 63</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 59–63.</div>
+</section>
+
+<section class="unit" id="m4u2" data-toc="M4 U2 · Impact &amp; Challenges" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 2</div><h2>Impact and Challenges of Cybercrime</h2>
+<div class="meta"><span class="pg">pp. 65–71</span><label class="studied"><input type="checkbox" data-unit="m4u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Cybercrime hurts individuals emotionally and financially, harms society and infrastructure, and is hard to stop because criminals hide behind encryption, cross borders and exploit differences between countries' laws <span class="pg">pp. 66–70</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Impact on individuals</strong> <span class="pg">p. 66</span>:
+  <ul>
+    <li><strong>Emotional:</strong> anger and feeling cheated, then fear of not getting justice, then confusion and depression.</li>
+    <li><strong>Teenagers:</strong> they fear <strong>cyberbullying</strong> most. Facebook, Twitter and WhatsApp are common platforms, and victims may become suicidal.</li>
+  </ul></li>
+<li><strong>Impact on society</strong> <span class="pg">p. 67</span>: loss of property, and attacks on <strong>critical infrastructure</strong>.</li>
+<li><strong>Challenges in curbing cybercrime</strong> (Eurojust and Europol's EC3, 2019) <span class="pg">pp. 67–70</span>:
+  <ul>
+    <li><strong>Loss of data:</strong> <em>data retention</em> (third parties such as telcos won't share their databases) and <em>encryption</em> (criminals hide evidence).</li>
+    <li><strong>Loss of location:</strong> cryptocurrency, the dark web and the cloud hide where criminals and evidence are, and which country has jurisdiction.</li>
+    <li><strong>National legal frameworks:</strong> these handle domestic cases only and must match international frameworks.</li>
+    <li><strong>International legal frameworks:</strong> legal frameworks for private-sector cooperation, jurisdiction, and new technologies (backlogs of seized media).</li>
+    <li><strong>Mutual Legal Assistance (MLA)</strong> delays in sharing evidence.</li>
+    <li><strong>Large-scale attacks</strong> such as <strong>WannaCry and NotPetya (2017)</strong>.</li>
+  </ul></li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Cyberbullying</dt><dd>"Cyberbullying is a form of cybercrime that rides on the use of technology, which includes internet access and communication devices such as mobile phones, to harass, hurt, embarrass, humiliate, or intimidate another person." <span class="pg">p. 66</span></dd></div></dl>
+<p class="note-extra">Textbook slip: this unit's conclusion and summary on p. 70 repeat the network-security unit (Module 3, Unit 2). Use the key points above.</p>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The emotional impact on individuals; cyberbullying; how data retention and encryption relate to data loss; the five challenge areas <span class="pg">p. 71</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Cybercrime causes financial, emotional and societal damage. Curbing it is hard because of data loss, loss of location, gaps in national and international law, slow MLA and large-scale attacks <span class="pg">pp. 66–70</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 66–71.</div>
+</section>
+
+<section class="unit" id="m4u3" data-toc="M4 U3 · Law Enforcement Role" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 3</div><h2>Law Enforcement Role</h2>
+<div class="meta"><span class="pg">pp. 72–78</span><label class="studied"><input type="checkbox" data-unit="m4u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Law enforcement shouldn't only react after a crime. It can help <strong>prevent</strong> cybercrime, so organisations should build relationships with the authorities early. Cybercrime law comes in three kinds: <strong>substantive</strong> (what is illegal), <strong>procedural</strong> (how cases are investigated and handled) and <strong>preventive</strong> (reducing risk and harm) <span class="pg">pp. 73–76</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Data manipulation</strong> <span class="pg">p. 73</span>: criminals manipulate or encrypt data for ransom, fraud or extortion. Law enforcement should play a role "in defending against, disrupting and deterring illegal activities before they can do harm".</li>
+<li><strong>Working with law enforcement</strong> <span class="pg">pp. 73–74</span>:
+  <ul>
+    <li>Involve the authorities; failing to contact them is "a mistake".</li>
+    <li>Partnerships: the <strong>Cyber Threat Alliance</strong> (not-for-profit, near real-time threat sharing) and the <strong>Cyber Defence Alliance</strong> (law enforcement plus industry).</li>
+  </ul></li>
+<li><strong>Suggestions for business leaders</strong> <span class="pg">p. 74</span>:
+  <ul>
+    <li><strong>Set the cybersecurity agenda</strong>: business leaders and board members are responsible for this.</li>
+    <li><strong>Require organisation-wide training</strong>.</li>
+    <li><strong>Insist on a holistic approach</strong>, with security and privacy "by design", because "humans are often the weakest link".</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Cybercrime law <span class="pg">pp. 75–76</span></th><th>What it does</th></tr>
+<tr><td><strong>Substantive</strong></td><td>Defines the rights and responsibilities of persons, organisations and states, and what is illegal. Based on <em>nullum crimen sine lege</em> ("no crime without law"). Sources: statutes, constitutions, court decisions</td></tr>
+<tr><td><strong>Procedural</strong></td><td>The processes to apply and enforce substantive law: jurisdiction, investigative powers, evidence, wiretapping, search and seizure, data preservation and retention</td></tr>
+<tr><td><strong>Preventive</strong></td><td>Regulation and risk mitigation to prevent cybercrime or lessen its harm, e.g. the <strong>EU GDPR (2016)</strong> and the <strong>African Union Convention on Cyber Security and Personal Data Protection (2014)</strong></td></tr>
+</table></div>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Substantive law (ITA)</dt><dd>"Substantive law defines the rights and responsibilities of legal subjects, which include persons, organisations, and states." <span class="pg">p. 76</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Substantive vs procedural vs preventive law; the three suggestions for business leaders; who sets the cybersecurity agenda (business leaders and board members); data manipulation <span class="pg">p. 77</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>This unit covered law enforcement in cybersecurity planning, data manipulation, working with law enforcement, suggestions for leaders, and the three types of cybercrime law <span class="pg">p. 77</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 73–77.</div>
+</section>
+
+<section class="unit" id="m4u4" data-toc="M4 U4 · Trends &amp; Policy" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 4</div><h2>Trends and Policies Implications</h2>
+<div class="meta"><span class="pg">pp. 79–84</span><label class="studied"><input type="checkbox" data-unit="m4u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Governments are passing laws to share threat information and modernise investigations. Cybercrime has global "hotspots", and new technology (phones, social media, cloud) keeps opening new doors for attackers <span class="pg">pp. 80–82</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>US White House (2015): three legislative priorities</strong> <span class="pg">p. 80</span>: (1) enable <strong>information sharing</strong> between private organisations and government; (2) <strong>modernise law enforcement</strong> capabilities for cyber investigations; (3) establish a national <strong>data breach reporting</strong> protocol.</li>
+<li><strong>Five global hotspots</strong> (Time magazine, 2014) <span class="pg">p. 80</span>:
+  <ul>
+    <li><strong>Russia:</strong> skilled hacking for profit and organised crime.</li>
+    <li><strong>China:</strong> government-guided economic and political espionage.</li>
+    <li><strong>Brazil:</strong> money theft and payment fraud.</li>
+    <li><strong>Nigeria:</strong> email scams and extortion.</li>
+    <li><strong>Vietnam:</strong> a hybrid of data theft and state spying.</li>
+  </ul></li>
+<li><strong>Survey issues on trends</strong> <span class="pg">pp. 81–82</span>:
+  <ul>
+    <li><strong>Mobile devices and apps:</strong> each device is a new access point, plus lost and stolen devices.</li>
+    <li><strong>Social media:</strong> used for social engineering. Counter it with data leakage prevention, network monitoring and log analysis.</li>
+    <li><strong>Cloud computing:</strong> cost savings, but firms underestimate security due diligence.</li>
+    <li><strong>Protecting information, not just systems.</strong></li>
+    <li><strong>New platforms and devices:</strong> the iPhone, iPad and Android, which saw its first Trojan.</li>
+  </ul></li>
+</ul>
+<p class="note-extra">Textbook error: the in-text answer on p. 82 lists the hotspots as Russia, China, <em>Kenya</em>, Nigeria and <em>Malaysia</em>. The main text on p. 80 says <strong>Russia, China, Brazil, Nigeria and Vietnam</strong>, and the quiz follows the main text.</p>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The three legislative priorities (TMA); the five hotspots and their specialities; three survey issues; the benefits of cloud computing (cost savings, efficiency) <span class="pg">pp. 82–83</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Understanding both the technical and the policy sides of cyber operations is vital for resilience. Key trend areas are mobile, social media, cloud, information protection and new platforms <span class="pg">p. 83</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 80–83.</div>
+</section>
+<!-- ================= MODULE FIVE ================= -->
+<div class="module-banner" id="m5"><div class="kicker">Module Five · p. 85</div><h2>Incidence Management</h2></div>
+
+<section class="unit" id="m5u1" data-toc="M5 U1 · Incidence Discovery" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 1</div><h2>Incidence Discovery</h2>
+<div class="meta"><span class="pg">pp. 86–93</span><label class="studied"><input type="checkbox" data-unit="m5u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An <strong>incident</strong> is anything that disrupts IT services and business continuity. You discover incidents through <strong>people</strong> (trained staff who report problems), <strong>technology</strong> and <strong>detection tools</strong> that watch the network (IDS/IPS) and individual computers (HIDS) <span class="pg">pp. 87–91</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Incident management</strong> <span class="pg">p. 87</span>:
+  <ul>
+    <li>It manages disruptions and restores services within agreed <strong>SLAs</strong> (service level agreements).</li>
+    <li>It runs from a user reporting an issue to the service desk resolving it.</li>
+    <li><strong>Stages:</strong> collect information (self-service forms) → <strong>categorise and prioritise</strong> → diagnose → resolve, with SLA alerts and escalations.</li>
+  </ul></li>
+<li><strong>Categories of incidents (ITA)</strong> <span class="pg">p. 92</span>: brand abuse; data loss or theft; inappropriate usage and fraud; unauthorised access; denial of service; malicious code attack. Incidents can belong to more than one category.</li>
+<li><strong>Methods to detect incidents</strong> <span class="pg">p. 89</span>:
+  <ul>
+    <li>People are the weakest link but also the best detectors, so turn them into a "<strong>human firewall</strong>".</li>
+    <li>Give staff three ways to report: a phone number for emergencies, an email address for informal reports, and a web form for formal reports.</li>
+  </ul></li>
+<li><strong>Endpoint protection</strong> <span class="pg">p. 89</span>: an endpoint is any device connected to the network (laptop, smartphone), and each one is a potential entry point.</li>
+<li><strong>Network perspective</strong> <span class="pg">p. 90</span>: an IPS such as a <strong>Snort</strong> network IDS sensor on the internet uplink, plus existing logs (server access logs, operational logs, firewall logs) to spot unusual traffic.</li>
+<li><strong>Host perspective</strong> <span class="pg">p. 91</span>:
+  <ul>
+    <li>Antivirus alone isn't enough against <strong>polymorphic</strong> malware, which changes with the host's behaviour and defeats static signatures. Use advanced endpoint protection, but still keep antivirus.</li>
+    <li><strong>HIDS features:</strong> local monitoring; signature and anomaly detection; log analysis; <strong>file integrity monitoring</strong>; alerting and reporting; response capabilities.</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th></th><th>IDS (Intrusion Detection System)</th><th>IPS (Intrusion Prevention System)</th></tr>
+<tr><td>Does</td><td>Monitors traffic and <strong>detects and alerts</strong> on possible intrusions</td><td>Detects and then <strong>stops</strong> incidents by dropping packets or terminating sessions</td></tr>
+<tr><td>Nature (ITA, p. 92)</td><td>"a passive monitoring system"</td><td>"an active control system"</td></tr>
+</table></div>
+<p>IDS and IPS are built into <strong>next-generation firewalls (NGFW)</strong>. A <strong>HIDS</strong> watches a single host (system calls, file access, processes), while a <strong>NIDS</strong> watches network traffic <span class="pg">pp. 90–91</span>.</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>IT incident</dt><dd>"An IT incident is any disruption to an organisation's IT services that affects anything from a single user or the entire business." <span class="pg">p. 87</span></dd></div>
+<div><dt>Incident management</dt><dd>"Incident management is the process of managing IT service disruptions and restoring services within the agreed service level agreements (SLAs)." <span class="pg">p. 87</span></dd></div>
+<div><dt>Host-based intrusion detection system (HIDS)</dt><dd>"a security tool that monitors and analyses the activity of a single computer or server to detect malicious activity." <span class="pg">p. 91</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>IDS vs IPS; HIDS and its features; five common incident types; incident management and SLAs; examples of IDSs (e.g., Snort) <span class="pg">p. 93</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>This unit covered incident definitions, detecting and identifying incidents, incident categories, detection methods, technology, endpoint protection, and network- and host-based detection tools <span class="pg">p. 92</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 87–93 · Figures pp. 88, 91.</div>
+</section>
+
+<section class="unit" id="m5u2" data-toc="M5 U2 · Incident Management Cycle" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 2</div><h2>Incident Management Cycle</h2>
+<div class="meta"><span class="pg">pp. 94–103</span><label class="studied"><input type="checkbox" data-unit="m5u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>The <strong>incident response lifecycle</strong> has four phases: get ready, spot and study the attack, contain it, remove it and recover, then learn lessons. Response teams (CERT/CSIRT) work by the model <strong>protect, detect, respond</strong> <span class="pg">pp. 95–101</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="flow"><span>1. Preparation</span><i>→</i><span>2. Detection &amp; Analysis</span><i>→</i><span>3. Containment, Eradication &amp; Recovery</span><i>→</i><span>4. Post-Incident Activity</span></div>
+<div class="tbl wide"><table>
+<tr><th>Phase</th><th>What happens</th></tr>
+<tr><td><strong>1. Preparation</strong> <span class="pg">pp. 95–96</span></td><td>A formal <strong>risk assessment</strong> finds your risk appetite; you develop an <strong>Incident Response Plan (IRP)</strong> following <strong>NIST</strong> guidelines; build resilient IT infrastructure; run team exercises; review the IRP periodically</td></tr>
+<tr><td><strong>2. Detection and Analysis</strong> <span class="pg">pp. 96–97</span></td><td>Alerts and monitoring; cyber threat intelligence (CTI); a cyber compromise assessment; gathering and prioritising information; forensic preservation. Example: in the <strong>Target</strong> attack, hackers had access for months before detection</td></tr>
+<tr><td><strong>3. Containment, Eradication and Recovery</strong> <span class="pg">pp. 97–98</span></td><td>Identify the incident type, contain and remove threats, restore systems (with planned downtime). Often the first phase poorly prepared firms act on</td></tr>
+<tr><td><strong>4. Post-Incident Activity</strong> <span class="pg">p. 98</span></td><td>Lessons learned: How did it occur? How can recurrence be prevented? What can be strengthened? How can monitoring improve? How can containment be streamlined? Has the business been affected?</td></tr>
+</table></div>
+<ul>
+<li>74% of companies say best practices for incident prevention are their top cybersecurity priority <span class="pg">p. 95</span>.</li>
+<li><strong>CERT</strong> <span class="pg">pp. 98–99</span>:
+  <ul>
+    <li>A group of security experts responsible for protection against, detection of and response to incidents.</li>
+    <li>The first, <strong>CERT/CC</strong>, was formed in <strong>late 1988 at Carnegie Mellon University</strong>, Pittsburgh.</li>
+    <li>Other names for such teams: <strong>CSIRT</strong>, <strong>IRT</strong>.</li>
+  </ul></li>
+<li><strong>Protect, detect, respond</strong> (the universal model) <span class="pg">pp. 99–101</span>:
+  <ul>
+    <li><strong>Protect:</strong> proactive measures such as an IR plan, risk assessments, asset inventory, vulnerability scanning and IDS, awareness training, patch management and playbooks.</li>
+    <li><strong>Detect:</strong> defensive architecture (routers, firewalls, IDS/IPS, a <strong>SOC</strong>). Baseline the network: what normal traffic, protocols and devices look like, using a Software Asset Management (SAM) programme.</li>
+    <li><strong>Respond:</strong> receive the report, analyse it, set a strategy to regain control, then recover. NIST's terms are "<strong>contain, eradicate and recover</strong>".</li>
+  </ul></li>
+</ul>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Incident response</dt><dd>"Incident response in cybersecurity is a structured process that organisations follow to detect, analyse, contain, and recover from cyberattacks or security breaches." <span class="pg">p. 95</span></dd></div>
+<div><dt>CERT</dt><dd>"A Computer Emergency Response Team (CERT) is a group of information security experts responsible for the protection against, detection of and response to an organisation's cybersecurity incidents." <span class="pg">p. 98</span></dd></div>
+</dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The four lifecycle phases in order; protect, detect, respond; the role of a CERT; five post-incident questions (TMA) <span class="pg">pp. 102–103</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>The incident response lifecycle runs through preparation, detection and analysis, containment, eradication and recovery, and post-incident activity <span class="pg">p. 102</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 95–103.</div>
+</section>
+<footer>From the CYB211 course manual (CCODeL, Covenant University, 2026).</footer>
+</main>
+</div>
+
+<button class="btn totop" id="toTop" aria-label="Back to top">↑ Top</button>
+
+<script>
+(function(){
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  // Tables with 4+ columns scroll sideways on small screens
+  document.querySelectorAll('.tbl').forEach(w=>{ const r=w.querySelector('tr'); if(r && r.children.length>=4) w.classList.add('wide'); });
+  // Table of contents
+  const list = document.getElementById('tocList');
+  let lastMod = null;
+  document.querySelectorAll('section.unit[data-toc]').forEach(sec=>{
+    const mod = sec.dataset.mod || null;
+    if (mod && mod !== lastMod){
+      const m = document.createElement('li'); m.className='mod'; m.textContent = mod; list.appendChild(m); lastMod = mod;
+    } else if (!mod && lastMod){ lastMod = null; const m=document.createElement('li'); m.className='mod'; m.textContent='Extras'; list.appendChild(m); }
+    const li = document.createElement('li');
+    const a = document.createElement('a'); a.href = '#'+sec.id;
+    const tick = document.createElement('span'); tick.className='tick'; tick.dataset.for = sec.id;
+    const label = document.createElement('span'); label.innerHTML = sec.dataset.toc;
+    a.append(tick,label); li.appendChild(a); list.appendChild(li);
+  });
+  // Mobile toggle
+  const toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  tg.addEventListener('click',()=>{ const o = toc.classList.toggle('open'); tg.setAttribute('aria-expanded', o); });
+  toc.addEventListener('click',e=>{ if(e.target.closest('a')){ toc.classList.remove('open'); tg.setAttribute('aria-expanded', false);} });
+  // Studied checkboxes
+  const boxes = [...document.querySelectorAll('input[data-unit]')];
+  function refresh(){
+    let n=0;
+    boxes.forEach(b=>{ const t=document.querySelector('.tick[data-for="'+b.dataset.unit+'"]'); if(t) t.textContent = b.checked ? '✓' : ''; if(b.checked) n++; });
+    document.getElementById('progText').textContent = n+' of '+boxes.length+' units marked as studied';
+    document.getElementById('progBar').style.width = (100*n/boxes.length)+'%';
+  }
+  boxes.forEach(b=>{ b.checked = store.get('cyb211-studied-'+b.dataset.unit)==='1'; b.addEventListener('change',()=>{ store.set('cyb211-studied-'+b.dataset.unit, b.checked?'1':'0'); refresh(); }); });
+  refresh();
+  // Scroll spy
+  const links = [...list.querySelectorAll('a')];
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+en.target.id)); } });
+  },{rootMargin:'-30% 0px -65% 0px'});
+  document.querySelectorAll('section.unit[data-toc]').forEach(s=>obs.observe(s));
+  // Back to top
+  const tt=document.getElementById('toTop');
+  addEventListener('scroll',()=>tt.classList.toggle('show', scrollY>800),{passive:true});
+  tt.addEventListener('click',()=>scrollTo({top:0}));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYB211 Practice Quiz</title>
+<meta name="description" content="50-question CYB211 Introduction to Cybersecurity and Strategy quiz with instant feedback and explanations from the course textbook.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470; --border:#e2dfd6;
+  --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --good:#16794a; --good-soft:#e2f4ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a5b00; --warn-soft:#fdf1dc;
+  --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+    --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+    --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+  --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+  --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:0 0 6px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:11px 18px;border-radius:999px;font:600 15px var(--font);cursor:pointer;text-decoration:none;min-height:44px}
+.btn.small{padding:6px 12px;font-size:14px;min-height:34px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
+.tag.type{background:var(--surface-2);color:var(--muted)}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.score .s{background:var(--surface-2);border-radius:10px;padding:7px 6px;text-align:center;min-width:0}
+.score .s b{display:block;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.score .s span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.score .s.right b{color:var(--good)} .score .s.wrong b{color:var(--bad)}
+.score .s.pct b.ok{color:var(--good)} .score .s.pct b.low{color:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border)}
+.dot.r{background:var(--good);border-color:var(--good)}
+.dot.w{background:var(--bad);border-color:var(--bad)}
+.dot.cur{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:-10px 0 16px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.hist{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.hist th,.hist td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+.hist th{color:var(--muted);font-weight:600;font-size:13px}
+.histwrap{overflow-x:auto;margin-top:6px}
+.qtext{font-size:18.5px;font-weight:600;line-height:1.45;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:12px;padding:12px 14px;font:16px/1.45 var(--font);cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--surface-2);font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;border:2px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);color:var(--text);font:16px/1.5 var(--font)}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.neutral{background:var(--surface-2)}
+.fb h3{margin:0 0 6px;font-size:17px}
+.fb.good h3{color:var(--good)} .fb.bad h3{color:var(--bad)}
+.fb h4{margin:14px 0 4px;font-size:15px}
+.fb ul{margin:4px 0;padding-left:20px}
+.fb li{margin:4px 0}
+.src{font-size:13.5px;color:var(--muted);margin-top:10px}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text)}
+.extra{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result-big{font-size:46px;font-weight:800;line-height:1;margin:8px 0}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.units{display:grid;gap:8px;margin:12px 0}
+.urow{display:grid;grid-template-columns:1fr 54px;gap:4px 10px;align-items:center;font-size:14.5px}
+.urow .ub{grid-column:1/-1;height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.urow .ub span{display:block;height:100%}
+.revise{margin:8px 0;padding-left:20px}
+.revise li{margin:6px 0}
+.hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+kbd{font:12px var(--font);border:1px solid var(--border);border-radius:5px;padding:0 5px;background:var(--surface-2)}
+@media (max-width:520px){ .card{padding:18px 16px} .qtext{font-size:17.5px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <a class="btn small" href="summary.html">Study notes</a>
+</div></div>
+<div class="wrap"><div class="card" id="app" aria-live="polite"></div></div>
+
+<script>
+/* ===== Question bank: every answer is checked against the CYB211 textbook ===== */
+const UNITS = {
+  m1u1:"M1 U1 · Introduction to Cybersecurity",
+  m1u2:"M1 U2 · Cyber Crime: Vulnerabilities",
+  m2u1:"M2 U1 · CIA Triad Tools",
+  m2u2:"M2 U2 · Types of Cyber Attacks",
+  m3u1:"M3 U1 · Introduction to Network",
+  m3u2:"M3 U2 · Network & Data Security",
+  m4u1:"M4 U1 · Introduction to Cybercrime",
+  m4u2:"M4 U2 · Impact & Challenges",
+  m4u3:"M4 U3 · Law Enforcement Role",
+  m4u4:"M4 U4 · Trends & Policy",
+  m5u1:"M5 U1 · Incidence Discovery",
+  m5u2:"M5 U2 · Incident Management Cycle"
+};
+const Q = [
+/* M1 U1 */
+{id:1,unit:"m1u1",type:"mcq",
+ q:"Which part of the CIA triad is described as “roughly equivalent to privacy”?",
+ options:[
+  {t:"Confidentiality",ok:true},
+  {t:"Integrity",why:"Integrity is about the consistency, accuracy and trustworthiness of data over its lifecycle."},
+  {t:"Availability",why:"Availability means information is consistently and readily accessible for authorised parties."},
+  {t:"Authentication",why:"Authentication is a confidentiality tool (Module 2), not one of the three CIA principles."}],
+ explain:"“Roughly equivalent to privacy, confidentiality measures are designed to prevent sensitive information from unauthorised access attempts.”",
+ src:"M1 U1, p. 16"},
+{id:2,unit:"m1u1",type:"mcq",
+ q:"A bank keeps redundant servers with failover and RAID, and has a business-continuity plan. Which CIA goal do these best practices mainly support?",
+ options:[
+  {t:"Availability",ok:true},
+  {t:"Confidentiality",why:"Confidentiality practices include encryption, 2FA and access control lists."},
+  {t:"Integrity",why:"Integrity practices include backups, version control, data logs and checksums."},
+  {t:"Non-repudiation",why:"This isn’t one of the three CIA elements in the textbook."}],
+ explain:"Best practices for Availability: “Use preventive measures, such as redundancy, failover and RAID… Have a data recovery and business continuity plan in place”.",
+ src:"M1 U1, p. 17"},
+{id:3,unit:"m1u1",type:"mcq",
+ q:"Users stop being careful because they assume their security tools will protect them. Which cybersecurity “bottleneck” is this?",
+ options:[
+  {t:"False sense of security",ok:true},
+  {t:"Cost",why:"Cost is about the expense of hardware, licences, updates and skilled staff."},
+  {t:"Complexity",why:"Complexity is about systems being intricate and needing specialist skills."},
+  {t:"Regular updates",why:"This bottleneck is about updates being disruptive or introducing bugs."}],
+ explain:"“The presence of cybersecurity measures can sometimes lead to complacency among users and organisations. This false sense of security can result in reduced vigilance”.",
+ src:"M1 U1, p. 15"},
+{id:4,unit:"m1u1",type:"fill",
+ q:"Fill in the gap: Using checksums, version control and backup and recovery services are best practices for implementing ________ in the CIA triad.",
+ answers:["integrity"],
+ explain:"Integrity best practices: train staff on compliance; “Use backup and recovery software and services”; “Use version control, access control, security control, data logs and checksums.”",
+ src:"M1 U1, p. 17; ITA p. 17"},
+{id:5,unit:"m1u1",type:"mcq",
+ q:"According to the textbook, how did cyber threats evolve over time?",
+ options:[
+  {t:"Early threats were mainly viruses and phishing; modern threats include sophisticated ransomware, malicious AI and large-scale data breaches",ok:true},
+  {t:"Early threats were ransomware; modern threats are mainly viruses",why:"This reverses the order."},
+  {t:"Threats have stayed the same; only defences changed",why:"The textbook stresses that both attacks and defences evolved."},
+  {t:"Early threats were AI-based and modern threats are simple phishing",why:"Malicious AI is listed as a MODERN threat."}],
+ explain:"“Early cyber threats were primarily viruses and phishing attacks, while modern threats include sophisticated ransomware, malicious AI, and large-scale data breaches.” Defences moved from basic antivirus to threat intelligence and incident response.",
+ src:"M1 U1, p. 13"},
+/* M1 U2 */
+{id:6,unit:"m1u2",type:"mcq",
+ q:"An attacker sends an application more data than its memory buffer can hold, overwriting nearby memory addresses. What is this?",
+ options:[
+  {t:"Buffer overflow",ok:true},
+  {t:"Security misconfiguration",why:"Misconfiguration is weakness from default settings, missing patches or poor access control."},
+  {t:"Session hijacking",why:"Session hijacking steals session cookies."},
+  {t:"DNS spoofing",why:"DNS spoofing poisons a DNS resolver’s cache to give a wrong IP address."}],
+ explain:"Buffer overflow: “An application that stores information in more space than its buffer’s capacity is abused to control and exploit other similar addresses, overwriting data on those buffer addresses.”",
+ src:"M1 U2, p. 21"},
+{id:7,unit:"m1u2",type:"mcq",
+ q:"A company runs servers with default passwords and outdated, unpatched software. Which vulnerability is this?",
+ options:[
+  {t:"Security misconfiguration",ok:true},
+  {t:"Buffer overflow",why:"Buffer overflow is about overfilling a memory buffer."},
+  {t:"Injection vulnerability",why:"Injection is an application passing untrusted data to an interpreter (e.g., SQL)."},
+  {t:"Exposure of sensitive data",why:"That is the breach of sensitive information at rest or in transit. The cause here is poor configuration."}],
+ explain:"Security misconfiguration arises from “leaving default settings enabled, failing to apply security patches, or improperly managing access controls”, for example “utilising default framework settings and passwords, running outdated software”.",
+ src:"M1 U2, p. 22"},
+{id:8,unit:"m1u2",type:"mcq",
+ q:"Which parsers does the textbook name as the most common targets of injection vulnerabilities?",
+ options:[
+  {t:"SQL and XML parsers",ok:true},
+  {t:"Image and video decoders",why:"These aren’t named as injection targets."},
+  {t:"Keyboard and mouse drivers",why:"These aren’t mentioned."},
+  {t:"Printer queues",why:"These aren’t mentioned."}],
+ explain:"“An application transmitting untrusted information to a translator is an example of an injection vulnerability… SQL and XML parsers and program contentions are, most often, the aims and targets of this kind of an attack.”",
+ src:"M1 U2, p. 21"},
+{id:9,unit:"m1u2",type:"fill",
+ q:"Fill in the gap: “Digital security ________ are weaknesses in systems, networks, or software that can be exploited by attackers to gain unauthorised access, disrupt operations, or steal data.”",
+ answers:["vulnerabilities","vulnerability"],
+ explain:"“Digital security vulnerabilities are weaknesses in systems, networks, or software that can be exploited by attackers”. They come from software flaws, misconfigurations, weak passwords and human error.",
+ src:"M1 U2, p. 21"},
+/* M2 U1 */
+{id:10,unit:"m2u1",type:"mcq",
+ q:"Which list gives the textbook’s tools for CONFIDENTIALITY?",
+ options:[
+  {t:"Encryption, access control, authentication, authorisation and physical security",ok:true},
+  {t:"Backups, checksums and data correcting codes",why:"These are the INTEGRITY tools."},
+  {t:"Physical and computational redundancies",why:"These are the AVAILABILITY tools."},
+  {t:"Firewalls, IDS and IPS only",why:"These appear in later units (detection). The confidentiality figure lists the five tools in the correct option."}],
+ explain:"The ITA: “The tools used to ensure confidentiality are access control, encryption, authentication, authorisation and physical security.”",
+ src:"M2 U1, pp. 27, 30"},
+{id:11,unit:"m2u1",type:"mcq",
+ q:"What is the difference between symmetric and asymmetric encryption?",
+ options:[
+  {t:"Symmetric uses the same key for encryption and decryption; asymmetric uses a public key to encrypt and a private key to decrypt",ok:true},
+  {t:"Symmetric uses two keys; asymmetric uses one",why:"This reverses them."},
+  {t:"Asymmetric is faster than symmetric",why:"The textbook says symmetric is “fast and efficient” and asymmetric is “slower”."},
+  {t:"Symmetric needs no key exchange at all",why:"Symmetric encryption requires “secure key exchange”, which is its main difficulty."}],
+ explain:"“Symmetric key cryptography uses the same key for both encryption and decryption, making it fast and efficient, but requiring secure key exchange. Asymmetric key cryptography uses a pair of keys: a public key for encryption and a private key for decryption, offering secure key distribution but being slower.”",
+ src:"M2 U1, p. 27"},
+{id:12,unit:"m2u1",type:"mcq",
+ q:"A system first confirms that you are really Ada, then checks whether Ada is allowed to open the payroll file. The second step is called:",
+ options:[
+  {t:"Authorisation",ok:true},
+  {t:"Authentication",why:"Authentication is the FIRST step, confirming identity. Authorisation then decides permissions."},
+  {t:"Encryption",why:"Encryption makes data unreadable to unauthorised users. It doesn’t decide permissions."},
+  {t:"Checksum",why:"A checksum verifies the integrity of data."}],
+ explain:"“Authorisation is a security mechanism which gives permission to do or have something… It is normally preceded by authentication for user identity verification.”",
+ src:"M2 U1, pp. 28, 30"},
+{id:13,unit:"m2u1",type:"mcq",
+ q:"Logging in with a fingerprint uses which authentication factor?",
+ options:[
+  {t:"Something the person is",ok:true},
+  {t:"Something the person has",why:"Examples are a smart card or radio key."},
+  {t:"Something the person knows",why:"An example is a password."},
+  {t:"Something the person shares",why:"This isn’t one of the textbook’s factors."}],
+ explain:"Authentication is based on “Something the person has (like a smart card…), Something the person knows (like a password), Something the person is (like a human with a fingerprint).”",
+ src:"M2 U1, p. 28"},
+{id:14,unit:"m2u1",type:"fill",
+ q:"Fill in the gap: A ________ is a numerical value used to verify the integrity of a file or a data transfer; even flipping a single bit is likely to change it.",
+ answers:["checksum","check sum"],
+ explain:"“A checksum is a numerical value used to verify the integrity of a file or a data transfer… even a small change to the input file (such as flipping a single bit) is likely to result in a different output value.”",
+ src:"M2 U1, pp. 29–30"},
+/* M2 U2 */
+{id:15,unit:"m2u2",type:"mcq",
+ q:"An attacker places false data in a DNS resolver’s cache so that it returns the wrong IP address and diverts traffic. What is this attack?",
+ options:[
+  {t:"DNS spoofing",ok:true},
+  {t:"Session hijacking",why:"Session hijacking steals session cookies."},
+  {t:"Brute force",why:"Brute force uses trial-and-error guessing."},
+  {t:"File inclusion",why:"File inclusion abuses include functionality on a web server."}],
+ explain:"“DNS Spoofing… data is introduced into a DNS resolver’s cache, causing the name server to return an incorrect IP address, diverting traffic to the attacker’s computer”. It can go undetected for a long time.",
+ src:"M2 U2, p. 34"},
+{id:16,unit:"m2u2",type:"mcq",
+ q:"Which attack lets an attacker sit between client and server, reading, inserting and modifying the data in the connection?",
+ options:[
+  {t:"Man-in-the-middle",ok:true},
+  {t:"Denial of Service",why:"DoS makes a resource unavailable by flooding or crashing it."},
+  {t:"Phishing",why:"Phishing tricks users by impersonating a trustworthy entity."},
+  {t:"Trojan horse",why:"A Trojan is malware disguised as a normal application."}],
+ explain:"Man-in-the-middle “allows an attacker to intercept the connection between client and server and acts as a bridge between them… an attacker will be able to read, insert and modify the data”.",
+ src:"M2 U2, p. 36"},
+{id:17,unit:"m2u2",type:"mcq",
+ q:"What best distinguishes a WORM from a VIRUS, according to the textbook?",
+ options:[
+  {t:"A worm’s primary function is to replicate itself to spread to uninfected computers, often via email attachments; a virus spreads by inserting copies of itself into other programs when executed",ok:true},
+  {t:"A worm pretends to be a useful application",why:"That describes a Trojan horse."},
+  {t:"A virus cannot replicate itself",why:"A virus IS “a self-replicating malicious computer program”."},
+  {t:"A worm only attacks websites",why:"Worms are system-based attacks, not web-based."}],
+ explain:"Virus: “self-replicating… replicates by inserting copies of itself into other computer programs when executed.” Worm: “primary function is to replicate itself to spread to uninfected computers… Worms often originate from email attachments that appear to be from trusted senders.”",
+ src:"M2 U2, p. 36"},
+{id:18,unit:"m2u2",type:"mcq",
+ q:"A DoS attack whose goal is to saturate the target’s bandwidth, measured in bits per second, is a:",
+ options:[
+  {t:"Volume-based attack",ok:true},
+  {t:"Protocol attack",why:"Protocol attacks consume server resources and are measured in packets."},
+  {t:"Application layer attack",why:"Application layer attacks aim to crash the web server and are measured in requests per second."},
+  {t:"Brute-force attack",why:"Brute force is password guessing, not a DoS classification."}],
+ explain:"“Volume-based attacks - Their goal is to saturate the bandwidth of the attacked site, and is measured in bits per second.”",
+ src:"M2 U2, p. 35"},
+{id:19,unit:"m2u2",type:"fill",
+ q:"Fill in the gap: A ________ horse appears to be a normal application, but when opened it runs malicious code in the background.",
+ answers:["trojan"],
+ explain:"Trojan Horse: “It misleads the user about its true intent. It appears to be a normal application, but when opened/executed, some malicious code will run in the background.”",
+ src:"M2 U2, p. 36"},
+/* M3 U1 */
+{id:20,unit:"m3u1",type:"mcq",
+ q:"Which protocol is CONNECTION-ORIENTED and guarantees safe delivery with error detection and correct ordering?",
+ options:[
+  {t:"TCP",ok:true},
+  {t:"UDP",why:"UDP is connectionless with no error detection. That makes it very fast but unreliable."},
+  {t:"IP",why:"IP is connectionless and does not guarantee delivery or do error detection."},
+  {t:"SNMP",why:"SNMP is an application protocol for network management."}],
+ explain:"“TCP provides a basic service by using IP packets that guarantees safe delivery: error detection, safe data transmission, and assurance that data are received in the correct order… (connection-oriented protocol).”",
+ src:"M3 U1, p. 46"},
+{id:21,unit:"m3u1",type:"mcq",
+ q:"Why is UDP useful for sending small, repetitive data such as time information?",
+ options:[
+  {t:"It doesn’t require further verification, so it is very fast",ok:true},
+  {t:"It guarantees delivery in the correct order",why:"That is TCP. UDP has no error detection."},
+  {t:"It uses only one port",why:"UDP also provides 65,536 ports."},
+  {t:"It encrypts all data automatically",why:"Encryption isn’t a UDP feature."}],
+ explain:"UDP is a “Connectionless protocol, without any error detection facility… The main interest of UDP is that, since it does not require further verification, it is very fast. Useful for sending small-sized data in a repetitive way, such as time information.”",
+ src:"M3 U1, p. 46"},
+{id:22,unit:"m3u1",type:"mcq",
+ q:"According to Table 1, which port number is used by HTTP?",
+ options:[
+  {t:"80",ok:true},
+  {t:"25",why:"Port 25 is SMTP (e-mail)."},
+  {t:"110",why:"Port 110 is POP3 (e-mail)."},
+  {t:"23",why:"Port 23 is Telnet."}],
+ explain:"Table 1, Applications with Port Numbers: HTTP 80; FTP 20 and 21; Gopher 70; SMTP 25; POP3 110; Telnet 23; Finger 79.",
+ src:"M3 U1, p. 42 (Table 1)"},
+{id:23,unit:"m3u1",type:"mcq",
+ q:"Which device links two SIMILAR LANs that use the SAME protocol?",
+ options:[
+  {t:"Bridge",ok:true},
+  {t:"Router",why:"A router connects DIFFERENT types of networks using different protocols."},
+  {t:"Gateway",why:"A gateway connects two different systems by translating between protocols."},
+  {t:"Modem",why:"A modem isn’t among the textbook’s interconnection devices."}],
+ explain:"“Bridge: a computer or device that links two similar LANs based on the same protocol.” A router connects different networks, and a B-router combines both functions.",
+ src:"M3 U1, p. 44"},
+{id:24,unit:"m3u1",type:"mcq",
+ q:"Which TCP/IP layer combines the functions of the OSI application, presentation and session layers, and uses HTTP, FTP and SMTP?",
+ options:[
+  {t:"Application layer",ok:true},
+  {t:"Transport layer",why:"The transport layer is based on TCP and UDP."},
+  {t:"Internet layer",why:"The internet layer is built on IP, “at the heart of TCP/IP”."},
+  {t:"Network layer",why:"The network layer covers the OSI physical, data link and network layers."}],
+ explain:"“Application layer: Combines the functions of the OSI application, presentation, and session layers. Protocols involved in this layer: HTTP, FTP, SMTP, etc.”",
+ src:"M3 U1, pp. 44–45"},
+{id:25,unit:"m3u1",type:"fill",
+ q:"Fill in the gap: The Domain Name ________ (DNS) translates mnemonic textual Internet addresses into numeric Internet addresses.",
+ answers:["system"],
+ explain:"“Domain Name System (DNS): Mnemonic textual addresses are provided to facilitate the manipulation of Internet addresses. DNS servers are responsible for translating mnemonic textual Internet addresses into hard numeric Internet addresses.”",
+ src:"M3 U1, p. 41"},
+/* M3 U2 */
+{id:26,unit:"m3u2",type:"mcq",
+ q:"Sender A wants to send a secret message to receiver B using asymmetric (public key) encryption. Which key does A use to ENCRYPT?",
+ options:[
+  {t:"B’s public key",ok:true},
+  {t:"A’s private key",why:"Encrypting with the sender’s private key is how a DIGITAL SIGNATURE is made, not secret messaging."},
+  {t:"B’s private key",why:"Only B knows B’s private key. B uses it to DECRYPT."},
+  {t:"A shared symmetric key sent by post",why:"That is symmetric encryption, which asymmetric encryption avoids."}],
+ explain:"“A will encrypt the message using B’s public key, as the public key is known to everyone… As soon as the message is received by B, he will use his private key to decrypt the message”.",
+ src:"M3 U2, p. 52"},
+{id:27,unit:"m3u2",type:"mcq",
+ q:"How is a digital signature created?",
+ options:[
+  {t:"By encrypting the data with the sender’s private key; the receiver decrypts it with the sender’s public key and compares it with the original",ok:true},
+  {t:"By encrypting the data with the receiver’s public key",why:"That is how you send a secret message, not how you sign."},
+  {t:"By hiding the message inside an image",why:"That is steganography."},
+  {t:"By sending only a hash instead of the data",why:"That is a message digest (e.g., MD5)."}],
+ explain:"“The digital signature is created by encrypting the data with the private key of the sender… The receiver can decrypt the signature with the public key of the sender.” It validates the data, authenticates the sender and prevents later denial.",
+ src:"M3 U2, p. 52"},
+{id:28,unit:"m3u2",type:"mcq",
+ q:"A message is hidden in the least significant bits of an image’s pixels so the change is invisible. This technique is:",
+ options:[
+  {t:"Steganography",ok:true},
+  {t:"Encryption",why:"Encryption makes data unreadable but doesn’t hide that a message exists."},
+  {t:"Message digest",why:"A message digest sends a hash value for comparison."},
+  {t:"Digital signature",why:"A digital signature validates and authenticates. It doesn’t hide messages."}],
+ explain:"Steganography hides secret messages in a file “such that the embedded message is invisible”. If the 3 least significant bits of a pixel’s 24 bits are altered, “every pixel can be used to hide 3 bits of information.”",
+ src:"M3 U2, p. 53"},
+{id:29,unit:"m3u2",type:"mcq",
+ q:"Which is the textbook’s example of a message digest?",
+ options:[
+  {t:"MD5 hashing",ok:true},
+  {t:"OpenStego",why:"OpenStego is steganography software."},
+  {t:"One Time Password (OTP)",why:"OTP is a two-factor authentication method."},
+  {t:"RAID",why:"RAID is an availability measure."}],
+ explain:"“In this scheme, actual data is not sent; in its place, a hash value is calculated and sent… An example of a Message Digest is MD5 hashing. It is mostly used in authentication”.",
+ src:"M3 U2, p. 51"},
+{id:30,unit:"m3u2",type:"fill",
+ q:"Fill in the gap: A password sent by SMS that can be used only once, as an extra layer on top of username and password, is called a One ________ Password (OTP).",
+ answers:["time"],
+ explain:"“One Time Password(OTP), as the name suggest it is a password which can be used one time only and is sent to the user as an SMS or an email… It is known as a two-factor authentication method”.",
+ src:"M3 U2, p. 51"},
+/* M4 U1 */
+{id:31,unit:"m4u1",type:"mcq",
+ q:"Which category of cybercrime does the textbook describe as the LEAST common but MOST serious, also called cyber terrorism?",
+ options:[
+  {t:"Government",ok:true},
+  {t:"Individual",why:"Individual cybercrime involves things like cyberstalking and distributing illegal content."},
+  {t:"Property",why:"Property cybercrime involves stealing bank or card details."},
+  {t:"Corporate",why:"This isn’t one of the textbook’s three categories."}],
+ explain:"“Government: This is the smallest common cybercrime, but it is the most serious offence. A crime contrary to the government is also identified as cyber terrorism.”",
+ src:"M4 U1, p. 60"},
+{id:32,unit:"m4u1",type:"mcq",
+ q:"A network of malware-infected devices (“zombies”) remotely controlled by a “bot herder” is a:",
+ options:[
+  {t:"Botnet",ok:true},
+  {t:"Exploit kit",why:"An exploit kit is a ready-made tool that exploits software bugs."},
+  {t:"PUP",why:"A PUP is a potentially unwanted program such as adware or spyware."},
+  {t:"Firewall",why:"A firewall is a defensive tool."}],
+ explain:"“A botnet is a network of compromised devices, often called ‘bots’ or ‘zombies,’ that are controlled by a malicious actor, known as a botmaster or bot herder.”",
+ src:"M4 U1, p. 60"},
+{id:33,unit:"m4u1",type:"mcq",
+ q:"Who were the “phreakers” of the 1970s?",
+ options:[
+  {t:"Tech-savvy people who exploited computerised phone systems to get long-distance calls, the first hackers",ok:true},
+  {t:"FBI agents who seized computers in Operation Sundevil",why:"Operation Sundevil (1990) was the FBI crackdown, not the phreakers."},
+  {t:"Founders of the Electronic Frontier Foundation",why:"The EFF was formed to defend consumers’ rights against wrongful prosecution."},
+  {t:"Social media cyberstalkers",why:"Cyberstalking is a modern type of cybercrime, unrelated to 1970s phone hacking."}],
+ explain:"“Tech-savvy people recognised as ‘phreakers’ found a way to pay for lengthy distance calls over a series of codes. They were the initial hackers”.",
+ src:"M4 U1, p. 59"},
+{id:34,unit:"m4u1",type:"fill",
+ q:"Fill in the gap: ________ kits are ready-made tools, bought on dark-web forums, that use a weakness (a bug in software code) to gain control of a user’s computer.",
+ answers:["exploit"],
+ explain:"“Exploit kits need a weakness (bug in the code of a software) to gain control of a user’s computer. They are readymade tools that criminals can buy online… obtainable on dark web hacking forums.”",
+ src:"M4 U1, p. 62"},
+/* M4 U2 */
+{id:35,unit:"m4u2",type:"mcq",
+ q:"Investigators cannot find which country a cybercriminal, their infrastructure or the evidence is in, because of cryptocurrency, the dark web and cloud storage. Which challenge is this?",
+ options:[
+  {t:"Loss of location",ok:true},
+  {t:"Loss of data",why:"Loss of data concerns data retention and encryption."},
+  {t:"Mutual Legal Assistance delays",why:"MLA concerns slow sharing of evidence between countries."},
+  {t:"Emotional impact",why:"That is an impact on individuals, not an investigative challenge."}],
+ explain:"Loss of location: with cryptocurrencies and the Dark Web, “law enforcement may no longer establish the physical location of the cybercriminal, the cybercriminal infrastructure or electronic evidence”, and cloud data may sit in different jurisdictions.",
+ src:"M4 U2, p. 68"},
+{id:36,unit:"m4u2",type:"mcq",
+ q:"Which two cross-border cyberattacks of unprecedented scale in 2017 does the textbook cite?",
+ options:[
+  {t:"WannaCry and NotPetya",ok:true},
+  {t:"Operation Sundevil and ARPANET",why:"Operation Sundevil was a 1990 FBI operation, and ARPANET was an early network."},
+  {t:"Target and Snort",why:"The Target breach is cited in Module 5, and Snort is an IDS tool."},
+  {t:"MD5 and SNMP",why:"These are a hash algorithm and a network protocol."}],
+ explain:"Large-scale attacks challenge international cooperation, “underlined by WannaCry and NotPetya, two cross-border cyber-attacks of unprecedented scale that took place in 2017.”",
+ src:"M4 U2, p. 70"},
+{id:37,unit:"m4u2",type:"mcq",
+ q:"According to the textbook, which form of cybercrime do teenagers fear MOST?",
+ options:[
+  {t:"Cyberbullying",ok:true},
+  {t:"Identity theft",why:"Identity theft is discussed, but the textbook says teenagers fear cyberbullying most."},
+  {t:"Exploit kits",why:"These are attacker tools, not what the textbook says teenagers fear."},
+  {t:"DNS spoofing",why:"Not mentioned in relation to teenagers."}],
+ explain:"“According to the literature, teenagers fear cyberbullying most.” Social media such as Facebook and Twitter, and messaging apps such as WhatsApp, are common platforms.",
+ src:"M4 U2, p. 66"},
+/* M4 U3 */
+{id:38,unit:"m4u3",type:"mcq",
+ q:"Which type of cybercrime law covers jurisdiction, investigative powers, rules of evidence, wiretapping, search and seizure, and data preservation?",
+ options:[
+  {t:"Procedural law",ok:true},
+  {t:"Substantive law",why:"Substantive law defines rights, responsibilities and what is illegal."},
+  {t:"Preventive law",why:"Preventive law focuses on regulation and risk mitigation (e.g., GDPR)."},
+  {t:"Contract law",why:"This isn’t one of the three types of cybercrime law."}],
+ explain:"“Procedural cybercrime law includes provisions on jurisdiction and investigative powers, rules of evidence and criminal procedure that relate to data collection, wiretapping, search and seizure, data preservation and data retention.”",
+ src:"M4 U3, p. 75"},
+{id:39,unit:"m4u3",type:"mcq",
+ q:"The principle “nullum crimen sine lege” (no crime without law) belongs to which type of law?",
+ options:[
+  {t:"Substantive law",ok:true},
+  {t:"Procedural law",why:"Procedural law is about HOW substantive law is applied and enforced."},
+  {t:"Preventive law",why:"Preventive law is about regulation and reducing harm."},
+  {t:"International trade law",why:"Not discussed in this unit."}],
+ explain:"Under Substantial Law: “Pursuant to the moral principle of nullum crimen sine lege… a person cannot be punished for an act that was not proscribed by law at the time the person committed the act.”",
+ src:"M4 U3, p. 75"},
+{id:40,unit:"m4u3",type:"mcq",
+ q:"The EU General Data Protection Regulation (2016) is the textbook’s example of which kind of law?",
+ options:[
+  {t:"Preventive law",ok:true},
+  {t:"Substantive law",why:"Substantive law defines rights, duties and prohibited acts."},
+  {t:"Procedural law",why:"Procedural law governs investigation and prosecution processes."},
+  {t:"Criminal procedure only",why:"Criminal procedure is part of procedural law."}],
+ explain:"“Preventive law focuses on regulation and risk mitigation… Data protection laws (e.g., the EU General Data Protection Regulation of 2016, and the African Union Convention on CyberSecurity and Personal Data Protection of 2014…)”.",
+ src:"M4 U3, p. 76"},
+{id:41,unit:"m4u3",type:"mcq",
+ q:"According to the textbook, who is responsible for setting an organisation’s cybersecurity agenda?",
+ options:[
+  {t:"Business leaders and board members",ok:true},
+  {t:"Only the IT helpdesk",why:"The textbook places this responsibility on business leaders and board members."},
+  {t:"Law enforcement agencies",why:"Law enforcement is a partner, but it doesn’t set an organisation’s agenda."},
+  {t:"Customers",why:"Customers are not given this role."}],
+ explain:"“Business leaders and board members have an important role to play. It is their responsibility to set the cybersecurity agendas for their organisations and decide on the appropriate investments in people, processes and technologies.”",
+ src:"M4 U3, p. 74"},
+/* M4 U4 */
+{id:42,unit:"m4u4",type:"mcq",
+ q:"According to the main text, which five countries did Time magazine list as hotspots for cybercrime and cyber operations?",
+ options:[
+  {t:"Russia, China, Brazil, Nigeria and Vietnam",ok:true},
+  {t:"Russia, China, Kenya, Nigeria and Malaysia",why:"This list appears in the in-text answer, but it contradicts the main text on p. 80, which names Brazil and Vietnam."},
+  {t:"USA, UK, France, Germany and Japan",why:"Not the textbook’s list."},
+  {t:"India, Ghana, Brazil, Mexico and Egypt",why:"Not the textbook’s list."}],
+ explain:"“Time magazine (Rayman, 2014) listed five hotspots in the world for cybercrime and cyber operations: Russia, China, Brazil, Nigeria, and Vietnam.” Nigerian cybercriminals are known for email scams.",
+ src:"M4 U4, p. 80"},
+{id:43,unit:"m4u4",type:"mcq",
+ q:"Which is one of the three priorities in the 2015 US White House cybersecurity legislative proposals?",
+ options:[
+  {t:"Establish a national data breach reporting protocol for businesses",ok:true},
+  {t:"Ban the use of cloud computing",why:"Cloud computing is discussed as a trend, and its benefits are noted."},
+  {t:"Make encryption illegal",why:"Not among the three priorities."},
+  {t:"Remove law enforcement from cyber investigations",why:"The opposite: modernise law enforcement capabilities."}],
+ explain:"The priorities: “(1) enable cybersecurity information sharing… (2) modernise law enforcement capabilities to conduct cyber investigations; and (3) establish a nation data breach reporting protocol for businesses”.",
+ src:"M4 U4, p. 80"},
+/* M5 U1 */
+{id:44,unit:"m5u1",type:"mcq",
+ q:"What is the key difference between an IDS and an IPS?",
+ options:[
+  {t:"An IDS detects and alerts (passive); an IPS also blocks threats by dropping packets or ending sessions (active)",ok:true},
+  {t:"An IPS only alerts, while an IDS blocks threats",why:"This reverses them."},
+  {t:"They are identical",why:"The ITA clearly distinguishes them."},
+  {t:"An IDS monitors only a single host",why:"That describes a HIDS. An IDS can be network-based."}],
+ explain:"The ITA: “IDS primarily focus on detecting and alerting, while IPS goes a step further by actively blocking or mitigating threats. Essentially, IDS is a passive monitoring system, while IPS is an active control system.”",
+ src:"M5 U1, pp. 90, 92"},
+{id:45,unit:"m5u1",type:"mcq",
+ q:"Why is classic antivirus alone not enough against many modern threats?",
+ options:[
+  {t:"Much malware is polymorphic, changing with the host’s behaviour, so it is hard to detect with static signatures",ok:true},
+  {t:"Antivirus software is illegal in many countries",why:"Not stated. The textbook says antivirus should still be deployed."},
+  {t:"Antivirus only protects networks, not hosts",why:"Antivirus is host-based protection."},
+  {t:"Antivirus deletes all files",why:"Not stated."}],
+ explain:"“Many malwares today are polymorphic (they change depending on the behaviour of the host), which makes it hard to detect based on static signatures by classic anti-viruses. Advanced endpoint protection tools investigate suspicious behaviour”.",
+ src:"M5 U1, p. 91"},
+{id:46,unit:"m5u1",type:"mcq",
+ q:"Which feature of a host-based IDS (HIDS) watches for changes to critical system files?",
+ options:[
+  {t:"File integrity monitoring",ok:true},
+  {t:"Log analysis",why:"Log analysis examines system and application logs for suspicious activity."},
+  {t:"Alerting and reporting",why:"This notifies administrators about detected events."},
+  {t:"Local monitoring",why:"This means HIDS runs on the individual host. It isn’t the file-change feature."}],
+ explain:"“File Integrity Monitoring: HIDS can monitor for changes to critical system files, which can be an indicator of malicious activity.”",
+ src:"M5 U1, p. 91"},
+{id:47,unit:"m5u1",type:"fill",
+ q:"Fill in the gap: Training every staff member to spot and report suspicious activity turns them into your “human ________”.",
+ answers:["firewall"],
+ explain:"“People are often considered the weakest link… They have, however, also the greatest potential to help an organisation detect and identify cybersecurity incidents… Turn them into your human firewall!”",
+ src:"M5 U1, p. 89"},
+/* M5 U2 */
+{id:48,unit:"m5u2",type:"mcq",
+ q:"What is the correct order of the incident response lifecycle phases?",
+ options:[
+  {t:"Preparation → Detection and Analysis → Containment, Eradication and Recovery → Post-Incident Activity",ok:true},
+  {t:"Detection → Preparation → Recovery → Containment",why:"Preparation comes first, and containment comes before recovery."},
+  {t:"Containment → Preparation → Post-Incident Activity → Detection",why:"This order is scrambled."},
+  {t:"Post-Incident Activity → Detection → Preparation → Recovery",why:"Post-incident activity (lessons learned) comes LAST."}],
+ explain:"The ITA lists “Incident Preparation, Incident Detection and Analysis, Incident Containment, Eradication and Recovery, and Incident Post-Incident Activity phase.”",
+ src:"M5 U2, pp. 95–98, 102"},
+{id:49,unit:"m5u2",type:"mcq",
+ q:"What is the long-standing universal model for incident response?",
+ options:[
+  {t:"Protect, detect and respond",ok:true},
+  {t:"Confidentiality, integrity and availability",why:"That is the CIA triad, a model for information security policy."},
+  {t:"Plan, do, check, act",why:"Not the textbook’s model."},
+  {t:"Encrypt, sign and hide",why:"Not a model in the textbook."}],
+ explain:"The ITA: “The model is to protect, detect and respond.” NIST describes its response model as “contain, eradicate and recover”.",
+ src:"M5 U2, pp. 99–102"},
+{id:50,unit:"m5u2",type:"mcq",
+ q:"Where and when was the original Computer Emergency Response Team Coordination Centre (CERT/CC) formed?",
+ options:[
+  {t:"Late 1988 at Carnegie Mellon University, Pittsburgh",ok:true},
+  {t:"1966 at ARPANET",why:"ARPANET (1966 in the textbook) was the first network interconnection, not CERT/CC."},
+  {t:"1990 during Operation Sundevil",why:"Operation Sundevil was an FBI operation."},
+  {t:"2017 after WannaCry",why:"CERT/CC is much older."}],
+ explain:"“The original computer security incident response team, the Computer Emergency Response Team Coordination Centre (CERT/CC), was put together in late 1988 at Carnegie Mellon University in Pittsburgh, Pennsylvania.”",
+ src:"M5 U2, p. 98"}
+];
+
+/* ===== Quiz engine ===== */
+const PASS = 50; // pass mark in %
+const KEY = 'cyb211-quiz-v1';
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} },
+  clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+};
+const HKEY = 'cyb211-quiz-history';
+const history = {
+  get(){ try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } },
+  add(r){ try{ const h=history.get(); h.unshift(r); localStorage.setItem(HKEY, JSON.stringify(h.slice(0,10))); }catch(e){} }
+};
+function historyHtml(){
+  const h = history.get(); if(!h.length) return '';
+  const best = h.filter(r=>r.total===Q.length).reduce((m,r)=>Math.max(m,r.pct), -1);
+  return `<h3 style="margin:22px 0 4px">Your attempts</h3>
+    ${best>=0?`<p class="muted" style="margin:0">Best full-quiz score: <strong>${best}%</strong></p>`:''}
+    <div class="histwrap"><table class="hist"><tr><th>When</th><th>Questions</th><th>Right</th><th>Wrong</th><th>Score</th></tr>
+    ${h.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(r.label.replace(' (shuffled)',''))}</td><td style="color:var(--good)">${r.right}</td><td style="color:var(--bad)">${r.total-r.right}</td><td><strong class="${r.pct>=PASS?'pass':'fail'}">${r.pct}%</strong></td></tr>`).join('')}
+    </table></div>`;
+}
+const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
+const app = document.getElementById('app');
+let S = null; // session: {order:[ids], i, results:{id:bool}, label, optOrder:{id:[idx]}}
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){
+  return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/[’'`"“”.,!?;:()\-_/]/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/^(the|a|an)\s+/,'');
+}
+// Edit distance where swapping two neighbouring letters counts as one typo
+function dist(a,b){
+  const m=a.length,n=b.length, d=[];
+  for(let i=0;i<=m;i++){ d[i]=[i]; } for(let j=0;j<=n;j++){ d[0][j]=j; }
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+    const c = a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function tolFor(len){ return len<=3 ? 0 : len<=7 ? 1 : len<=12 ? 2 : Math.ceil(len*0.15); }
+function fillCorrect(input, answers, rejects){
+  const x = norm(input); if(!x) return false;
+  const words = x.split(' ');
+  // words that are a small edit away but mean something different (e.g. "certainty" vs "uncertainty")
+  if ((rejects||[]).some(r=>{ const rr=norm(r); return x===rr || words.includes(rr); })) return false;
+  return answers.some(a=>{
+    const y = norm(a);
+    if (x===y) return true;
+    if (dist(x,y) <= tolFor(y.length)) return true;
+    // accept the answer inside a short phrase, e.g. "it is adopted"
+    if (words.length <= y.split(' ').length + 3){
+      const re = new RegExp('(^| )'+y.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
+      if (re.test(x)) return true;
+      if (y.indexOf(' ')<0) return words.some(w=> w.length>3 && dist(w,y) <= tolFor(y.length));
+    }
+    return false;
+  });
+}
+function save(){ if(S) store.set(S); }
+
+function startSession(ids, label){
+  S = {order: ids, i: 0, results: {}, label, optOrder: {}};
+  ids.forEach(id=>{ const q=byId[id]; if(q.type==='mcq') S.optOrder[id]=shuffle(q.options.map((_,k)=>k)); });
+  save(); renderQuestion();
+}
+
+function renderStart(){
+  const saved = store.get();
+  const canResume = saved && saved.order && saved.i < saved.order.length;
+  const counts = {mcq:0,fill:0}; Q.forEach(q=>counts[q.type]++);
+  app.innerHTML = `
+    <div class="tag">CYB211 · Introduction to Cybersecurity and Strategy</div>
+    <h1 style="margin-top:10px">Practice quiz</h1>
+    <p class="muted">${Q.length} questions covering all 12 units of the textbook, one at a time with instant feedback.</p>
+    <div class="stats">
+      <div class="stat"><b>${counts.mcq}</b><span>Multiple choice</span></div>
+      <div class="stat"><b>${counts.fill}</b><span>Fill in the gap</span></div>
+    </div>
+    <ul>
+      <li><strong>Pass mark: ${PASS}%</strong> (${Math.ceil(Q.length*PASS/100)} of ${Q.length}).</li>
+      <li>Fill-in-the-gap answers accept small spelling, capital-letter and wording differences.</li>
+      <li>Many questions are scenarios that test how you apply the ideas. Every multiple-choice answer explains why each wrong option is wrong.</li>
+      <li>Every answer shows the textbook page it came from.</li>
+    </ul>
+    <div class="row" style="margin-top:16px">
+      ${canResume ? `<button class="btn primary" id="resume">Resume (question ${saved.i+1} of ${saved.order.length})</button><button class="btn" id="start">Start over</button>` : `<button class="btn primary" id="start">Start quiz</button>`}
+      <button class="btn" id="startShuf">Start shuffled</button>
+    </div>
+    <p class="hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> choose an option, <kbd>Enter</kbd> submits or goes to the next question.</p>
+    ${historyHtml()}`;
+  document.getElementById('start').onclick = ()=>startSession(Q.map(q=>q.id),'All questions');
+  document.getElementById('startShuf').onclick = ()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if (canResume) document.getElementById('resume').onclick = ()=>{ S = saved; renderQuestion(); };
+}
+
+function tally(){
+  const answered = S.order.filter(id=>id in S.results);
+  const right = answered.filter(id=>S.results[id]).length;
+  return {answered: answered.length, right, wrong: answered.length-right, left: S.order.length-answered.length,
+          pct: answered.length ? Math.round(100*right/answered.length) : null};
+}
+function scoreHtml(){
+  const t = tally();
+  const pctTxt = t.pct===null ? '–' : t.pct+'%';
+  const cls = t.pct===null ? '' : (t.pct>=PASS ? 'ok' : 'low');
+  const dots = S.order.map((id,k)=>{
+    const st = id in S.results ? (S.results[id] ? 'r' : 'w') : '';
+    return `<span class="dot ${st} ${k===S.i?'cur':''}" title="Question ${k+1}${st==='r'?': right':st==='w'?': wrong':''}"></span>`;
+  }).join('');
+  return `<div class="score" aria-label="Your score so far">
+      <div class="s right"><b>${t.right}</b><span>Right</span></div>
+      <div class="s wrong"><b>${t.wrong}</b><span>Wrong</span></div>
+      <div class="s"><b>${t.left}</b><span>To go</span></div>
+      <div class="s pct"><b class="${cls}">${pctTxt}</b><span>Score so far</span></div>
+    </div>
+    <div class="dots" aria-hidden="true">${dots}</div>
+    <div class="legend"><span><i style="background:var(--good)"></i>Right</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i style="background:var(--surface-2);border:1px solid var(--border)"></i>Not answered</span><span>Pass mark ${PASS}%</span></div>`;
+}
+function updateScore(){ const el=document.getElementById('score'); if(el) el.innerHTML = scoreHtml(); }
+
+function header(q){
+  const n = S.i+1, total = S.order.length;
+  const typeName = {mcq:'Multiple choice',fill:'Fill in the gap'}[q.type];
+  return `<div class="qhead"><span>Question ${n} of ${total}</span><span class="tag type">${typeName}</span></div>
+    <div id="score">${scoreHtml()}</div>
+    <div class="tag">${esc(UNITS[q.unit])}</div>
+    <div class="qtext">${esc(q.q)}</div>`;
+}
+
+function renderQuestion(){
+  if (S.i >= S.order.length) return renderResults();
+  const q = byId[S.order[S.i]];
+  if (q.type==='mcq'){
+    const order = S.optOrder[q.id] || q.options.map((_,k)=>k);
+    app.innerHTML = header(q) + `<div class="opts">${order.map((k,pos)=>`<button class="opt" data-k="${k}"><span class="k">${String.fromCharCode(65+pos)}</span><span>${esc(q.options[k].t)}</span></button>`).join('')}</div><div id="fb"></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMcq(q, +b.dataset.k));
+  } else {
+    app.innerHTML = header(q) + `<input type="text" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">
+      <div class="actions"><button class="btn primary" id="sub">Check answer</button></div><div id="fb"></div>`;
+    const inp=document.getElementById('fillIn'); inp.focus({preventScroll:true});
+    document.getElementById('sub').onclick=()=>answerFill(q, inp.value);
+  }
+  app.scrollIntoView({block:'start'});
+  scrollTo({top:0});
+}
+
+function nextBtn(){
+  const last = S.i === S.order.length-1;
+  return `<div class="actions"><button class="btn primary" id="next">${last?'See my results':'Next question →'}</button></div>`;
+}
+function bindNext(){ const b=document.getElementById('next'); b.onclick=()=>{ S.i++; save(); renderQuestion(); }; b.focus({preventScroll:true}); }
+function srcLine(q){ return `<div class="src">📍 Source: ${esc(q.src)} (CYB211 textbook page numbers)</div>`; }
+
+function answerMcq(q, k){
+  const correctK = q.options.findIndex(o=>o.ok);
+  const right = k===correctK;
+  S.results[q.id] = right; save(); updateScore();
+  app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===correctK) b.classList.add('correct'); else if(bk===k) b.classList.add('wrong'); });
+  const wrongs = (S.optOrder[q.id]||q.options.map((_,i)=>i)).filter(i=>i!==correctK);
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    ${right?'':`<p>You chose “${esc(q.options[k].t.replace(/\.$/,''))}”. The correct answer is <strong>“${esc(q.options[correctK].t.replace(/\.$/,''))}”</strong>.</p>`}
+    <h4>Why this is correct</h4><p>${esc(q.explain)}</p>
+    <h4>Why the other options are wrong</h4>
+    <ul>${wrongs.map(i=>`<li><strong>${esc(q.options[i].t)}</strong>: ${esc(q.options[i].why)}</li>`).join('')}</ul>
+    ${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function answerFill(q, val){
+  if(!val.trim()){ document.getElementById('fillIn').focus(); return; }
+  const right = fillCorrect(val, q.answers, q.rejects);
+  S.results[q.id] = right; save(); updateScore();
+  const inp=document.getElementById('fillIn'); inp.disabled=true; inp.style.borderColor = right?'var(--good)':'var(--bad)';
+  document.getElementById('sub').remove();
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    <p>${right?'You wrote':'You wrote'} “${esc(val)}”. ${right && norm(val)!==norm(q.answers[0]) ? 'Accepted. ' : ''}The textbook answer is <strong>“${esc(q.answers[0])}”</strong>.</p>
+    <h4>Why</h4><p>${esc(q.explain)}</p>${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function renderResults(){
+  const ids = S.order, total = ids.length;
+  const correct = ids.filter(id=>S.results[id]).length;
+  const pct = Math.round(100*correct/total);
+  const passed = pct >= PASS;
+  const per = {};
+  ids.forEach(id=>{ const u=byId[id].unit; per[u]=per[u]||{c:0,t:0}; per[u].t++; if(S.results[id]) per[u].c++; });
+  const missed = ids.filter(id=>!S.results[id]);
+  if (!S.recorded){ history.add({at: Date.now(), label: S.label, right: correct, total, pct}); S.recorded = true; }
+  const weak = Object.keys(UNITS).filter(u=>per[u] && per[u].c<per[u].t)
+    .sort((a,b)=>(per[a].c/per[a].t)-(per[b].c/per[b].t));
+  app.innerHTML = `
+    <div class="tag">${esc(S.label)} · results</div>
+    <div class="result-big ${passed?'pass':'fail'}">${pct}%</div>
+    <div class="score" style="margin-top:12px">
+      <div class="s right"><b>${correct}</b><span>Right</span></div>
+      <div class="s wrong"><b>${total-correct}</b><span>Wrong</span></div>
+      <div class="s"><b>${total}</b><span>Questions</span></div>
+      <div class="s pct"><b class="${passed?'ok':'low'}">${pct}%</b><span>Final score</span></div>
+    </div>
+    <p style="font-size:18px;margin:0"><strong>${correct} of ${total}</strong> correct · Pass mark <strong>${PASS}%</strong> · <strong class="${passed?'pass':'fail'}">${passed?'PASSED':'NOT YET PASSED'}</strong></p>
+    <h3 style="margin-top:22px">Score by unit</h3>
+    <div class="units">${Object.keys(UNITS).filter(u=>per[u]).map(u=>{ const r=per[u].c/per[u].t; const col=r>=.5?'var(--good)':'var(--bad)'; return `<div class="urow"><span>${esc(UNITS[u])}</span><b style="text-align:right">${per[u].c}/${per[u].t}</b><div class="ub"><span style="width:${(100*r).toFixed(0)}%;background:${col}"></span></div></div>`; }).join('')}</div>
+    <h3>Topics to revise</h3>
+    ${weak.length? `<ol class="revise">${weak.map(u=>`<li><a href="summary.html#${u}">${esc(UNITS[u])}</a>: ${per[u].t-per[u].c} missed<br><span class="muted" style="font-size:14px">${ids.filter(id=>byId[id].unit===u && !S.results[id]).map(id=>'Q'+(Q.indexOf(byId[id])+1)+' ('+esc(byId[id].src.split(';')[0])+')').join(' · ')}</span></li>`).join('')}</ol>` : `<p>Nothing missed. Excellent work! 🎉</p>`}
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="retryMissed" ${missed.length?'':'disabled'}>Retry the ${missed.length} I missed (shuffled)</button>
+      <button class="btn" id="retryAll">Retry all ${Q.length} (shuffled)</button>
+    </div>
+    <p class="hint">Question numbers (Q1–Q${Q.length}) refer to the quiz's original order.</p>
+    ${historyHtml()}`;
+  document.getElementById('retryAll').onclick=()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if(missed.length) document.getElementById('retryMissed').onclick=()=>startSession(shuffle(missed),'Missed questions (shuffled)');
+  store.set(Object.assign({}, S, {i: S.order.length}));
+}
+
+document.addEventListener('keydown',e=>{
+  if (/^[1-4]$/.test(e.key)){
+    const b = app.querySelectorAll('.opt:not(:disabled)')[+e.key-1]; if (b){ b.click(); e.preventDefault(); }
+  } else if (e.key==='Enter'){
+    const nx=document.getElementById('next'); if(nx){ nx.click(); e.preventDefault(); return; }
+    const sb=document.getElementById('sub'); if(sb && e.target.id==='fillIn'){ sb.click(); e.preventDefault(); }
+  }
+});
+renderStart();
+</script>
+</body>
+</html>

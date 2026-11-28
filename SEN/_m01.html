@@ -1,0 +1,237 @@
+<!-- ================= MODULE ONE ================= -->
+<div class="module-banner" id="m1"><div class="kicker">Module One · p. 9</div><h2>Foundations of Software Engineering</h2></div>
+
+<section class="unit" id="m1u1" data-toc="M1 U1 · Concepts and Principles" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 1</div><h2>Software Engineering Concepts and Principles</h2>
+<div class="meta"><span class="pg">pp. 10–19</span><label class="studied"><input type="checkbox" data-unit="m1u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Software engineering means building software the way engineers build bridges: with planning, design, testing and maintenance, not just writing code. It keeps big systems (banking, social media, aviation) reliable, scalable and easy to change <span class="pg">pp. 11–17</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>More than programming</strong> <span class="pg">p. 11</span>: it also covers requirements gathering, system design, testing and validation, maintenance and documentation, and project and quality management.</li>
+<li><strong>Why it matters</strong> <span class="pg">p. 11</span>: scalability, reliability (bugs in medical or aerospace software can be deadly), maintainability, team collaboration.</li>
+<li><strong>Objectives</strong> <span class="pg">p. 12</span>: correctness, efficiency, maintainability, scalability, reusability, portability, security, robustness.</li>
+<li><strong>SOLID principles</strong> <span class="pg">p. 13</span>:
+  <ul>
+    <li><strong>S</strong>ingle Responsibility: each class or module has one well-defined reason to change.</li>
+    <li><strong>O</strong>pen/Closed: "open for extension but closed for modification".</li>
+    <li><strong>L</strong>iskov Substitution: subtypes can replace their base types without breaking correctness.</li>
+    <li><strong>I</strong>nterface Segregation: clients shouldn't depend on interfaces they don't use.</li>
+    <li><strong>D</strong>ependency Inversion: high- and low-level modules both depend on abstraction.</li>
+  </ul></li>
+<li><strong>Other principles</strong> <span class="pg">pp. 13–14</span>:
+  <ul>
+    <li><strong>DRY</strong> (Don't Repeat Yourself), <strong>YAGNI</strong> (You Aren't Gonna Need It: don't add features until needed), <strong>KISS</strong> (Keep It Simple, Stupid).</li>
+    <li>Modularity, abstraction, encapsulation.</li>
+    <li><strong>High cohesion</strong> (each module has a single purpose) and <strong>loose coupling</strong> (few dependencies between modules).</li>
+    <li>Incremental development, separation of concerns, anticipation of change, generality, consistency, <strong>fail fast</strong>.</li>
+    <li><strong>Supporting principles:</strong> documentation, testing, continuous integration.</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Programming</th><th>Software Engineering</th></tr>
+<tr><td>Focuses on writing code</td><td>Focuses on the entire development process</td></tr>
+<tr><td>Often individual effort</td><td>Usually team-based</td></tr>
+<tr><td>Short-term solutions</td><td>Long-term, scalable solutions</td></tr>
+<tr><td>Less documentation</td><td>Heavy documentation</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 15</span></p>
+<ul>
+<li><strong>History</strong> <span class="pg">p. 15</span>:
+  <ul>
+    <li>1950s–60s: the "Software Crisis" (late, over budget, error-prone).</li>
+    <li>1970s: structured programming and Waterfall.</li>
+    <li>1980s: OOP.</li>
+    <li>1990s: CASE tools and RAD.</li>
+    <li>2000s: Agile and XP.</li>
+    <li>2010s: DevOps, continuous delivery and microservices.</li>
+    <li>2020s: AI-assisted development and low-code.</li>
+  </ul></li>
+<li><strong>Interdisciplinary</strong> <span class="pg">p. 16</span>: it overlaps with computer science, information systems, computer engineering and project management, and contributes to cybersecurity, AI and data science.</li>
+<li><strong>Risks of poor engineering</strong> <span class="pg">p. 17</span>: security vulnerabilities, crashes and downtime, poor user experience, high maintenance costs.</li>
+</ul>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Software engineering</dt><dd>"Software engineering is the systematic application of engineering approaches to the development of software." <span class="pg">p. 11</span></dd></div>
+<div><dt>IEEE definition</dt><dd>"The application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software." <span class="pg">p. 11</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The definition (IEEE); software engineering vs programming; the objectives; SOLID, DRY, YAGNI and KISS; the historical timeline <span class="pg">p. 18</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Software engineering applies engineering principles to software so that it is scalable, maintainable and reliable. It differs from programming in process and scope, and it keeps evolving with DevOps and AI <span class="pg">p. 18</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 11–19 · Figures pp. 12, 16.</div>
+</section>
+
+<section class="unit" id="m1u2" data-toc="M1 U2 · Traditional Models" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 2</div><h2>Software Processes and Life Cycle (Traditional Models)</h2>
+<div class="meta"><span class="pg">pp. 20–41</span><label class="studied"><input type="checkbox" data-unit="m1u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>The <strong>SDLC</strong> is the roadmap for building software. Before Agile, three plan-driven models were used. <strong>Waterfall</strong> does one phase after another. <strong>Spiral</strong> goes round in loops, with risk analysis and prototypes each time. The <strong>V-Model</strong> pairs every development phase with a matching testing phase <span class="pg">pp. 20–38</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Waterfall</strong> <span class="pg">pp. 21–29</span>:
+  <ul>
+    <li>Introduced by <strong>Winston W. Royce in 1970</strong>. It is linear and sequential, and most other models derive from it.</li>
+    <li><strong>Phases:</strong> requirements → design → implementation → testing → deployment → maintenance.</li>
+    <li><strong>Requirements:</strong> gathering and analysis remove <em>incompleteness</em> and <em>inconsistencies</em>. The <strong>SRS</strong> document "serves as a contract between the development team and customers".</li>
+    <li><strong>Design:</strong> high-level design (HLD, the broad structure) and low-level design (LLD, the details), recorded in the SDD.</li>
+    <li><strong>System testing:</strong> <strong>alpha</strong> (by the development team), <strong>beta</strong> (by a friendly set of customers), <strong>acceptance</strong> (by the customer, who decides whether to accept).</li>
+    <li><strong>Maintenance</strong> takes 60% of total effort. Its types are corrective (fix undiscovered errors), perfective (add functions the customer requests) and adaptive (port to a new environment).</li>
+    <li><strong>Features:</strong> sequential, document-driven, quality control, rigorous planning.</li>
+    <li><strong>Disadvantages:</strong> no feedback path, hard to accommodate change requests, no overlapping of phases, limited flexibility, limited stakeholder involvement, late defect detection, lengthy cycle.</li>
+    <li><strong>Used for:</strong> large-scale projects, safety-critical systems, government and defence, and well-defined, stable requirements.</li>
+  </ul></li>
+<li><strong>Spiral</strong> <span class="pg">pp. 29–34</span>:
+  <ul>
+    <li>Proposed by <strong>Barry Boehm</strong>. It combines the waterfall and iterative models, is <strong>risk-driven</strong>, and each loop is a phase. The number of loops is set by the project manager according to risk.</li>
+    <li><strong>Four quadrants:</strong> (1) objectives defined, (2) risk analysis and resolving, ending with a <strong>prototype</strong>, (3) develop the next version, (4) review and plan for the next phase.</li>
+    <li>The <strong>radius</strong> represents cost so far; the <strong>angular dimension</strong> represents progress in the current phase.</li>
+    <li>It is called a <strong>Meta-Model</strong> because it "subsumes all the other SDLC models": it uses Waterfall's stepwise approach, Prototyping's prototypes and Evolutionary levels.</li>
+    <li><strong>Advantages:</strong> risk handling, good for large projects, flexible requirements, customer satisfaction.</li>
+    <li><strong>Disadvantages:</strong> complex, expensive (not suitable for small projects), dependent on risk analysis, time estimation difficult.</li>
+  </ul></li>
+<li><strong>V-Model</strong> <span class="pg">pp. 34–38</span>:
+  <ul>
+    <li>Also called the <strong>Verification and Validation model</strong>. It is an extension of Waterfall in which each development phase has a directly associated testing phase, and the coding phase joins the two sides.</li>
+    <li><strong>Pairs:</strong> business requirement analysis ↔ <strong>acceptance testing</strong>; system design ↔ <strong>system testing</strong>; architectural design (HLD) ↔ <strong>integration testing</strong>; module design (LLD) ↔ <strong>unit testing</strong>.</li>
+    <li>It is used in medical development, and suits fixed, well-documented requirements on short projects.</li>
+    <li><strong>Disadvantages:</strong> high risk and uncertainty; poor for complex, object-oriented or long projects; no working software until late.</li>
+  </ul></li>
+</ul>
+<div class="flow"><span>Requirements</span><i>→</i><span>Design</span><i>→</i><span>Implementation</span><i>→</i><span>Testing</span><i>→</i><span>Deployment</span><i>→</i><span>Maintenance</span></div>
+<div class="tbl wide"><table>
+<tr><th>Characteristic</th><th>Waterfall</th><th>Spiral</th><th>V-Model</th></tr>
+<tr><td>Process flow</td><td>Linear and rigid</td><td>Cyclic (loops)</td><td>Sequential but mirrored</td></tr>
+<tr><td>Flexibility</td><td>Very low</td><td>High</td><td>Low</td></tr>
+<tr><td>Risk management</td><td>Minimal; risks found late</td><td>Strong emphasis</td><td>Moderate, via continuous testing</td></tr>
+<tr><td>Customer involvement</td><td>Low (start and end)</td><td>High (after each spiral)</td><td>Low to moderate</td></tr>
+<tr><td>Best suited for</td><td>Well-defined, stable requirements</td><td>Large, complex, high-risk projects</td><td>Safety-critical systems (medical, aerospace)</td></tr>
+<tr><td>Testing</td><td>After implementation</td><td>In each spiral</td><td>Parallel: every stage has a testing phase</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 38–39</span></p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Software process</dt><dd>"A structured set of activities required to develop a software system." <span class="pg">p. 21</span></dd></div>
+<div><dt>SDLC</dt><dd>"A conceptual model that describes the stages involved in an information system development project, from an initial feasibility study through maintenance of the completed application." <span class="pg">p. 21</span></dd></div>
+<div><dt>Risk</dt><dd>"A risk is any adverse situation that might affect the successful completion of a software project." <span class="pg">p. 31</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Waterfall phases, strengths and weaknesses; why Spiral is risk-driven and a Meta-Model; the V-Model pairs; which model suits which project (e.g., a secure bank system) <span class="pg">pp. 40–41</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Waterfall is linear and best for stable requirements, but inflexible. Spiral is iterative and risk-based, suited to complex projects but costly. The V-Model is testing-focused and rigid <span class="pg">p. 40</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 21–41 · Figures pp. 22, 30, 35.</div>
+</section>
+
+<section class="unit" id="m1u3" data-toc="M1 U3 · Agile Methods" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 3</div><h2>Software Processes and Life Cycle (Agile Methods)</h2>
+<div class="meta"><span class="pg">pp. 42–59</span><label class="studied"><input type="checkbox" data-unit="m1u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p><strong>Agile</strong> builds software in small, usable pieces delivered every 1–4 weeks, and it changes direction as feedback arrives. The <strong>Agile Manifesto (2001)</strong> has four values and twelve principles. The main methods here are <strong>Scrum</strong> (team and task management) and <strong>Extreme Programming</strong> (XP, engineering practices) <span class="pg">pp. 42–55</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Time box</strong> <span class="pg">p. 43</span>: each iteration lasts one to four weeks and its end date stays fixed. Development and testing are interleaved.</li>
+<li><strong>Four values (Agile Manifesto)</strong>, as worded in the SAQ answers <span class="pg">p. 127</span>:
+  <ul>
+    <li>individuals and interactions over processes and tools;</li>
+    <li>working software over comprehensive documentation;</li>
+    <li>customer collaboration over contract negotiation;</li>
+    <li>responding to change over following a plan.</li>
+  </ul></li>
+<li><strong>Phases</strong> <span class="pg">pp. 43–44</span>: planning or requirement gathering → design the requirement → develop/iterate → test → deploy → review/feedback.</li>
+<li><strong>Scrum</strong> <span class="pg">pp. 44–47</span>:
+  <ul>
+    <li>Named after a rugby match. Introduced by <strong>Ken Schwaber and Jeff Sutherland</strong> in the early 1990s.</li>
+    <li>Each iteration is a <strong>Sprint</strong>, typically 2–4 weeks.</li>
+    <li>Top user stories move from the <strong>product backlog</strong> into the <strong>sprint backlog</strong>.</li>
+  </ul></li>
+<li><strong>Scrum core principles</strong> <span class="pg">pp. 45–46</span>: iterative and incremental development, collaboration, transparency (burndown charts, daily stand-ups), empirical process control.</li>
+<li><strong>Scrum benefits</strong> <span class="pg">p. 46</span>: flexibility, faster time-to-market, better collaboration, higher quality. <strong>Challenges</strong> <span class="pg">pp. 46–47</span>: the cultural shift from traditional methods, scaling (SAFe or LeSS), discipline.</li>
+<li><strong>Extreme Programming (XP)</strong> <span class="pg">pp. 47–55</span>:
+  <ul>
+    <li>Created by <strong>Kent Beck</strong> on Chrysler's C3 project (started 1993). Beck formalised it in his 1999 book <em>Extreme Programming Explained: Embrace Change</em>.</li>
+    <li>It differs from other methods by emphasising technical practices: "good practices taken to an extreme".</li>
+    <li><strong>Values:</strong> communication, simplicity, feedback, courage, respect. Courage = "effective action in the face of fear".</li>
+    <li><strong>Principles</strong> bridge values and practices. They include humanity, economics, mutual benefit, self-similarity, improvement, diversity, reflection, flow, opportunity, redundancy, failure, quality, <strong>baby steps</strong> and accepted responsibility.</li>
+    <li><strong>Roles:</strong> customer, programmers, coach (optional), tracker (velocity, burndown).</li>
+    <li><strong>Engineering practices:</strong> pair programming; the <strong>ten-minute build</strong>; test-first programming (<strong>TDD</strong>: write a failing test → write code to pass it → refactor); incremental design; continuous integration; collective ownership; a single codebase (trunk-based); daily deployment; root-cause analysis.</li>
+    <li><strong>Project management:</strong> user stories, slack, weekly and quarterly cycles. The weekly cycle is the "pulse".</li>
+  </ul></li>
+<li><strong>XP vs Scrum</strong> <span class="pg">p. 52</span>: Scrum doesn't dictate how developers work and can be applied to any iterative project, while XP is about programming practices. Using them together is "extremely recommended".</li>
+<li><strong>Agile advantages</strong> <span class="pg">p. 55</span>: one-on-one client communication, continual delivery, changes at any moment, shorter development time. <strong>Disadvantages</strong> <span class="pg">pp. 55–56</span>: too little design and documentation, higher cost, "not appropriate for small-scale development projects", and maintenance is hard without documentation.</li>
+<li><strong>Model selection</strong> <span class="pg">pp. 56–57</span>:
+  <ul>
+    <li><strong>Factors:</strong> project size and complexity, client involvement, team size and skill, risk tolerance, time to market.</li>
+    <li><strong>Typical choices:</strong> startups use Agile; aerospace the V-Model; mobile apps RAD.</li>
+    <li><strong>Hybrids:</strong> Agile-Waterfall, DevOps, SAFe.</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Scrum role</th><th>Responsibility</th></tr>
+<tr><td>Product Owner</td><td>Represents stakeholders, creates and prioritises the product backlog</td></tr>
+<tr><td>Scrum Master</td><td>Facilitates the process, holds sprint meetings, removes impediments</td></tr>
+<tr><td>Development Team</td><td>Cross-functional and self-organising; delivers increments</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 45–46</span></p>
+<p class="note-extra">Textbook slip: the in-text list of the four values on p. 43 is garbled (for example "Interactions between individuals and groups about processes and tools"). The list above is the clean version from the SAQ answers on p. 127. Also, Kanban is in the course guide and SAQ 5, but this unit doesn't teach it; the TMA on p. 59 even lists Kanban among methods "not covered in this unit". The only Kanban explanation is in the SAQ answers on p. 127: a visual board with WIP (work-in-progress) limits that tracks tasks, prevents overload and optimises flow.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Agile process model</dt><dd>"A software development approach based on iterative development is referred to as an "agile process model."" <span class="pg">p. 43</span></dd></div>
+<div><dt>Time-box</dt><dd>"The greatest length of time required to provide an iteration to clients is referred to as a time-box." <span class="pg">p. 43</span></dd></div>
+<div><dt>Product backlog</dt><dd>"A product backlog is a list that contains all of the information needed to create the final product." <span class="pg">p. 45</span></dd></div>
+<div><dt>User story</dt><dd>"A user story has a short, descriptive name and a brief description of what should be implemented." <span class="pg">p. 55</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Agile vs Waterfall; the four values; sprints and Scrum roles; XP values and practices (pair programming, TDD, continuous integration); Agile pros and cons <span class="pg">pp. 58–59</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Life cycle models guide the phases, and process models define how the work is done. Each model has pros and cons. Waterfall is common in government and Agile in startups, and hybrid models are increasingly popular <span class="pg">p. 58</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 42–59 · Figures pp. 44, 45, 47, 48, 50.</div>
+</section>
+
+<section class="unit" id="m1u4" data-toc="M1 U4 · Process Assessment and Metrics" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 4</div><h2>Software Process Assessment and Metrics</h2>
+<div class="meta"><span class="pg">pp. 61–67</span><label class="studied"><input type="checkbox" data-unit="m1u4"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Process assessment checks how mature and capable a team's way of working is, using models such as <strong>CMMI</strong> (maturity levels) and <strong>SPICE</strong> (capability ratings). <strong>Metrics</strong> are numbers such as defect density and cycle time that show whether the process is improving <span class="pg">pp. 62–65</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Why assess</strong> <span class="pg">p. 62</span>: it reveals inefficiencies and bottlenecks, highlights best practices and weak spots, and sets a foundation for continuous improvement and benchmarking.</li>
+<li><strong>CMMI</strong> <span class="pg">p. 62</span>:
+  <ul>
+    <li>Developed by the <strong>Software Engineering Institute at Carnegie Mellon</strong>.</li>
+    <li>It has five maturity levels (see the table below).</li>
+    <li><strong>Benefits:</strong> a roadmap, consistency, attracting clients. <strong>Drawbacks:</strong> resource-intensive, risk of bureaucracy.</li>
+  </ul></li>
+<li><strong>ISO/IEC 15504 (SPICE)</strong> <span class="pg">p. 63</span>:
+  <ul>
+    <li>"Software Process Improvement and Capability Determination".</li>
+    <li>It uses levels 0 to 5 (incomplete to optimising), focuses on outcomes and capability attributes, and has broad international recognition.</li>
+    <li>CMMI emphasises <strong>maturity stages</strong>, while SPICE focuses on <strong>capability ratings</strong>.</li>
+  </ul></li>
+<li><strong>Metric categories</strong> <span class="pg">p. 64</span>:
+  <ul>
+    <li><strong>Product:</strong> size, performance, complexity.</li>
+    <li><strong>Process:</strong> efficiency of development activities (e.g., error rate during testing).</li>
+    <li><strong>Project:</strong> cost, time, effort.</li>
+  </ul></li>
+<li><strong>Key process metrics</strong> <span class="pg">p. 64</span>:
+  <ul>
+    <li><strong>Defect density:</strong> defects per thousand lines of code (KLOC).</li>
+    <li><strong>Cycle time:</strong> from the start of implementation to delivery.</li>
+    <li><strong>DRE (defect removal efficiency):</strong> defects found before release ÷ total defects. A high DRE signals strong QA.</li>
+    <li><strong>Customer problem metric:</strong> issues reported by users after release.</li>
+  </ul></li>
+<li><strong>Using metrics</strong> <span class="pg">p. 65</span>: metrics "should inform, not just report". In the textbook's example, TDD and peer reviews cut the defect rate by 40% over three sprints.</li>
+<li><strong>Pitfalls</strong> <span class="pg">p. 65</span>: tracking too many metrics; measuring what is easy rather than meaningful; misreading numbers without context; comparing very different projects; gaming the numbers. Teams should own the metrics, not feel judged by them.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>CMMI level</th><th>Meaning</th></tr>
+<tr><td>1. Initial</td><td>Unpredictable and reactive processes</td></tr>
+<tr><td>2. Managed</td><td>Basic project management practices established</td></tr>
+<tr><td>3. Defined</td><td>Processes standardised across the organisation</td></tr>
+<tr><td>4. Quantitatively Managed</td><td>Processes measured and controlled</td></tr>
+<tr><td>5. Optimizing</td><td>Continuous process improvement</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 62</span></p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Software process assessment</dt><dd>"Software process assessment is a structured approach to examining how well software development processes are defined, managed, and improved." <span class="pg">p. 62</span></dd></div>
+<div><dt>Software metrics</dt><dd>"Software metrics are numerical measures to evaluate software quality, project progress, and process effectiveness." <span class="pg">p. 63</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The five CMMI levels in order; CMMI vs SPICE; defect density, DRE and cycle time; pitfalls in using metrics <span class="pg">pp. 66–67</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Process assessment evaluates maturity and capability. CMMI and ISO/IEC 15504 structure this, and process metrics quantify effectiveness. Misused metrics can do more harm than good <span class="pg">p. 66</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 62–67.</div>
+</section>

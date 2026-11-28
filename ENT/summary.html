@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENT211 Study Notes</title>
+<meta name="description" content="ENT211 Entrepreneurship and Innovation: unit-by-unit study notes built from the CCODeL course manual.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470;
+  --border:#e2dfd6; --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --warn:#9a5b00; --warn-soft:#fdf1dc; --exam:#7a2e8c; --exam-soft:#f4e8f7;
+  --def:#1f4f99; --def-soft:#e8eef9; --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --radius:12px; --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3;
+    --border:#33383f; --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --warn:#f0b35a; --warn-soft:#3a2d17; --exam:#d79be6; --exam-soft:#352339;
+    --def:#8fb3ef; --def-soft:#1d2a40; --extra:#f29b85; --extra-soft:#3d2420;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3;
+  --border:#33383f; --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --warn:#f0b35a; --warn-soft:#3a2d17; --exam:#d79be6; --exam-soft:#352339;
+  --def:#8fb3ef; --def-soft:#1d2a40; --extra:#f29b85; --extra-soft:#3d2420;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:7px 12px;border-radius:999px;font:600 14px var(--font);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+#tocToggle{display:none}
+.layout{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 74px);overflow:auto;padding:20px 0 24px}
+nav.toc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px;line-height:1.35}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+nav.toc .mod{font-size:12px;color:var(--muted);margin:14px 10px 4px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+nav.toc .tick{width:16px;flex:none;color:var(--accent);font-weight:700}
+main{padding:24px 0 80px;min-width:0}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:24px}
+.hero h1{margin:0 0 4px;font-size:clamp(24px,4vw,34px);line-height:1.2}
+.hero .sub{color:var(--muted);margin:0 0 14px}
+.progress{margin-top:16px;font-size:14px;color:var(--muted)}
+.bar{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:6px;border:1px solid var(--border)}
+.bar > span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+section.unit{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:0 0 28px;box-shadow:var(--shadow);scroll-margin-top:72px}
+section.unit > header{border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:8px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+section.unit h2{margin:4px 0 6px;font-size:clamp(21px,3vw,27px);line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:14px}
+.studied{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:var(--text)}
+.studied input{width:18px;height:18px;accent-color:var(--accent)}
+.module-banner{margin:36px 0 14px;padding:0 4px}
+.module-banner .kicker{color:var(--muted)}
+.module-banner h2{margin:2px 0 0;font-size:20px}
+h3{font-size:17px;margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+h3 .ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font-size:14px;background:var(--surface-2);flex:none}
+h4{font-size:15.5px;margin:18px 0 4px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:3px 0}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text);white-space:nowrap;vertical-align:1px}
+.extra{display:inline-block;max-width:100%;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra);vertical-align:1px}
+p.extra{white-space:normal;max-width:100%}
+.note-extra{border-left:4px solid var(--extra);background:var(--extra-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+dl.defs{margin:8px 0;display:grid;gap:10px}
+dl.defs div{background:var(--def-soft);border-radius:10px;padding:10px 14px}
+dl.defs dt{font-weight:700;color:var(--def)}
+dl.defs dd{margin:2px 0 0}
+.box{border-radius:10px;padding:12px 16px;margin:10px 0}
+.box.exam{background:var(--exam-soft)}
+.box.exam h3{margin-top:0;color:var(--exam)}
+.box.recap{background:var(--accent-soft)}
+.box.recap h3{margin-top:0;color:var(--accent-text)}
+.box.src{background:var(--surface-2);font-size:14.5px}
+.box.src h3{margin-top:0}
+.example{border:1px dashed var(--border);border-radius:10px;padding:10px 14px;margin:10px 0}
+.example strong:first-child{color:var(--warn)}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl.wide table{min-width:640px}
+.tbl.wide::before{content:"Swipe sideways to see the whole table →";display:none;font-size:12.5px;color:var(--muted);padding:6px 10px 0}
+@media (max-width:700px){.tbl.wide::before{display:block}}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:700}
+tr:last-child td{border-bottom:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600}
+.flow i{font-style:normal;color:var(--muted)}
+.totop{position:fixed;right:16px;bottom:16px;z-index:15;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px 16px 40px}
+@media (max-width:959px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  #tocToggle{display:inline-flex}
+  nav.toc{position:fixed;top:55px;left:0;right:0;bottom:0;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none;overflow:auto;overscroll-behavior:contain;background:var(--surface);padding:16px;z-index:19;display:none;border-top:1px solid var(--border)}
+  nav.toc.open{display:block}
+  section.unit{padding:18px 16px}
+  .hero{padding:18px 16px}
+}
+@media print{
+  .topbar,nav.toc,.totop,.studied{display:none!important}
+  .layout{display:block}
+  section.unit{break-inside:auto;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <button class="btn" id="tocToggle" aria-expanded="false" aria-controls="toc">☰ Contents</button>
+  <a class="btn primary" href="quiz.html">Take the quiz →</a>
+</div></div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol id="tocList"></ol>
+</nav>
+
+<main>
+<div class="hero">
+  <div class="kicker">ENT211</div>
+  <h1>Entrepreneurship and Innovation</h1>
+  <p class="sub">Page numbers are printed textbook pages (in the PDF, add 4). <span class="extra">Not in textbook</span> marks anything added from outside the manual.</p>
+  <div class="progress"><span id="progText">0 of 9 units marked as studied</span><div class="bar"><span id="progBar"></span></div></div>
+</div>
+
+<!-- ================= MODULE ONE ================= -->
+<div class="module-banner" id="m1"><div class="kicker">Module One · p. 12</div><h2>Foundational Concepts, Theories, Traits &amp; Entrepreneurial Thinking</h2></div>
+
+<!-- ============ M1 U1 ============ -->
+<section class="unit" id="m1u1" data-toc="M1 U1 · Concepts of Entrepreneurship" data-mod="Module One">
+<header>
+  <div class="kicker">Module 1 · Unit 1</div>
+  <h2>Concepts of Entrepreneurship</h2>
+  <div class="meta"><span class="pg">pp. 13–27</span><label class="studied"><input type="checkbox" data-unit="m1u1"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Entrepreneurship means creating something of value for people even when you can't be sure it will work. You notice a problem, gather what you need, test small versions and keep learning until people are willing to use it and pay for it. "Pay" here can mean money, time, data or attention <span class="pg">p. 14</span>.</p>
+<p>The same thing can happen <strong>inside</strong> an existing organisation. This is called <strong>intrapreneurship</strong>. The textbook's opening example has two classmates in Ota. One sells healthy snacks on Instagram and is an <em>entrepreneur</em>. The other is an intern on a bank team testing a "split-bill" feature in the bank's app and is an <em>intrapreneur</em>. Both are building new value <span class="pg">p. 14</span>. The unit calls them <em>"two faces of the same coin"</em> <span class="pg">p. 23</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>Core features of entrepreneurship <span class="pg">p. 14</span></h4>
+<ul>
+  <li><strong>Value creation:</strong> solving a real problem, or delighting someone enough that they exchange value.</li>
+  <li><strong>Opportunity recognition:</strong> noticing gaps, pains or underserved needs, then shaping a solution.</li>
+  <li><strong>Risk and uncertainty:</strong> acting without full information, and reducing risk through small, reversible steps.</li>
+  <li><strong>Resource recombination:</strong> repurposing what you have (skills, contacts, technology, distribution) to do more with less.</li>
+</ul>
+<h4>Entrepreneur vs small-business owner vs self-employed <span class="pg">pp. 14–15</span></h4>
+<ul>
+  <li><strong>Entrepreneur:</strong> searches for a <em>repeatable, scalable</em> model, experiments fast and aims to grow beyond themselves.</li>
+  <li><strong>Small-business owner:</strong> runs a stable business (printing, salon, catering) and puts steady cash flow and service quality first.</li>
+  <li><strong>Self-employed/freelancer:</strong> sells personal time or expertise (tutoring, design, repairs), so the "business" is largely you.</li>
+  <li>These roles can overlap and change over time. A freelancer can build a small firm, and a small business can discover a scalable model.</li>
+</ul>
+<h4>Nigeria / West Africa context <span class="pg">p. 15</span></h4>
+<p>"Opportunity often emerges at the edges": youthful demographics, infrastructure gaps that invite local problem-solving, and digital tools that let ventures leapfrog old constraints. Openings include logistics workarounds, mobile payments, creative content, agri-food processing, energy access and affordable learning.</p>
+<h4>Economic and social roles of entrepreneurs in Nigeria's MSME sector <span class="pg">p. 15</span></h4>
+<ul>
+  <li><strong>Jobs and livelihoods:</strong> even micro-ventures employ people directly, or indirectly through suppliers, riders and resellers.</li>
+  <li><strong>Wealth and independence:</strong> owners gain agency, and communities keep more value locally.</li>
+  <li><strong>Local problem-solving:</strong> solutions tailored to power, transport, payments and last-mile distribution.</li>
+  <li><strong>Import substitution:</strong> producing or assembling locally reduces reliance on scarce foreign exchange.</li>
+  <li><strong>Community impact:</strong> youth- and women-led ventures often reinvest in families, churches/mosques and neighbourhoods.</li>
+</ul>
+<p>Typical sectors: agri-food, fintech and digital payments, the creative economy and media, EdTech and skills platforms, and clean energy. Your venture doesn't need to be "high tech", but it should be <strong>tech-enabled</strong> <span class="pg">p. 15</span>.</p>
+
+<h4>Types of entrepreneurship <span class="pg">pp. 15–16</span></h4>
+<div class="tbl"><table>
+<tr><th>Type</th><th>Example</th><th>Funding / growth</th><th>Common pitfalls</th></tr>
+<tr><td>Small business</td><td>Neighbourhood laundry, food canteen near campus, phone accessories kiosk</td><td>Personal savings, family, cooperative societies; grows by reputation and repeat buyers</td><td>Poor record-keeping; over-reliance on one supplier; no backup for power or logistics</td></tr>
+<tr><td>Scalable start-up</td><td>Payments API for market traders; logistics micro-hub app that aggregates riders</td><td>Grants, angel funds, accelerators; grows through partnerships and platform effects</td><td>Building too much before testing; chasing vanity metrics instead of retained users</td></tr>
+<tr><td>Social entrepreneurship</td><td>Plastic waste turned into paving tiles for schools; community savings app for women traders</td><td>Revenue + grants + impact investors; focus on measurable outcomes and unit economics</td><td>Mission drift; weak cash discipline</td></tr>
+<tr><td>Lifestyle / microbusiness</td><td>One-person design studio; home bakery serving a niche</td><td>Tiny capital; digital storefronts; word of mouth</td><td>Burnout; pricing too low; no separation of personal and business accounts</td></tr>
+<tr><td>Intrapreneurial venture team</td><td>Bank unit piloting a remittance feature; university admin team digitising hostel allocation</td><td>Internal budget and leadership sponsorship; scales through existing brand and distribution</td><td>Slow approvals; unclear metrics; resistance from legacy processes</td></tr>
+</table></div>
+
+<h4>Intrapreneurship and corporate entrepreneurship <span class="pg">p. 17</span></h4>
+<ul>
+  <li><strong>Why organisations cultivate it:</strong> renewal (adapting to new markets and technologies), new revenue (growth engines next to core products) and talent retention (giving motivated staff meaningful problems).</li>
+  <li><strong>Benefits for teams:</strong> brand trust, existing distribution, regulatory experience and cross-functional resources.</li>
+  <li><strong>Challenges:</strong> bureaucracy and slow approvals; metrics designed for mature products rather than experiments; a risk-averse culture; intellectual property and governance questions.</li>
+  <li><strong>Practical vehicles:</strong> time-boxed innovation sprints with real customers; internal venture funds for small, staged bets; corporate accelerators and venture studios; MVPs and sandbox launches under a "venture board" that tracks learning, not only revenue; innovation accounting (leading indicators such as activation, retention and referrals before a full P&amp;L).</li>
+</ul>
+
+<h4>Side-by-side comparison <span class="pg">pp. 17–18</span></h4>
+<div class="tbl"><table>
+<tr><th>Dimension</th><th>Entrepreneurship</th><th>Intrapreneurship / corporate entrepreneurship</th></tr>
+<tr><td>Ownership / equity</td><td>Founder-owned; founders manage upside and dilution</td><td>Organisation owns the IP; team may get bonuses or career growth</td></tr>
+<tr><td>Risk &amp; psychological safety</td><td>High personal risk; freedom to pivot</td><td>Lower personal risk, but reputational risk and change fatigue</td></tr>
+<tr><td>Resources</td><td>Scarce; scrappy partnerships</td><td>Access to brand, compliance, data, channels</td></tr>
+<tr><td>Incentives</td><td>Profit, independence, mission</td><td>KPIs, promotion, impact, new revenue for the organisation</td></tr>
+<tr><td>Decision speed</td><td>Fast; the founder decides</td><td>Slower; sponsor and governance gates</td></tr>
+<tr><td>Metrics early on</td><td>Problem/solution fit; learning milestones</td><td>Learning milestones + internal adoption metrics</td></tr>
+<tr><td>Learning cycles</td><td>Rapid experiments, directly with users</td><td>Experiments within policy/compliance constraints</td></tr>
+</table></div>
+<p><strong>Which path suits you now?</strong> If you want autonomy and can start tiny, entrepreneurship fits. If you prefer to learn with safety nets and big-company reach, aim for intrapreneurial projects through internships, NYSC placements or your current job <span class="pg">p. 18</span>.</p>
+
+<h4>Mindsets and methods that power both paths <span class="pg">pp. 19–20</span></h4>
+<ul>
+  <li><strong>Opportunity seeking:</strong> look for friction, queues, delays, high fees or waste.</li>
+  <li><strong>Creative, critical and reflective thinking:</strong> generating ideas, checking evidence and reviewing yourself continuously.</li>
+  <li><strong>Causation and effectuation:</strong> plan when you can (causation), but also start with who you are, what you know and whom you know (effectuation).</li>
+  <li><strong>Customer development:</strong> talk to people before you build, and capture their pains, jobs-to-be-done and current workarounds.</li>
+  <li><strong>Problem–solution fit:</strong> understand the problem deeply before crafting the solution.</li>
+  <li><strong>MVPs and rapid experiments:</strong> build the smallest thing that can test the riskiest assumption, such as a landing page, clickable mock-up, concierge service or limited-time offer.</li>
+  <li><strong>Innovation accounting (basic):</strong> track a few leading indicators (activation rate, repeat usage, referrals, cost to learn) so you know whether to persevere or pivot.</li>
+</ul>
+<h4>Low-risk first steps for learners <span class="pg">p. 20</span></h4>
+<ul>
+  <li><strong>Idea journal (7 days):</strong> list ten frustrations and circle two with frequent, costly pain.</li>
+  <li><strong>Five customer conversations (48–72 hours)</strong> with people who feel the pain.</li>
+  <li><strong>Napkin Business Model Canvas:</strong> sketch the nine building blocks in 15–20 minutes.</li>
+  <li><strong>48-hour MVP</strong>, such as a flyer with a pre-order link, a mock-up video or a sign-up form.</li>
+  <li><strong>Campus pilot (with permissions)</strong>, a <strong>one-page plan</strong> (problem, who it's for, offer, channel, basic costs, "next three tests"), and <strong>ethics and IP basics</strong>: consent, privacy, no copying, and dated records of your own work.</li>
+</ul>
+<h4>Quick toolkit <span class="pg">pp. 22–23</span></h4>
+<ul>
+  <li><strong>Business Model Canvas, nine boxes:</strong> customer segments, value proposition, channels, customer relationships, revenue streams, key activities, key resources, key partners and cost structure. <em>Start on the right</em> (customer and value), then channels and relationships, then revenue, and only then the left side (operations, partners). Highlight the 2–3 biggest assumptions and design a quick test for each.</li>
+  <li><strong>Customer interview script:</strong> open with context and consent; ask about the <em>last time</em> they had the problem, what they did, what it cost and what "better" looks like. Avoid pitching.</li>
+  <li><strong>MVP tips:</strong> "Keep it ugly and useful." Test the riskiest assumption first, and measure only 2–3 leading signals.</li>
+  <li><strong>Online commerce starter:</strong> a simple storefront, <em>three</em> clear products or bundles, at least one reliable payment method and one fulfilment option, trust signals, and weekly record reconciliation.</li>
+  <li><strong>Partnership checklist:</strong> clarify why you're partnering (reach, credibility, cost-sharing), put the offer, roles, data sharing and revenue split on one page, and start with a <em>30-day pilot</em> that has a review date and exit terms.</li>
+</ul>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Entrepreneurship</dt><dd>"Entrepreneurship is the disciplined practice of creating new value under uncertainty. You identify opportunities, assemble resources, design simple tests, and learn your way toward a solution people will adopt and pay for (with money, time, data, or attention)." <span class="pg">p. 14</span></dd></div>
+  <div><dt>Intrapreneurship</dt><dd>"Intrapreneurship is the practice of building new products, services, or processes inside an existing organisation." <span class="pg">p. 17</span></dd></div>
+  <div><dt>Corporate entrepreneurship</dt><dd>"Corporate entrepreneurship is the broader, systematic approach a company uses to renew itself through such ventures." <span class="pg">p. 17</span></dd></div>
+  <div><dt>Innovation accounting</dt><dd>"simple, leading indicators (activation, retention, referrals) before full P&amp;L." <span class="pg">p. 17</span></dd></div>
+  <div><dt>Effectuation (as used here)</dt><dd>Start "with who you are, what you know, and whom you know", adjusting as you learn. <span class="pg">p. 20</span></dd></div>
+  <div><dt>Import substitution</dt><dd>"Producing goods locally to reduce reliance on imported items." <span class="pg">Glossary p. 156</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<div class="example"><strong>Nigerian vignettes <span class="pg">p. 18</span></strong>
+<ul>
+  <li><em>Market trader digitising orders:</em> a frozen-foods trader in Ota uses WhatsApp lists and a payments link, batches orders on Thursdays and uses a small solar freezer against grid outages (entrepreneurship).</li>
+  <li><em>Learner EdTech micro-venture:</em> a CU team sells revision videos and a weekend bootcamp on Telegram, distributing through a church youth fellowship. The ITQ classes this as a <strong>small business</strong> with potential to evolve <span class="pg">pp. 18–19</span>.</li>
+  <li><em>Bank team payments feature:</em> an internal squad prototypes "split-bill", tests it with 200 volunteer customers and tracks <strong>weekly active users</strong> (intrapreneurship).</li>
+  <li><em>Manufacturing energy-saving process:</em> an Ogun factory tests an energy-efficient drying step on one line for 30 days before scaling (intrapreneurship).</li>
+</ul></div>
+<div class="example"><strong>Case spotlight: a "Dangote-style" conglomerate <span class="pg">p. 19</span></strong>
+<p>A large group (cement, sugar, logistics) has costly, unreliable last-mile deliveries. A small internal team tests a smart dispatch service: a six-week pilot on one corridor, weekly demos to a venture board, and a "kill or scale" checkpoint every two weeks. Hurdles (procurement rules, legacy IT, threatened managers) are handled with a sandbox, data-sharing agreements and a senior sponsor. If the success signals (operational, customer, internal) hold for <strong>90 days</strong>, they scale to a second corridor.</p></div>
+<div class="example"><strong>Worked ITQs <span class="pg">pp. 16, 21</span></strong>
+<ul>
+  <li>A team inside a telecom operator tests a low-data streaming plan → <strong>intrapreneurship</strong>.</li>
+  <li>Leading a campus unit to redesign learner ID issuance with a new queuing system is the intrapreneurial move. A home catering brand or an Instagram thrift shop is not.</li>
+  <li>You can design a landing page by Saturday, but full automation takes months. The MVP is the <strong>landing page with manual fulfilment</strong>.</li>
+  <li>In an internship at a big firm, start by proposing a <strong>time-boxed experiment</strong> (for example a two-week test) with a clear learning metric and a small, low-risk customer group.</li>
+</ul></div>
+<p><strong>Campus Venture Scan</strong> <span class="pg">pp. 21–22</span>: a 30–45 minute observation of formal businesses (food vendors, printing centres, kiosks) and institutional units (ICT helpdesk, library, hostel admin). You note the problem, customer, how value changes hands, friction points, digital tools and small innovations, and report 5 debrief bullets.</p>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's learning outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining entrepreneurship, and telling it apart from intrapreneurship in a scenario. SAQ 1 is the telecom-intern case: it is intrapreneurship because of the organisational context and access to company resources <span class="pg">p. 145</span>.</li>
+  <li>Two benefits and two challenges of intrapreneurship. Benefits: resource advantage and lower personal financial risk. Challenges: slower decisions and limited ownership <span class="pg">p. 145</span>.</li>
+  <li>The comparison table, especially ownership, risk, resources, incentives, decision speed and metrics (the TMA uses six of its dimensions) <span class="pg">p. 26</span>.</li>
+  <li>The five types of entrepreneurship and their pitfalls; entrepreneur vs small-business owner vs freelancer.</li>
+  <li>Roles of entrepreneurs in the MSME sector (jobs, wealth, local problem-solving, import substitution, community impact).</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Entrepreneurship is creating new value under uncertainty by spotting opportunities, combining resources and testing solutions. It differs from self-employment or a stable small business because it seeks growth through repeatable models. Intrapreneurship does the same inside an organisation: lower personal risk and more resources, but more bureaucracy. Both need opportunity seeking, critical and creative thinking, and small tests such as MVPs <span class="pg">p. 24</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 1 main text pp. 14–23 · Conclusion p. 23 · Summary p. 24 · SAQs p. 24 (answers p. 145) · Glossary pp. 155–159.</div>
+</section>
+
+<!-- ============ M1 U2 ============ -->
+<section class="unit" id="m1u2" data-toc="M1 U2 · Theories, Rationale &amp; Relevance" data-mod="Module One">
+<header>
+  <div class="kicker">Module 1 · Unit 2</div>
+  <h2>Theories, Rationale and Relevance of Entrepreneurship</h2>
+  <div class="meta"><span class="pg">pp. 28–38</span><label class="studied"><input type="checkbox" data-unit="m1u2"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>This unit explains <em>why</em> entrepreneurs matter. The big theory is Schumpeter's <strong>creative destruction</strong>: new products and methods push out old ones, which creates new value while some old businesses and jobs lose out. Other thinkers see the entrepreneur as someone who carries risk (Cantillon), combines resources (Say) or spots gaps others miss (Kirzner). The unit also teaches that good risk-taking is <em>calculated</em>, not gambling, and contrasts people who start businesses because they have no other option (<strong>necessity</strong>) with those who start because they see a gap (<strong>opportunity</strong>) <span class="pg">pp. 29–33</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>Schumpeter and creative destruction <span class="pg">p. 29</span></h4>
+<ul>
+  <li>Entrepreneurship is "the act of bringing <strong>new combinations</strong> into the economy": new products, new methods, new markets or new ways of organising work.</li>
+  <li>It is <strong>creative</strong> because it generates fresh value and growth, and <strong>destruction</strong> because the gains often come at the expense of older products, jobs and routines. "Innovation reshapes who wins and who loses."</li>
+  <li>It is not always a "big bang". It can arrive as <strong>incremental innovation</strong> (small steady improvements that compound) or as a <strong>break with the past</strong> (a platform that rewires a whole sector).</li>
+</ul>
+<h4>Other theoretical perspectives <span class="pg">p. 30</span></h4>
+<div class="tbl"><table>
+<tr><th>Thinker</th><th>Idea</th><th>What it means</th></tr>
+<tr><td><strong>Cantillon</strong></td><td>Risk-bearing</td><td>The entrepreneur buys at certain prices and sells later at uncertain prices, carrying uncertainty others avoid.</td></tr>
+<tr><td><strong>Say</strong></td><td>Coordination and value creation</td><td>Combines resources (people, money, machines, knowledge) to create value where none existed.</td></tr>
+<tr><td><strong>Kirzner</strong></td><td>Alertness</td><td>Notices gaps others miss (price differences, underserved niches, pain points) and moves quickly to close them.</td></tr>
+<tr><td><strong>Schumpeter</strong></td><td>Creative destruction</td><td>New combinations disrupt and replace old ways <span class="pg">p. 29</span>.</td></tr>
+</table></div>
+<p><strong>Human and social lenses</strong> <span class="pg">p. 30</span>: traits such as a <strong>high need for achievement</strong> and a <strong>strong internal locus of control</strong> (believing your actions matter) often show up, but "traits alone don't build a venture". Social networks (mentors, alumni, faith groups, trade associations) open doors. Gender and youth barriers (collateral, mobility, bias) still exist, so community support, women-led associations and youth hubs matter. A national start-up framework supports labelled start-ups with incentives, sandboxes and capacity-building.</p>
+
+<h4>Causation vs effectuation <span class="pg">p. 31</span></h4>
+<ul>
+  <li><strong>Causation</strong> is goal-driven: pick a target, forecast, then plan backwards.</li>
+  <li><strong>Effectuation</strong> starts with your means (who you are, what you know, who you know) and asks what you can build now. It stresses <strong>affordable loss</strong> (risk only what you can afford to lose), co-creating with early partners, and reframing goals as you learn.</li>
+</ul>
+<h4>Risk-taking: courage, not gambling <span class="pg">pp. 31–32</span></h4>
+<p>Entrepreneurs typically show <strong>moderate, calculated risk-taking</strong>: they seek upside but work hard to shrink the downside. There are four risk buckets:</p>
+<ol>
+  <li><strong>Financial risk:</strong> will you run out of cash?</li>
+  <li><strong>Market risk:</strong> do people want this at this price?</li>
+  <li><strong>Operational/regulatory risk:</strong> can you deliver consistently and stay compliant?</li>
+  <li><strong>Reputation risk:</strong> will poor service or data misuse damage trust?</li>
+</ol>
+<p>Healthy risk-taking breaks big uncertainties into testable questions using lean experiments (build an MVP, measure, then persevere or pivot). "Short learning loops beat long guessing loops." Practical steps: 5–10 customer interviews, one small bet, cash rules (a weekly cash-flow sheet), bootstrapping (pre-orders, deposits), partnerships, a compliance snapshot (registering with the national registry) and security basics (reputable gateways, two-factor authentication, minimal customer data) <span class="pg">pp. 31–32</span>. Inside large organisations, teams use validated learning, metered funding and innovation accounting <span class="pg">p. 32</span>.</p>
+
+<h4>Necessity vs opportunity entrepreneurship <span class="pg">pp. 32–33</span></h4>
+<div class="tbl"><table>
+<tr><th></th><th>Necessity</th><th>Opportunity</th></tr>
+<tr><td>Why you start</td><td>No better income options</td><td>A clear gap you can fill better than others</td></tr>
+<tr><td>Example</td><td>A graduate running home-cooked lunch delivery because formal jobs are scarce; barbers, tailors, kiosks</td><td>A team building a cardless savings micro-app for learner groups</td></tr>
+<tr><td>Constraints</td><td>Limited capital, weak supply chains, few formal records</td><td>Must show clear differentiation, navigate regulation and win early adopters</td></tr>
+</table></div>
+<p><strong>Moving from necessity to opportunity</strong>: upgrade capabilities (short courses, apprenticeships), adopt simple digital tools (WhatsApp Business, online catalogues, mobile money) and target niches. The ITQ answer: build capabilities, then differentiate on quality, speed or service <span class="pg">pp. 32–33, 35</span>. MSMEs are "the backbone of the economy", so raising their productivity has outsized effects <span class="pg">p. 33</span>.</p>
+<h4>Entrepreneurship, innovation and competitiveness <span class="pg">p. 33</span></h4>
+<p>New and small firms drive competition by disciplining incumbents and adding variety: more choices, fairer prices, faster service. Respect IP and use customer data responsibly.</p>
+<h4>Case contrast: fintech scale-up vs survival microenterprise <span class="pg">pp. 33–34</span></h4>
+<div class="tbl"><table>
+<tr><th>Aspect</th><th>Fintech scale-up</th><th>Survival microenterprise</th></tr>
+<tr><td>Value proposition</td><td>Clear, testable promise ("faster, safer micro-payments with zero hidden charges")</td><td>Broad, often undifferentiated ("everyday snacks at fair prices")</td></tr>
+<tr><td>Risk posture</td><td>Moderate; managed by MVP tests, sandbox pilots, staged funding</td><td>Daily cash risk, demand swings; no buffer or testing ritual</td></tr>
+<tr><td>Funding</td><td>Friends and family, grants, angel cheques tied to milestones</td><td>Owner savings, ROSCAs/contribution clubs, supplier credit</td></tr>
+<tr><td>Metrics</td><td>Activation, weekly active users, retention, unit economics</td><td>Daily sales, stock-turn, cash on hand</td></tr>
+<tr><td>Regulatory exposure</td><td>Licensing, KYC/AML, data protection, consumer protection</td><td>Basic health &amp; safety, local permits, simple tax</td></tr>
+<tr><td>Learning cycles</td><td>Build–Measure–Learn sprints</td><td>Learn by doing; can formalise mini-experiments</td></tr>
+</table></div>
+<p><strong>Take-home lessons</strong> <span class="pg">p. 34</span>: (1) make your promise specific and measurable; (2) stage your risk and never bet the whole term's fees on untested assumptions; (3) track numbers that reflect customer value, not vanity: "likes are not revenue".</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Creative destruction</dt><dd>"Joseph Schumpeter's 'creative destruction' theory describes the process of innovation and entrepreneurship in a capitalist economy. It suggests that new technologies, products, and processes constantly revolutionise industries, disrupting existing markets and creating new ones." <span class="pg">p. 29</span></dd></div>
+  <div><dt>Effectuation</dt><dd>"starts with your means, who you are, what you know, and who you know, then asks: Given these, what can I build now? It emphasises affordable loss (risk only what you can afford to lose)…" <span class="pg">p. 31</span></dd></div>
+  <div><dt>Causation</dt><dd>"A causation approach is goal-driven: pick a target, forecast, then plan backwards." <span class="pg">p. 31</span></dd></div>
+  <div><dt>Necessity entrepreneurship</dt><dd>"happens when you start because there are no better income options" <span class="pg">p. 32</span></dd></div>
+  <div><dt>Opportunity entrepreneurship</dt><dd>"starts from a clear gap you can fill better than others" <span class="pg">p. 32</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li><strong>Payments:</strong> as digital payments spread (agents on every street, QR codes at kiosks), the cash-only trader risks losing business. Winners adopt early and design for trust <span class="pg">p. 29</span>.</li>
+  <li><strong>Urban transport:</strong> ride-hailing changed how riders find drivers, pushing old operators to improve, specialise or move into niches <span class="pg">p. 29</span>.</li>
+  <li><strong>Retail (ITQ):</strong> e-commerce and logistics platforms draw customers away from open markets with convenience and trust signals, forcing traders to adapt or specialise <span class="pg">p. 30</span>.</li>
+  <li><strong>Fintech (SAQ):</strong> Flutterwave and Paystack made digital payments faster, cheaper and more accessible, which forced banks to improve their own digital offerings <span class="pg">p. 146</span>.</li>
+  <li><strong>Theory in everyday Nigeria:</strong> a cassava processor who pre-buys tubers at an uncertain future price is <em>carrying risk</em> (Cantillon) while coordinating mill time and transport (Say). A campus fashion seller who spots a style learners want is showing <em>alertness</em> (Kirzner) <span class="pg">p. 30</span>.</li>
+  <li><strong>Reducing market risk this week (ITQ):</strong> run five short customer interviews and test a quick prototype before spending on full development <span class="pg">p. 32</span>.</li>
+  <li>A well-known founder staked his fortune on rockets and electric cars and survived by rapid testing and partnerships. The lesson "isn't to copy his risk level"; it is to respect learning speed, resilience and smart partners <span class="pg">p. 32</span>.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's learning outcomes, SAQs and TMA</p>
+<ul>
+  <li>Explain creative destruction with a Nigerian digital-economy example (both the SAQ and TMA ask this) <span class="pg">pp. 36–37, 146</span>.</li>
+  <li>Distinguish necessity from opportunity entrepreneurship with examples <span class="pg">pp. 36, 38, 146</span>.</li>
+  <li>Three types of risk a new venture faces and how to reduce each <span class="pg">p. 38</span>.</li>
+  <li>Match the theorist to the idea: Cantillon = risk-bearing, Say = coordination, Kirzner = alertness, Schumpeter = creative destruction.</li>
+  <li>Causation vs effectuation, and "affordable loss".</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Creative destruction shows how new ventures disrupt old ways, such as mobile banking challenging cash trading. Economists see entrepreneurs as risk-bearers, opportunity spotters and coordinators of resources. Psychological and sociological views stress traits like resilience and the influence of culture, networks and gender roles. Effective entrepreneurs take <em>calculated</em> risks and test small before scaling. Necessity ventures (common in the informal sector) and opportunity ventures (such as fintech start-ups) show how context shapes motivation <span class="pg">p. 36</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 2 main text pp. 29–35 · Conclusion pp. 35–36 · Summary p. 36 · SAQs p. 36 (answers p. 146) · TMA pp. 37–38.</div>
+</section>
+
+<!-- ============ M1 U3 ============ -->
+<section class="unit" id="m1u3" data-toc="M1 U3 · Characteristics of Entrepreneurs" data-mod="Module One">
+<header>
+  <div class="kicker">Module 1 · Unit 3</div>
+  <h2>Characteristics of Entrepreneurs</h2>
+  <div class="meta"><span class="pg">pp. 39–51</span><label class="studied"><input type="checkbox" data-unit="m1u3"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>What makes entrepreneurs tick? Drawing on Scarborough &amp; Cornwall, the unit lists six traits: <strong>opportunity seeker, adaptive (calculated) risk-taker, problem solver, change agent, innovator and creative thinker</strong> <span class="pg">p. 39</span>. Its main message is that entrepreneurs are "both born and made": a few dispositions may come naturally, but most valuable traits can be <em>trained</em> through small, regular practice. You practise them like an athlete practises a sport <span class="pg">pp. 39, 42</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>1. Opportunity recognition and exploitation <span class="pg">pp. 40–41</span></h4>
+<ul>
+  <li>An opportunity is not just a nice idea. It is "a problem you can solve better than the current alternatives".</li>
+  <li><strong>Problem–solution fit (PSF):</strong> proof that people care enough to try your simple version.</li>
+  <li>Tools: a <strong>problem log</strong> (frictions you notice daily), <strong>quick interviews</strong> (5–10 people, open questions such as "When did this last happen?") and <strong>observation scans</strong> (recurring complaints in online groups).</li>
+  <li>A sentence frame: <em>"For [who], it's hard to [job] because [barrier]."</em></li>
+  <li><strong>Opportunity scan checklist:</strong> who is the user? What job are they trying to do? What are the current alternatives and their limits? What evidence is there that people care? What is the tiniest test you can run in one week?</li>
+</ul>
+<h4>2. Calculated vs reckless risk <span class="pg">pp. 41–42</span></h4>
+<ul>
+  <li>"Being brave" is not the same as gambling. Place small bets, learn fast, and increase commitment only as evidence improves.</li>
+  <li><strong>Validated learning</strong> means tiny experiments that produce real customer <em>behaviour</em> (sign-ups, orders, repeat use) rather than opinions.</li>
+  <li>MVP options: a WhatsApp order form, a one-offer landing page, a Figma mock-up, a one-day pop-up or a Telegram group trial.</li>
+  <li>Metrics to track: <strong>Reach</strong> (views), <strong>Interest</strong> (clicks/DMs), <strong>Action</strong> (pre-orders), <strong>Fulfilment</strong> (on-time delivery), <strong>Satisfaction</strong> (complaint rate) and <strong>Return</strong> (repeat orders within 14 days).</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Risk type</th><th>Examples for learners</th><th>Low-cost mitigation <span class="pg">p. 42</span></th></tr>
+<tr><td>Financial</td><td>Unsold inventory; loss on first batch</td><td>Pre-orders; tiny batch; consignment; pay-as-you-go tools</td></tr>
+<tr><td>Reputational</td><td>Poor quality; late delivery</td><td>Honest promises; buffer time; refund/credit policy</td></tr>
+<tr><td>Operational</td><td>Partner fails; tech glitch</td><td>Backup supplier; manual fallback (phone/Excel); dry runs</td></tr>
+<tr><td>Regulatory</td><td>Campus rules; permitted hours; data privacy</td><td>Ask permission early; clear data consent; keep receipts</td></tr>
+</table></div>
+<h4>3. Nature vs nurture <span class="pg">p. 42</span></h4>
+<p>Some dispositions, such as <em>curiosity and tolerance for ambiguity</em>, may come more easily to some people. "But most high-value traits are trainable": opportunity scanning, structured creativity, networking, disciplined follow-through and resilient habits. The weekly practice loop is: <strong>Scan</strong> (Mon–Tue: add three items to your problem log) → <strong>Test</strong> (Wed–Fri: one small experiment) → <strong>Reflect</strong> (Sat: an "Evidence Review") → <strong>Nurture</strong> (Sun: message two people and add one mentor/ally) <span class="pg">pp. 42–43</span>.</p>
+<h4>4. Problem-solving and adaptability <span class="pg">pp. 43–44</span></h4>
+<div class="flow"><span>Define the problem</span><i>→</i><span>Root-cause probing (five whys)</span><i>→</i><span>Ideate options</span><i>→</i><span>Quick test</span><i>→</i><span>Reflect</span></div>
+<p>The five-whys example: a parcel arrives late → the rider couldn't reach the learner → the number was off → no ID at the gate → no shared pickup protocol → no low-cost system was ever tried <span class="pg">p. 43</span>.</p>
+<h4>5. Change-agent mindset <span class="pg">p. 44</span></h4>
+<ul>
+  <li>"Entrepreneurship is not a licence to cut corners." Ethical behaviour builds trust.</li>
+  <li><strong>Stakeholder mapping:</strong> high influence/high interest → brief early and co-design; high influence/low interest → show compliance and keep updates short; low influence/high interest → recruit as testers and champions; low/low → monitor quietly.</li>
+  <li><strong>Influencing without authority:</strong> start with why; share a one-page brief with a clear ask; offer to do the legwork; build momentum with small wins; credit partners generously.</li>
+</ul>
+<h4>6. Creativity and innovation in product/service design <span class="pg">pp. 44–45</span></h4>
+<ul>
+  <li><strong>SCAMPER:</strong> Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse.</li>
+  <li><strong>Brainstorming rules:</strong> quantity first, defer judgement, build on ideas, be specific, time-box to 10 minutes.</li>
+  <li><strong>Mash-ups</strong> blend two models (for example "parcel lockers &amp; pop-up kiosks").</li>
+  <li><strong>Design thinking:</strong> Empathise → Define → Ideate → Prototype → Test, repeated in small loops.</li>
+  <li><strong>Types of innovation:</strong> product/service ("exam fuel" snack packs), process (route batching), business model (subscription laundry) and channel (Instagram &amp; WhatsApp catalogue).</li>
+</ul>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Opportunity</dt><dd>"An opportunity is a timely, workable way to create value for a specific group of people. It links a real pain or desire to a solution you can deliver with the resources at hand." <span class="pg">p. 40</span></dd></div>
+  <div><dt>Problem–solution fit (PSF)</dt><dd>"means your early concept addresses a clearly expressed need. You don't need a big product yet; you need proof that people care enough to try your simple version." <span class="pg">p. 40</span></dd></div>
+  <div><dt>Change agent</dt><dd>"Someone who challenges the status quo and encourages improvements or new approaches in business, school, or community." <span class="pg">Glossary p. 155</span></dd></div>
+  <div><dt>Risk-taking</dt><dd>"Making decisions where the future outcome is uncertain, but doing so in a calculated way by weighing possible rewards against potential losses." <span class="pg">Glossary p. 158</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<div class="example"><strong>Mini-case: a CCODeL team's first test <span class="pg">p. 41</span></strong>
+<p>Problem: parcels are not reaching hostels. Concept: a "delivery code + map pin + pickup window" concierge at the gate. MVP: a WhatsApp Business line, a Google Form and a rented kiosk table for two days. Decision rule: <strong>20+ bookings and &gt;80% on-time pickup</strong> → run a paid weekend pilot; otherwise tweak the hours or signage, or partner with a rider network.</p></div>
+<ul>
+  <li><strong>Pivot example</strong> <span class="pg">p. 44</span>: a thrift fashion page isn't converting. Interviews show buyers want bundled looks with sizing advice, so it pivots to weekly "style drops" with try-on videos. Basket size rises and returns fall.</li>
+  <li><strong>Nigerian youth entrepreneurs</strong> <span class="pg">p. 45</span>: verified thrift fashion on Instagram (Ogun); hostel bulk purchases of yam, garri and eggs via Telegram with pre-payments (Benue); a design micro-agency selling "24-hour event packs"; clean cookstove demos with pay-small-small plans; sachet waste turned into tote bags (Lagos). The common pattern: "small tests, digital channels, partnerships, and a bias for evidence over ego."</li>
+  <li><strong>SAQ</strong> <span class="pg">pp. 146–147</span>: a learner plans an app to fix long shuttle queues. She shows <strong>opportunity seeking, problem solving and innovation/creative thinking</strong>, a <em>combination</em> of natural alertness and nurtured skills.</li>
+  <li><strong>SAQ</strong> <span class="pg">p. 147</span>: for an online thrift store, starting with a <strong>small trial run</strong> is calculated risk. Borrowing heavily for big inventory "is closer to reckless risk."</li>
+  <li><strong>ITQ</strong> <span class="pg">p. 43</span>: "Entrepreneurs are born risk-lovers"? No. Risk appetite varies, but effective risk-taking is <em>taught</em>, and "caution is an asset when channelled into smart experiment design".</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's learning outcomes, SAQs and TMA</p>
+<ul>
+  <li>Naming the traits a person shows in a scenario (opportunity seeker, risk-taker, problem solver, change agent, innovator/creative thinker).</li>
+  <li>Natural vs nurtured traits: which traits come naturally and which can be trained <span class="pg">pp. 42, 50</span>.</li>
+  <li>Calculated vs reckless risk, and the risk matrix (financial, reputational, operational, regulatory) <span class="pg">p. 50</span>.</li>
+  <li>Applying the problem-solving frame: define → five whys → ideate → quick test → reflect <span class="pg">p. 50</span>.</li>
+  <li>What SCAMPER stands for; the steps of design thinking.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Entrepreneurs are shaped by curiosity, practice and resilience. They are opportunity seekers who spot unmet needs, and risk-takers whose risks are calculated rather than reckless. Some traits (energy, curiosity) may feel natural, while others (creative problem-solving, networking) can be nurtured. They are also problem solvers and change agents who refuse to accept the status quo, and their creativity drives innovation in products, services and business models <span class="pg">p. 48</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 3 main text pp. 40–47 · Conclusion p. 47 · Summary p. 48 · SAQs p. 48 (answers pp. 146–147) · TMA p. 50.</div>
+</section>
+
+<!-- ============ M1 U4 ============ -->
+<section class="unit" id="m1u4" data-toc="M1 U4 · Entrepreneurial Thinking" data-mod="Module One">
+<header>
+  <div class="kicker">Module 1 · Unit 4</div>
+  <h2>Entrepreneurial Thinking</h2>
+  <div class="meta"><span class="pg">pp. 52–67</span><label class="studied"><input type="checkbox" data-unit="m1u4"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>This unit is about <em>how you think</em>. Three habits work together <span class="pg">p. 53</span>:</p>
+<ul>
+  <li><strong>Critical thinking:</strong> question your assumptions and check the evidence.</li>
+  <li><strong>Reflective thinking:</strong> look back at what you did and learn from it.</li>
+  <li><strong>Creative thinking:</strong> come up with many bold ideas, then shape the best ones into practical next steps.</li>
+</ul>
+<p>Good entrepreneurs switch between these modes and test ideas cheaply, even with only a phone and low bandwidth.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>Critical thinking <span class="pg">pp. 53–54</span></h4>
+<p>In entrepreneurship, critical thinking is the habit of asking <em>"What must be true for this idea to work?"</em> and then testing those things rather than assuming them.</p>
+<div class="tbl"><table>
+<tr><th>Cognitive bias <span class="pg">p. 53</span></th><th>What it looks like</th><th>Fix</th></tr>
+<tr><td>Confirmation bias</td><td>You only notice feedback that agrees with your idea</td><td>Actively search for disconfirming evidence: "What would prove this wrong?"</td></tr>
+<tr><td>Availability bias</td><td>One loud comment or viral post feels like "everyone"</td><td>Sample systematically (e.g., 10 interviews across user types)</td></tr>
+<tr><td>Sunk cost fallacy</td><td>"We've spent three weeks; we must continue."</td><td>Decide on future value, not past effort</td></tr>
+<tr><td>Halo effect</td><td>A popular person likes it, so you assume it's good</td><td>Ask for behaviour (pay, sign up, use), not praise</td></tr>
+<tr><td>Survivorship bias</td><td>You copy success stories and ignore the many who failed</td><td>Examine failure patterns, not just highlights</td></tr>
+</table></div>
+<p>There is also <strong>solution bias</strong>, "falling in love with the app", in the ITQ on p. 63.</p>
+<p><strong>Signals vs proof</strong> <span class="pg">pp. 53–54</span>. <em>Signals</em>: people open your message, click a pre-order page, join a waitlist or agree to a trial. <em>Proof</em>: repeated use, pre-payments, deposits or signed letters of intent. "Don't scale until you've moved beyond compliments to behaviour."</p>
+<p><strong>Tools</strong> <span class="pg">p. 54</span>:</p>
+<ul>
+  <li><strong>Five Whys:</strong> ask why repeatedly, and stop when you reach a cause you can act on cheaply this week.</li>
+  <li><strong>Root-cause tree:</strong> the problem is the trunk and the causes are branches. Tackle a thin, testable branch first.</li>
+  <li><strong>Decision matrix:</strong> options in rows, criteria in columns (impact, cost, speed, risk), each scored 1–5. Pick the high-impact, low-cost, fast option.</li>
+  <li><strong>Falsifiable hypothesis:</strong> "If we [action], then [who] will [observable behaviour] measured by [metric] to at least [threshold] within [time window]." For example: "If we place a QR code poster at the faculty office, 30+ learners will join the waitlist this week."</li>
+</ul>
+<h4>Reflective thinking <span class="pg">pp. 55–56</span></h4>
+<div class="flow"><span>Trigger</span><i>→</i><span>Action</span><i>→</i><span>Result</span><i>→</i><span>Insight</span><i>→</i><span>Next step</span></div>
+<p>Hostel maintenance example: complaints (trigger) → a Google Form and QR flyers (action) → 27 submissions, 18 duplicates, 5 out of scope (result) → requests need routing and clearer categories (insight) → add categories and an auto-reply, then pilot in one block (next step) <span class="pg">p. 55</span>.</p>
+<ul>
+  <li><strong>Growth mindset:</strong> "You're not born 'good' or 'bad' at business." Think experiment → feedback → iteration, and celebrate <em>useful failure</em>, meaning tests that disprove an assumption and save time and money.</li>
+  <li><strong>Personal venture journal prompts:</strong> this week's customer insight, the assumption you tested, what surprised you, a small win (evidence, not compliments), a decision you're avoiding, and your next test.</li>
+</ul>
+<h4>Creative thinking <span class="pg">pp. 56–57</span></h4>
+<ul>
+  <li><strong>Divergent:</strong> generate many options without judging. <strong>Convergent:</strong> select and shape the few that fit your constraints.</li>
+  <li><strong>Brainstorm rules:</strong> suspend judgement; build on others' ideas ("yes, and…"); quantity first, then quality; encourage wild ideas; one person speaks at a time; timebox 10–15 minutes, then converge.</li>
+  <li><strong>Techniques:</strong> mind-mapping (the challenge in the middle, themes as branches); SCAMPER (Substitute, Combine, Adapt, Modify/Magnify/Minify, Put to other uses, Eliminate, Reverse/Rearrange); analogies ("How would a ride-hailing app handle this queue?"); constraint-driven design (pretend you have ₦5,000 and only WhatsApp and paper); first-principles thinking (strip the problem to basics and rebuild).</li>
+  <li><strong>Low-resource prototyping:</strong> a paper UI (three screens: landing, action, confirmation), role-play, and cardboard models ("You're not making art; you're testing flow").</li>
+  <li><strong>Generate 20 ideas, then pick one:</strong> diverge for 10 minutes → cluster by theme → converge on a 2×2 grid of <em>impact vs effort</em>, choosing a "high impact / low effort" idea.</li>
+</ul>
+<p><strong>Why separate divergent and convergent thinking?</strong> They use different mental modes, and "mixing them too soon kills creativity and reduces the pool of options" (ITA) <span class="pg">p. 57</span>.</p>
+<h4>Combining the modes <span class="pg">pp. 57–58</span></h4>
+<ul>
+  <li>Switch to <strong>critical</strong> when you hear only praise but see no usage; to <strong>reflective</strong> after any test, win or fail; and to <strong>creative</strong> when you hit a hard constraint.</li>
+  <li><strong>Red flags</strong> that you're stuck: endless debates, no tests on the calendar, adding features to avoid weak evidence, "we'll launch when it's perfect".</li>
+</ul>
+<div class="flow"><span>Observe</span><i>→</i><span>Diverge</span><i>→</i><span>Converge</span><i>→</i><span>Test (within 72 h)</span><i>→</i><span>Reflect</span><i>→</i><span>Iterate</span></div>
+<h4>Identifying unmet needs <span class="pg">pp. 58–59</span></h4>
+<ul>
+  <li><strong>Shadowing:</strong> quietly observe how people perform a task.</li>
+  <li><strong>Interviews:</strong> ask for <em>stories, not opinions</em> ("Tell me about the last time…").</li>
+  <li><strong>Diary studies:</strong> 5–10 users record each time they face the problem over 48 hours.</li>
+  <li><strong>Survey cautions:</strong> surveys can mislead early on. Use them <em>after</em> interviews to quantify, not before to guess.</li>
+  <li><strong>24-hour "problem safari":</strong> note 10 friction moments and log Problem → Who → Workaround → How often → Severity (1–5).</li>
+</ul>
+<h4>Idea generation in low-resource environments <span class="pg">pp. 59–60</span></h4>
+<ul>
+  <li><strong>Frugal innovation / Jugaad principles:</strong> use what you have; keep it simple; test quickly (hours, not weeks); design for reliability (power, network and device limits).</li>
+  <li><strong>Leverage</strong> mobile tools (WhatsApp Communities, Google Forms, Sheets, QR codes, offline PDFs), open-source templates and community assets (hostel reps, chaplaincy, tech hubs).</li>
+  <li><strong>Revenue models:</strong> pay-per-use, subscription, commission, freemium and cross-subsidy (a higher-margin service supports a reduced-fee social offer) <span class="pg">p. 60</span>.</li>
+  <li><strong>Experiment card:</strong> hypothesis, who, what (prototype), metric &amp; threshold, timebox, result &amp; decision (Persevere / Pivot / Stop) <span class="pg">p. 60</span>.</li>
+</ul>
+<h4>Five-day challenge sprint <span class="pg">pp. 60–61</span></h4>
+<div class="tbl"><table>
+<tr><th>Day</th><th>Focus</th><th>What you do</th></tr>
+<tr><td>1 Define</td><td>Critical + Reflective</td><td>Crisp problem statement; top 5 assumptions; turn the riskiest into a hypothesis</td></tr>
+<tr><td>2 Ideate</td><td>Creative – Divergent</td><td>20 ideas each; cluster; 3 votes each; keep 2–3</td></tr>
+<tr><td>3 Decide</td><td>Critical – Convergent</td><td>Decision matrix; choose one idea you can prototype in 48 hours; define success</td></tr>
+<tr><td>4 Prototype</td><td>Creative (low-resource)</td><td>Paper UI, WhatsApp flow + Google Form, cardboard; one-minute walk-through video</td></tr>
+<tr><td>5 Test &amp; Reflect</td><td>Critical + Reflective</td><td>5–10 users; record behaviour; reflection loop; persevere, pivot or stop</td></tr>
+</table></div>
+<p>The sprint rubric: clarity of problem 20%, <strong>evidence quality 25%</strong>, creativity 20%, feasibility 20%, ethical considerations 15% <span class="pg">p. 61</span>. Watch-outs: solutioning (falling for the first idea), copy-paste playbooks, vanity metrics, over-building ("you're building, not learning") and skipping reflection ("a test without reflection is just an activity") <span class="pg">pp. 62–63</span>.</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Critical thinking</dt><dd>"means slowing down your rush to 'the solution' and checking whether your beliefs match reality." <span class="pg">p. 53</span> The glossary adds: "The ability to question assumptions, check facts, and make decisions based on evidence rather than guesswork or tradition." <span class="pg">p. 156</span></dd></div>
+  <div><dt>Reflective thinking</dt><dd>"Reflective thinking is a powerful process that involves actively examining and evaluating one's thoughts, feelings, and experiences." <span class="pg">p. 55</span></dd></div>
+  <div><dt>Creative thinking</dt><dd>"Creative thinking is the ability to generate innovative ideas, solutions, and products through an open-minded and imaginative approach." <span class="pg">p. 56</span></dd></div>
+  <div><dt>Divergent / convergent thinking</dt><dd>"Divergent: generate many options without judging." "Convergent: select and shape the few that fit constraints." <span class="pg">p. 56</span></dd></div>
+  <div><dt>Cognitive bias</dt><dd>"A mental shortcut that can lead you to make poor or unfair decisions without realising it" <span class="pg">Glossary p. 155</span></dd></div>
+  <div><dt>Frugal innovation</dt><dd>"Finding clever, low-cost ways to solve problems, often by using everyday materials or re-purposing existing tools." <span class="pg">Glossary p. 156</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li><strong>Caselet: campus maintenance requests</strong> <span class="pg">p. 58</span>. A team observes the process and diverges (hotline, QR forms, porter board, WhatsApp bot), then converges on a QR poster per floor linked to a two-question form. They test it in one block and find many duplicates, then iterate with categories and an auto-reply job number. "No custom app, just smart process and messaging."</li>
+  <li><strong>ITQ: bakery with poor hostel connectivity</strong> <span class="pg">p. 57</span>. Try a paper order form with time slots, a WhatsApp group admin and a fixed-route 5 pm drop-off, and measure the on-time rate and repeat orders.</li>
+  <li><strong>ITQ: flashy app vs simple payment link</strong> <span class="pg">p. 63</span>. This is solution bias. A better next step is a single payment link with a checklist, measuring completion against the old process.</li>
+  <li><strong>SAQ: hostel electricity</strong> <span class="pg">p. 148</span>. Question the first assumption, then ask five whys (generator off → fuel ran out → supplier delayed → no backup plan → no fuel management system). Gather evidence from surveys, maintenance logs and staff, and avoid quick fixes like "buy more generators".</li>
+  <li><strong>SAQ: a late online order</strong> <span class="pg">pp. 148–149</span>. Trigger: you wanted quick delivery. Action: you chose the cheapest vendor. Result: it arrived too late. Insight: "Saving cost without checking reliability creates bigger losses." Next step: compare vendors on reliability as well as price.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's learning outcomes, SAQs and TMA</p>
+<ul>
+  <li>Defining critical, reflective and creative thinking, and the difference between them <span class="pg">p. 66</span>.</li>
+  <li>Naming and fixing cognitive biases (confirmation, availability, sunk cost, halo, survivorship) <span class="pg">p. 66</span>.</li>
+  <li>The five-step reflection cycle (trigger → action → result → insight → next step) <span class="pg">p. 66</span>.</li>
+  <li>Divergent vs convergent thinking; creativity techniques (mind-mapping, SCAMPER, first principles) <span class="pg">p. 66</span>.</li>
+  <li>Red flags of being "stuck" in one mode; problem safari; napkin business model <span class="pg">p. 66</span>.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Entrepreneurial thinking combines critical thinking (questioning assumptions and testing evidence), reflective thinking (learning from your own and others' experiences) and creative thinking (generating fresh ideas under real constraints). Weaving them together moves you from reacting to problems to designing ventures that meet real campus and community needs <span class="pg">p. 64</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Unit 4 main text pp. 53–63 · Conclusion pp. 63–64 · Summary p. 64 · SAQs pp. 64–65 (answers pp. 148–149) · TMA p. 66.</div>
+</section>
+
+<!-- ================= MODULE TWO ================= -->
+<div class="module-banner" id="m2"><div class="kicker">Module Two · p. 68</div><h2>Innovating &amp; Forming the Enterprise: From Ideas to Business Models, Partnerships &amp; Plans</h2></div>
+
+<!-- ============ M2 U1 ============ -->
+<section class="unit" id="m2u1" data-toc="M2 U1 · Innovation" data-mod="Module Two">
+<header>
+  <div class="kicker">Module 2 · Unit 1</div>
+  <h2>Innovation: Concepts, Dimensions, Change and Knowledge</h2>
+  <div class="meta"><span class="pg">pp. 69–82</span><label class="studied"><input type="checkbox" data-unit="m2u1"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An idea only becomes an <strong>innovation</strong> when it is new, it helps someone, and real people actually use it. A clever invention that nobody uses is not yet an innovation. Innovation is usually small and practical, like a tailor offering same-day alterations, rather than big tech hype. It happens in five areas: what you offer, how you work, how you reach customers, how people work together, and how communities benefit. It also runs on <strong>knowledge</strong>, both the know-how in people's heads and what is written down <span class="pg">pp. 70–74</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>Innovation vs invention vs creativity <span class="pg">p. 70</span></h4>
+<ul>
+  <li><strong>Novel</strong> means a genuine difference, even a small one. <strong>Useful</strong> means someone benefits (saves time, earns more, reduces risk, enjoys better quality). <strong>Adopted</strong> means real people actually use it.</li>
+  <li><strong>Invention</strong> is the first creation of an idea or artefact. <strong>Creativity</strong> is the ability to produce original ideas. "Neither becomes innovative until users embrace it."</li>
+</ul>
+<h4>Three common misconceptions <span class="pg">p. 70</span></h4>
+<ol>
+  <li>"Innovation is only for big tech." <em>False</em>: a corner tailor offering same-day alterations is innovating.</li>
+  <li>"You need huge funding." <em>False</em>: many changes start with observation, a paper checklist and a phone.</li>
+  <li>"Innovation is a one-off event." <em>False</em>: it is usually a cycle of test, learn and improve.</li>
+</ol>
+<h4>Types of novelty <span class="pg">p. 70</span></h4>
+<ul>
+  <li><strong>Incremental</strong>: a small improvement (a pharmacy rearranging its workflow to cut queues). <strong>Radical</strong>: rewires how value is created (pay-as-you-go solar changing how households access energy).</li>
+  <li><strong>Sustaining</strong>: improves performance for current customers. <strong>Disruptive</strong>: starts simple and cheaper, serving people who were previously overlooked.</li>
+</ul>
+<h4>The five dimensions of innovation <span class="pg">pp. 71–72</span></h4>
+<div class="tbl"><table>
+<tr><th>Dimension</th><th>About</th><th>Textbook examples</th><th>Metric to try</th></tr>
+<tr><td><strong>1. Product/Service</strong></td><td><em>What</em> you offer: features, bundles, quality, usability, affordability</td><td>Campus vendor's "budget bundle" (snack + water); adding WhatsApp ordering</td><td>Trial-to-purchase rate</td></tr>
+<tr><td><strong>2. Process</strong></td><td><em>How</em> you create and deliver value: workflow, turnaround, quality control, logistics</td><td>Pharmacy digitising repeat prescriptions; laundry using numbered hooks; simple forms to avoid double entry</td><td>Average turnaround time before vs after</td></tr>
+<tr><td><strong>3. Market</strong> (business model / go-to-market)</td><td><em>Who</em> you serve, <em>how you charge</em>, <em>how you reach</em> them</td><td>Pay-as-you-go, agent networks, QR/USSD, bike delivery; WhatsApp pre-order lists</td><td>New segment uptake</td></tr>
+<tr><td><strong>4. Organisational</strong></td><td>How people work together: teaming, partnerships, suppliers, governance, learning culture</td><td>Café co-producing with a learner baking group; two micro-brands sharing delivery runs</td><td>Partner-enabled sales</td></tr>
+<tr><td><strong>5. Social</strong></td><td>Primary goal is community value (inclusion, affordability, health, environment), aligned with the SDGs</td><td>Plastics upcycling club; savings group using digital payments to reduce theft</td><td>Items diverted from waste / people reached</td></tr>
+</table></div>
+<h4>Change and innovation <span class="pg">pp. 72–73</span></h4>
+<ul>
+  <li>Innovation both <em>responds to</em> and <em>creates</em> change, and can feel like creative destruction: some roles fade and new ones appear.</li>
+  <li>Not everyone adopts at once. <strong>Early adopters</strong> try first, and others wait for proof, so keep risk low and learning visible.</li>
+  <li><strong>Problem–solution fit → product–market fit:</strong> first verify the problem is real and painful, then offer a simple solution and watch behaviour.</li>
+  <li><strong>Continue, pivot or stop?</strong> Are people returning without being nudged? Are they willing to pay (money, time, data, referrals)? Are core metrics improving week by week? Mostly yes → continue. They like the idea but not the usage pattern or price → <strong>pivot</strong> (change the channel, segment or pricing). Little engagement after several honest attempts → <strong>stop</strong>. "This is not failure; it's responsible learning."</li>
+</ul>
+<h4>Knowledge as a foundation <span class="pg">p. 74</span></h4>
+<div class="tbl"><table>
+<tr><th>Tacit knowledge</th><th>Explicit knowledge</th></tr>
+<tr><td>Know-how in people's heads; hard to write down but powerful in action. Examples: the kitchen assistant who "just knows" when puff-puff dough is ready; the agent who senses a confused customer.</td><td>Codified: manuals, checklists, SOPs, data tables, dashboards. Easier to share at scale.</td></tr>
+</table></div>
+<p>Great teams convert <strong>tacit ↔ explicit</strong> repeatedly, which "reduces errors, improves speed, and makes your venture less dependent on one hero."</p>
+<div class="flow"><span>Observe</span><i>→</i><span>Document (one-page SOP)</span><i>→</i><span>Teach</span><i>→</i><span>Standardise</span></div>
+<h4>Barriers to innovation in Nigerian MSMEs <span class="pg">pp. 74–75</span></h4>
+<p><strong>Barriers:</strong> limited finance; power and connectivity issues; patchy digital skills; registration friction; trust and IP concerns; a culture that sometimes punishes failure; thin margins and unpredictable demand.</p>
+<p><strong>Workarounds:</strong> partnerships (share space, inventory or delivery); shared infrastructure (co-use POS devices, fridges, printers); mobile channels (USSD, QR, agent cash-in/cash-out); staged experiments (one day → weekend → week); local support (hubs, clusters); policy awareness (certification and labelling). Also: stay ethical and inclusive, because "integrity is itself a competitive advantage".</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Innovation</dt><dd>"Innovation is when something novel and useful is adopted." <span class="pg">p. 70</span> Glossary: "Turning new ideas into usable products, services, or processes that bring value to people." <span class="pg">p. 157</span></dd></div>
+  <div><dt>Invention</dt><dd>"the first creation of an idea or artefact" <span class="pg">p. 70</span></dd></div>
+  <div><dt>Creativity</dt><dd>"the ability to produce original ideas" <span class="pg">p. 70</span></dd></div>
+  <div><dt>Incremental / radical innovation</dt><dd>Incremental is "a small improvement"; radical "rewires how value is created". <span class="pg">p. 70</span></dd></div>
+  <div><dt>Tacit knowledge</dt><dd>"the know-how in people's heads… It is hard to write down, but powerful in action." <span class="pg">p. 74</span></dd></div>
+  <div><dt>Explicit knowledge</dt><dd>"is codified: manuals, checklists, standard operating procedures (SOPs), data tables, dashboards. It is easier to share at scale." <span class="pg">p. 74</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<div class="example"><strong>Nigeria in focus: a medical lab in Ota <span class="pg">p. 71</span></strong>
+<p>An intern maps the steps, cuts re-entry errors with a two-tick form and batches tests twice instead of once. Turnaround improves by an hour and repeat visits drop. It is novel, useful and adopted, with no fancy machines.</p></div>
+<ul>
+  <li><strong>Agriculture</strong> <span class="pg">p. 75</span>: a farm cluster uses storage crates, WhatsApp harvest scheduling and a moisture check sheet. Knowledge: market women's tacit sense of timing plus explicit stacking checklists. Metric: waste per crate.</li>
+  <li><strong>Fintech &amp; commerce</strong> <span class="pg">pp. 75–76</span>: a mini-mart adds an agent counter and QR checkout. Knowledge: staff scripts, posters and reconciliation SOPs. Metric: share of digital transactions.</li>
+  <li><strong>Fashion</strong> <span class="pg">p. 76</span>: a brand moves to on-demand production with pre-orders and co-creation days. Knowledge: a size-fit table from 30 measurements. Metric: pre-orders vs cancellations.</li>
+  <li><strong>Food delivery</strong> <span class="pg">p. 74</span>: ten hostel interviews show on-time delivery matters more than a big menu. A two-column checklist and a better WhatsApp template improve on-time deliveries. This is "tacit experience turned into explicit, repeatable knowledge."</li>
+  <li><strong>ITQ</strong> <span class="pg">p. 77</span>: high clicks but low pickups → <strong>pivot</strong>. The interest is there, so change the pickup window, add a deposit or try hostel drop runs.</li>
+  <li><strong>SAQ</strong> <span class="pg">p. 149</span>: a tailor taking WhatsApp bookings and USSD payments shows <strong>process</strong> innovation (a better service flow) <em>and</em> <strong>market</strong> innovation (reaching younger, digitally active customers).</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's learning outcomes, SAQs and TMA</p>
+<ul>
+  <li>Distinguish invention, creativity and innovation; two misconceptions and why they're wrong <span class="pg">p. 81</span>.</li>
+  <li>Classify a scenario into the five dimensions (product, process, market, organisational, social) <span class="pg">pp. 78, 81</span>.</li>
+  <li>Tacit vs explicit knowledge and how to convert one into the other <span class="pg">p. 81</span>.</li>
+  <li>Problem–solution fit → product–market fit; continue, pivot or stop with evidence <span class="pg">p. 81</span>.</li>
+  <li>Barriers to innovation in Nigerian MSMEs and realistic workarounds.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Innovation turns ideas into products, services or processes that improve lives and create value. It is novel, useful and adopted, and often small. It spans five dimensions, thrives on change, uses both tacit and explicit knowledge, and faces real barriers such as limited finance or infrastructure that can be worked around <span class="pg">pp. 77–78</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Module 2 Unit 1 main text pp. 70–77 · Conclusion pp. 77–78 · Summary p. 78 · SAQs p. 78 (answers p. 149) · TMA p. 81.</div>
+</section>
+
+<!-- ============ M2 U2 ============ -->
+<section class="unit" id="m2u2" data-toc="M2 U2 · Enterprise Formation, Partnership &amp; Networking" data-mod="Module Two">
+<header>
+  <div class="kicker">Module 2 · Unit 2</div>
+  <h2>Enterprise Formation, Partnership and Networking</h2>
+  <div class="meta"><span class="pg">pp. 83–98</span><label class="studied"><input type="checkbox" data-unit="m2u2"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>This unit moves "from ideas to action". You write a short, practical business plan, pick the right legal form for the business, register it with the Corporate Affairs Commission (CAC), and use partnerships and networks to reach further than your own resources allow <span class="pg">pp. 83–84</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>A simple one-page business plan <span class="pg">pp. 84–85</span></h4>
+<p>"Short enough to guide action, but rich enough to align your team and convince a partner." Treat it as a <em>living document</em>. Essential sections:</p>
+<ul>
+  <li><strong>Executive Summary (4–5 sentences):</strong> the problem, who it affects, your solution and why it's viable now, with evidence.</li>
+  <li><strong>Value Proposition:</strong> the clear benefit, i.e. your one-sentence answer to "Why should I buy from you?"</li>
+  <li><strong>Market &amp; Competition:</strong> your segment, where to find them, how they solve the problem now, and 2–3 realistic competitors or substitutes (never "no competitor").</li>
+  <li><strong>Operations &amp; People:</strong> what must happen each week to deliver value, and who does it.</li>
+  <li><strong>Basic Financials:</strong> price, rough <strong>unit economics</strong> (selling price minus direct costs), 3–5 key costs and a simple <strong>break-even point</strong>.</li>
+  <li><strong>Milestones (next 90 days):</strong> the three most important, testable steps.</li>
+</ul>
+<p><strong>From Business Model Canvas to plan</strong> <span class="pg">p. 85</span>: Value Proposition → Executive Summary &amp; Value Proposition; Customer Segments &amp; Channels → Market &amp; Competition + Channels; Key Activities &amp; Key Partners → Operations &amp; People; Revenue Streams &amp; Cost Structure → Basic Financials; Customer Relationships → Milestones.</p>
+<p><strong>Common pitfalls and fixes</strong> <span class="pg">p. 86</span>: hype over evidence (say "we learned from 15 interviews"); a foggy customer ("'Everyone' is not a segment"); overbuilt operations (start manual, automate later); no numbers; no milestones ("If everything is a priority, nothing is. Choose three"). Lengthy research belongs in a separate "evidence file", because the one-pager "is for action and alignment, not storage" <span class="pg">p. 86</span>.</p>
+
+<h4>Forms of business ownership in Nigeria <span class="pg">pp. 86–87</span></h4>
+<div class="tbl"><table>
+<tr><th>Form</th><th>Liability</th><th>Control</th><th>Tax</th><th>Compliance</th><th>Fundraising &amp; scale</th></tr>
+<tr><td><strong>Business Name</strong> (sole proprietorship or simple partnership)</td><td><strong>Unlimited</strong> (owner personally liable)</td><td>Direct control by owner(s)</td><td>Income taxed to owner/partners</td><td>Low: very simple filings</td><td>Limited; hard to attract equity investors</td></tr>
+<tr><td><strong>Partnership</strong> (ordinary)</td><td>Usually unlimited (unless a limited partnership)</td><td>Shared per partnership deed</td><td>Partners taxed individually</td><td>Medium: deed and records</td><td>Depends on deed; investors cautious</td></tr>
+<tr><td><strong>Company Limited by Shares</strong> (Ltd)</td><td><strong>Limited</strong> to shareholding (separate legal entity)</td><td>Formal roles for directors &amp; shareholders</td><td>Corporate tax regime</td><td>High: CAC filings, audits, governance</td><td><strong>Best</strong> for equity investment, growth, scaling</td></tr>
+<tr><td><strong>Cooperative</strong></td><td>Usually limited (member-based)</td><td>Democratic: <strong>1 member = 1 vote</strong></td><td>Varies by rules; profits shared</td><td>Medium: member meetings, audits</td><td>Built on member capital; good for community ventures</td></tr>
+</table></div>
+<p>"Unlimited" means your personal assets may be at risk if the business owes debts or faces claims <span class="pg">p. 87</span>. Many learner ventures start as a <strong>Business Name</strong> and later convert to a <strong>Company Limited by Shares</strong> as they scale <span class="pg">p. 86</span>.</p>
+<ul>
+  <li><strong>Business Name</strong> fits solo service providers, micro-commerce and campus ventures that need speed and light compliance.</li>
+  <li><strong>Partnership</strong> fits complementary founders who trust each other and put roles and revenue-sharing in writing.</li>
+  <li><strong>Company Limited by Shares</strong> fits ventures seeking external investment, larger contracts or scalable operations.</li>
+  <li><strong>Cooperative</strong> fits community supply chains (smallholder farmers, artisans) where democratic governance helps <span class="pg">p. 87</span>.</li>
+</ul>
+<p><strong>Two factors that should drive the choice</strong> (ITA) <span class="pg">p. 88</span>: (1) <strong>risk exposure</strong>, since large contracts or assets need company protection; (2) <strong>funding and growth</strong>, since equity investment needs a company.</p>
+
+<h4>Business registration in Nigeria (CAC basics) <span class="pg">pp. 88–90</span></h4>
+<p class="note-extra">The textbook itself says these notes "are not legal advice" and that you should always confirm the latest requirements on the CAC and FIRS portals <span class="pg">p. 88</span>.</p>
+<ol type="a">
+  <li><strong>Name search &amp; reservation</strong> on the CAC portal (keep two options ready).</li>
+  <li><strong>Choose a structure</strong>: Business Name (faster, simpler) or Company (limited liability, investor-friendly).</li>
+  <li><strong>Prepare information &amp; documents</strong>: proprietor/director details, addresses, nature of business, plus share capital and shareholding for companies, and clear scans of government-issued IDs.</li>
+  <li><strong>Complete online pre-registration &amp; upload</strong>, then pay fees via the portal.</li>
+  <li><strong>Post-incorporation</strong>: obtain a <strong>TIN</strong> (via FIRS); open a <strong>business bank account</strong> (CAC documents, TIN, IDs, a board resolution where applicable); register for applicable taxes (corporate income tax, VAT if relevant, PAYE for staff) and sector licences; keep records from day one.</li>
+</ol>
+<p>Typical timeline: name reservation the same day to a few days; filing a few days once documents are correct; TIN shortly after <span class="pg">p. 89</span>. Tips: clear scans under size limits, use the save function, and cross-check NIN, phone and emails <span class="pg">p. 90</span>.</p>
+<p><strong>First three post-registration tasks</strong> (ITA) <span class="pg">p. 90</span>: (1) obtain/activate your TIN with FIRS; (2) open a business bank account; (3) set up bookkeeping and confirm tax registrations and sector permits.</p>
+
+<h4>Partnerships and joint ventures: doing more with less <span class="pg">pp. 90–92</span></h4>
+<p>Partnering lets a small team borrow strengths (distribution, credibility, capabilities) without heavy upfront cost, so you learn faster, scale quicker and reduce risk. "But they work only when roles and expectations are clear."</p>
+<ul>
+  <li><strong>Informal collaboration</strong>: a shout-out or bundle.</li>
+  <li><strong>Supplier alliance</strong>: preferential pricing for volume or consistency.</li>
+  <li><strong>Distribution partnership</strong>: a hostel, telco or co-op shares your offer for a commission.</li>
+  <li><strong>Joint venture (non-equity)</strong>: a defined project with shared resources, a revenue share and <em>an end date</em>.</li>
+  <li><strong>Joint venture (equity)</strong>: <em>a new legal entity co-owned</em> to deliver a bigger opportunity.</li>
+</ul>
+<p><strong>Simple governance</strong> <span class="pg">p. 91</span>: roles and deliverables, brand and IP use, performance metrics, revenue-sharing, term and exit, and a dispute path.</p>
+<p><strong>MoU outline (9 parts)</strong> <span class="pg">p. 91</span>: (1) parties &amp; purpose; (2) scope of work; (3) roles &amp; responsibilities; (4) commercials; (5) data, brand &amp; IP; (6) quality standards &amp; KPIs; (7) term, renewal, exit; (8) confidentiality &amp; dispute resolution; (9) signatures &amp; date.</p>
+<p><strong>Due diligence</strong> <span class="pg">p. 91</span>: values fit, contribution map, capability proof (ask for a small pilot first), risk-sharing, minimum documentation.</p>
+
+<h4>Networking principles <span class="pg">p. 92</span></h4>
+<ul>
+  <li>"Good networks are built, not begged." Start with a <strong>give-first</strong> mindset and be consistent, respectful and brief.</li>
+  <li>Where: LinkedIn (a headline that says what you do for whom), local hubs, faith and community groups, alumni, events, curated WhatsApp and Telegram groups.</li>
+  <li><strong>5-Contact Opportunity Map</strong>: five people in your phone, one small ask each, and two messages sent today.</li>
+  <li><strong>30-second partnership pitch</strong>: "We help [segment] solve [problem] by [solution]. In a 2-week pilot, we achieved [evidence]. We're seeking a partner with [capability]…"</li>
+</ul>
+<p><strong>Policy pulse</strong> <span class="pg">p. 94</span>: the Start-up Act framework is designed to make it easier for tech-enabled ventures to grow, so watch for hubs, accelerators and public-private initiatives.</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Business plan</dt><dd>"A short written document that explains what your business will do, how it will make money, who it will serve, and how it will be managed. Think of it as a roadmap for your idea." <span class="pg">Glossary p. 155</span></dd></div>
+  <div><dt>Unlimited liability</dt><dd>"'Unlimited' means your personal assets may be at risk if the business owes debts or faces claims." <span class="pg">p. 87</span></dd></div>
+  <div><dt>Limited Liability Company (Ltd)</dt><dd>"A business that is legally separate from its owners. If the business owes money, owners only risk the money they invested, not their personal property." <span class="pg">Glossary p. 157</span></dd></div>
+  <div><dt>Cooperative</dt><dd>"A group-owned business where members pool resources and share profits equally or fairly." <span class="pg">Glossary p. 155</span></dd></div>
+  <div><dt>Corporate Affairs Commission (CAC)</dt><dd>"The Nigerian government agency that registers and regulates businesses." <span class="pg">Glossary p. 155</span></dd></div>
+  <div><dt>Tax Identification Number (TIN)</dt><dd>"A number given to registered businesses and individuals for tax purposes in Nigeria. It is required to open a corporate bank account or pay taxes." <span class="pg">Glossary p. 159</span></dd></div>
+  <div><dt>Memorandum of Understanding (MoU)</dt><dd>"A written agreement between partners or collaborators that outlines roles, responsibilities, and how profits or risks will be shared." <span class="pg">Glossary p. 157</span></dd></div>
+  <div><dt>Joint Venture (JV)</dt><dd>"A business arrangement where two or more companies agree to work together on a project, sharing risks and profits." <span class="pg">Glossary p. 157</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<div class="example"><strong>Campus Meals+ <span class="pg">pp. 85–88</span></strong>
+<p>A WhatsApp-to-pickup lunch service with two caterers in Ota. Value proposition: "Affordable, reliable lunch packs for learners in 15 minutes, pre-ordered online." Operations: pre-order by 10 am, batch prep 11–12, pickup 12–2. Key test: will learners pre-pay 24 hours ahead? It starts as a <strong>Business Name</strong>. Six months later a corporate hostel wants a monthly contract and an angel wants to invest, so it converts to a <strong>Company Limited by Shares</strong> to ring-fence liability, issue shares and formalise directors.</p></div>
+<ul>
+  <li><strong>Women's catering cooperative partnership</strong> <span class="pg">pp. 91–92</span>: a 12-week MoU sets targets (150 meals/week, 95% on-time), revenue-sharing and an exit if quality drops below the KPI for two consecutive weeks.</li>
+  <li><strong>SAQ: campus laundry</strong> <span class="pg">p. 150</span>. A Business Name is quick, cheap and low on paperwork. A Ltd company protects personal assets and attracts investors. As learners, start with a Business Name and upgrade later.</li>
+  <li><strong>SAQ: cassava youth group</strong> <span class="pg">p. 150</span>. Choose a <strong>cooperative</strong> (one member, one vote; fair profit-sharing). Risk: disagreements over leadership or funds. Reduce it with clear constitution rules, regular meetings and transparent records.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's learning outcomes, SAQs and TMA</p>
+<ul>
+  <li>The sections of a one-page business plan <span class="pg">p. 97</span>.</li>
+  <li>Comparing the four ownership forms on liability, control, tax, compliance and fundraising, and choosing one for a scenario <span class="pg">p. 97</span>.</li>
+  <li>CAC registration steps, documents, post-registration tasks (TIN, bank account) and mistakes to avoid <span class="pg">p. 98</span>.</li>
+  <li>Types of partnership and JV; MoU clauses; benefits and risks <span class="pg">p. 98</span>.</li>
+  <li>Networking: a 30-second pitch; the 5-contact opportunity map <span class="pg">p. 98</span>.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>A simple business plan turns ideas into action by clarifying value proposition, market, operations and finances. The ownership form (sole proprietorship, partnership, limited company or cooperative) affects liability, control, fundraising and growth. CAC registration gives legitimacy, access to finance and compliance. Partnerships and JVs pool resources and share risk, and networking builds the trust needed for growth <span class="pg">pp. 94–95</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Module 2 Unit 2 main text pp. 84–94 · Conclusion p. 94 · Summary pp. 94–95 · SAQs p. 95 (answers p. 150) · TMA pp. 97–98.</div>
+</section>
+
+<!-- ================= MODULE THREE ================= -->
+<div class="module-banner" id="m3"><div class="kicker">Module Three · p. 99</div><h2>Contemporary Nigeria &amp; Digital Launch: E-Commerce, Prototyping &amp; Presentation</h2></div>
+
+<!-- ============ M3 U1 ============ -->
+<section class="unit" id="m3u1" data-toc="M3 U1 · Contemporary Entrepreneurship Issues" data-mod="Module Three">
+<header>
+  <div class="kicker">Module 3 · Unit 1</div>
+  <h2>Contemporary Entrepreneurship Issues</h2>
+  <div class="meta"><span class="pg">pp. 100–114</span><label class="studied"><input type="checkbox" data-unit="m3u1"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Today's ventures are digital-first. You're held back less by money or a shop than by "clarity of value, the skills you practise, and the small systems you build" <span class="pg">p. 101</span>. This unit covers five things you need now: <strong>digital skills</strong>, basic <strong>intellectual property (IP)</strong> protection, running a <strong>virtual office</strong>, <strong>networking</strong> that leads with value, and <strong>ethics</strong> <span class="pg">pp. 101–110</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>Essential digital skills <span class="pg">p. 101</span></h4>
+<ul>
+  <li><strong>Customer discovery:</strong> short, respectful interviews turned into testable assumptions.</li>
+  <li><strong>No-code/low-code basics:</strong> website builders, form tools and automation (forms → sheet → email).</li>
+  <li><strong>Payments literacy:</strong> mobile money, card processors, transfers, and a trustworthy checkout.</li>
+  <li><strong>Data literacy:</strong> collecting only what you need, organising it in a spreadsheet, and simple charts.</li>
+  <li><strong>Content skills:</strong> short-form video, simple graphics, clear writing.</li>
+  <li><strong>Cloud habits:</strong> shared folders, clean file names, access control.</li>
+</ul>
+<p><strong>Affordable tool stack</strong> <span class="pg">p. 102</span>: presence (one-page site or link-in-bio), forms &amp; lists, automation ("if this, then that"), payments (a payment link), analytics ("check weekly, not hourly").</p>
+<p><strong>Ethical use of AI</strong> <span class="pg">p. 102</span>: use it for first drafts, then edit; never paste private customer data into public tools; label AI-generated images when it matters for trust; "final responsibility is yours".</p>
+<p><strong>Common pitfalls</strong> <span class="pg">p. 103</span>: building too much; a vague promise; collecting excess data ("you're not a data broker"); ignoring fulfilment (plan stock, delivery and refunds <em>before</em> you take money); shiny-tool syndrome.</p>
+
+<h4>Intellectual property basics <span class="pg">pp. 103–104</span></h4>
+<div class="tbl"><table>
+<tr><th>Type</th><th>What it protects</th><th>Learner example</th></tr>
+<tr><td><strong>Copyright</strong></td><td>Original works: text, code, music, photos, designs. Protection <strong>arises on creation</strong>, so keep evidence.</td><td>App code; artwork; product photos</td></tr>
+<tr><td><strong>Trademark</strong></td><td>Names, logos and slogans that identify your goods/services; prevents market confusion</td><td>App name/logo; brand name on merch</td></tr>
+<tr><td><strong>Patent</strong></td><td>New inventions (how something works); expensive and technical; not every idea qualifies</td><td>A genuinely new device or method</td></tr>
+<tr><td><strong>Trade secret</strong></td><td>Confidential business information (recipes, methods, lists), protected by secrecy measures</td><td>Algorithm details; a recipe</td></tr>
+<tr><td><strong>Design rights</strong></td><td>The visual look/shape of a product, not how it works</td><td>The shape of a product</td></tr>
+</table></div>
+<p><strong>Low-cost first steps</strong>: document creation (date-stamped drafts, file history); choose a distinctive name; search before you print; use simple <strong>NDAs</strong> for collaborators; watermark or show low-res previews online. Keep a creation log, emails and contracts, a record of where you used the brand, and a licence sheet <span class="pg">pp. 103–104</span>. Use an NDA when showing non-public prototypes or methods, limit access to those who need to know, and store signed copies <span class="pg">p. 104</span>. The <strong>first-7-days IP checklist</strong> ends with deciding whether a trademark filing is worth it now or later <span class="pg">p. 104</span>.</p>
+
+<h4>Building your virtual office <span class="pg">pp. 104–106</span></h4>
+<ul>
+  <li><strong>Roles:</strong> customer voice lead, ops lead, product/content lead, data &amp; finance lead (one person may wear several hats, "just make it explicit").</li>
+  <li><strong>Tooling:</strong> messaging plus a weekly stand-up; a shared drive with clear names (<code>YYMMDD_project_version</code>); a kanban board (Backlog → Doing → Done, one owner per task); a finance spreadsheet reconciled weekly; WhatsApp Business quick replies.</li>
+  <li><strong>Cyber-security hygiene (non-negotiable):</strong> two-factor authentication; strong, unique passwords (a password manager); weekly backups; remove access when collaborators leave; beware of phishing by confirming bank or payment changes through a <em>second channel</em>.</li>
+  <li><strong>Work rituals:</strong> a weekly 30-minute stand-up (wins, blockers, next steps); "demo or it didn't happen"; a retrospective every 2–3 weeks (start, stop, continue); a single "Learning Log".</li>
+  <li><strong>Budget-friendly for Nigeria:</strong> mobile-friendly, low-data tools; offline modes; power-conscious habits.</li>
+  <li><strong>Starter pack:</strong> <em>no-cost</em> (free messaging, shared drive, kanban, forms, link-in-bio) → <em>low-cost</em> (custom domain, site builder, password manager) → <em>grow-as-you-go</em> (lightweight CRM, helpdesk, analytics).</li>
+</ul>
+
+<h4>Modern networking <span class="pg">pp. 106–108</span></h4>
+<p>"Lead with value, not requests. Think relationships, not transactions."</p>
+<ul>
+  <li><strong>Value-first profile:</strong> a clear headline, 2–3 project snapshots, a "How I can help" section, and a contact you check daily.</li>
+  <li><strong>Niche communities:</strong> join 1–2 small, active groups where you contribute weekly.</li>
+  <li><strong>Outreach scripts:</strong> warm hello, offer-first, follow-up.</li>
+  <li><strong>Informational interviews (15 min):</strong> end with "Is there anyone else you recommend I learn from?"</li>
+  <li><strong>University, alumni and hubs:</strong> attend at least one event per month, volunteer, and share a recap.</li>
+  <li><strong>CRM sheet:</strong> Name | Role | How we met | Topic | Next step | Next date | Notes, reviewed every Friday.</li>
+  <li><strong>10-Day Networking Sprint</strong> (5–10 minutes daily): refresh your profile, list 10 people, send two warm hellos, comment on two posts, share a resource, book a chat, attend a meetup, follow up, update your CRM, reflect.</li>
+</ul>
+
+<h4>Ethics &amp; sustainability in digital ventures <span class="pg">pp. 108–109</span></h4>
+<ul>
+  <li><strong>Data privacy:</strong> collect the minimum, be transparent, watch for biased AI outputs.</li>
+  <li><strong>Transparent marketing:</strong> avoid fake scarcity or disguised paid reviews; disclose partnerships; clear pricing, refunds and timelines.</li>
+  <li><strong>Sustainable sourcing:</strong> durable packaging, batched deliveries, less waste.</li>
+  <li><strong>Accessibility:</strong> readable fonts, good contrast, alt text, captions; test on a basic phone and a slow connection.</li>
+  <li><strong>Impact metrics:</strong> customer satisfaction (1–5), fulfilment time, waste rate, inclusion.</li>
+</ul>
+<p><strong>60-second pitch template</strong> <span class="pg">p. 109</span>: <strong>Hook</strong> (the problem) → <strong>Who you help</strong> → <strong>What you offer</strong> → <strong>Proof</strong> (one tiny data point) → <strong>Ask</strong> ("I'm looking for…"). Feedback is scored on clarity, relevance, credibility and the ask.</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>Intellectual Property (IP)</dt><dd>"The legal rights protecting your ideas, inventions, designs, or brand so that others cannot copy them without permission." <span class="pg">Glossary p. 157</span></dd></div>
+  <div><dt>Copyright</dt><dd>"Original works (text, code, music, photos, designs). Protection arises on creation; keep evidence." <span class="pg">p. 103</span></dd></div>
+  <div><dt>Trademarks</dt><dd>"Names, logos, slogans that identify your goods/services. Helps prevent confusion in the market." <span class="pg">p. 103</span></dd></div>
+  <div><dt>Patents</dt><dd>"New inventions (how something works). Expensive and technical; not every idea qualifies." <span class="pg">p. 103</span></dd></div>
+  <div><dt>Trade secrets</dt><dd>"Confidential business information (recipes, methods, lists). Protected by secrecy measures." <span class="pg">p. 103</span></dd></div>
+  <div><dt>Design rights</dt><dd>"The visual look/shape of a product, not how it works." <span class="pg">p. 103</span></dd></div>
+  <div><dt>Virtual office</dt><dd>"A business setup where team members work online using laptops and apps, without needing a physical office space." <span class="pg">Glossary p. 159</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li><strong>Fashion micro-brand</strong> <span class="pg">p. 102</span>: tote bags sold through a one-page site with 3 photos, a pre-order form and a payment link. 20 expressions of interest lead to a 48-hour pre-order, which decides quantities. "No complex e-commerce yet, just a lean test."</li>
+  <li><strong>ITQ: no one buys from your snack page</strong> <span class="pg">p. 106</span>. Treat it as a test: interview five learners about why, tweak the promise and photos, run a 48-hour pre-order with an incentive, and measure again before building more.</li>
+  <li><strong>ITQ: a freelance logo designer</strong> <span class="pg">p. 106</span>. Use a short agreement: you own the final logo, the designer can show it in their portfolio, and drafts stay confidential. Keep dated source files.</li>
+  <li><strong>ITQ: passwords shared in WhatsApp</strong> <span class="pg">p. 110</span>. Move them to a password manager, turn on 2FA, delete them from the chat, assign one owner per account and review access monthly.</li>
+  <li><strong>Dilemma: fake followers and "limited slots"</strong> <span class="pg">p. 109</span>. These boost vanity metrics but mislead customers, and "false scarcity" erodes trust. Use real social proof instead.</li>
+  <li><strong>SAQ: logo looks like another learner's</strong> <span class="pg">p. 151</span>. This is an IP risk. Research whether the logo is unique, document your design process and consider a trademark once resources allow.</li>
+  <li><strong>SAQ: only posting product pictures in groups</strong> <span class="pg">p. 151</span>. The mistake is pushing products without building relationships. A fix is to comment thoughtfully on three posts a day or share a useful resource.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's learning outcomes, SAQs and TMA</p>
+<ul>
+  <li>Three essential digital skills, each with a practical example <span class="pg">p. 114</span>.</li>
+  <li>Differentiating copyright, trademark and patent with examples (app, clothing brand, original music) <span class="pg">p. 114</span>.</li>
+  <li>Setting up a virtual office with no- or low-cost tools; its benefits and challenges; keeping trust in a virtual team <span class="pg">p. 114</span>.</li>
+  <li>A 10-day networking sprint plan using online communities, alumni and hubs <span class="pg">p. 114</span>.</li>
+  <li>Cyber-security hygiene and ethical digital marketing.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Key takeaways (textbook) <span class="pg">p. 110</span></h3>
+<ol>
+  <li>Start lean: a one-page presence, a payment link, talking to users, then improving.</li>
+  <li>Protect your work sensibly: name checks, clean records and simple NDAs.</li>
+  <li>"A virtual office is a set of habits, not fancy software."</li>
+  <li>Networking works when you offer value first and follow up reliably.</li>
+  <li>"Ethics is strategy": clear promises, honest marketing, privacy-aware data.</li>
+  <li>Small impact metrics guide big improvements.</li>
+  <li>Your first tool is your mindset: test, learn, adapt.</li>
+</ol></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Module 3 Unit 1 main text pp. 101–111 · Conclusion p. 111 · Summary p. 111 · SAQs p. 112 (answers pp. 151–152) · TMA p. 114.</div>
+</section>
+
+<!-- ============ M3 U2 ============ -->
+<section class="unit" id="m3u2" data-toc="M3 U2 · Entrepreneurship in Nigeria" data-mod="Module Three">
+<header>
+  <div class="kicker">Module 3 · Unit 2</div>
+  <h2>Entrepreneurship in Nigeria</h2>
+  <div class="meta"><span class="pg">pp. 115–129</span><label class="studied"><input type="checkbox" data-unit="m3u2"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Many Nigerian ventures start with "a phone, mobile data, grit, and a clear problem worth solving". Every daily pain point (data costs, power cuts, slow deliveries) is "a potential venture brief" <span class="pg">p. 116</span>. This unit covers the stories of four Nigerian founders, why <strong>women and youth</strong> matter, the <strong>support institutions</strong> you can use, the <strong>barriers</strong> you'll face and how to beat them, plus a 90-day plan to act now <span class="pg">pp. 116–124</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>Inspirational Nigerian entrepreneurs <span class="pg">pp. 116–118</span></h4>
+<div class="tbl"><table>
+<tr><th>Founder</th><th>Field</th><th>Problem spotted</th><th>First test (MVP)</th><th>Key lessons</th></tr>
+<tr><td><strong>Temie Giwa-Tubosun</strong></td><td>Health logistics / social enterprise</td><td>Hospitals struggled to source safe blood fast enough</td><td>A hotline and a small riders' network, then simple tech (orders, tracking, dashboards)</td><td>Start from an urgent problem you can explain in one sentence; prove reliability in one neighbourhood first; document outcomes to build trust</td></tr>
+<tr><td><strong>Odunayo Eweniyi</strong></td><td>Youth fintech / consumer savings</td><td>Friends needed discipline to save and avoid "black tax" shocks; informal savings lacked transparency</td><td>A simple web page with the promise, automated daily/weekly savings, a controlled pilot</td><td>Build the smallest thing that delivers the core promise; measure churn; "make trust a feature"</td></tr>
+<tr><td><strong>Tara Fela-Durotoye</strong></td><td>Creative / retail, beauty</td><td>Products didn't fit Nigerian skin tones; no structured make-up training</td><td>Small classes, mobile make-up services, pop-up sales</td><td>Every client is product research; teach as you grow; "content is commerce"</td></tr>
+<tr><td><strong>Iyinoluwa Aboyeji</strong></td><td>Tech / platforms</td><td>Businesses struggled to hire, or to accept payments reliably at scale</td><td>Pilots proving one value proposition at a time</td><td>Solve a painful, observable bottleneck; "Metrics &gt; slogans"; regulatory relationships are part of the product at scale</td></tr>
+</table></div>
+<p class="note-extra"><span class="extra">Not in textbook</span> The manual does not name these founders' companies. For memory only, they are widely associated with: Giwa-Tubosun → LifeBank; Eweniyi → PiggyVest (co-founder); Fela-Durotoye → House of Tara; Aboyeji → Andela and Flutterwave (co-founder). Don't rely on these names in the exam unless your lecturer uses them.</p>
+<p><strong>The pattern</strong> <span class="pg">p. 118</span>: "Different industries, same pattern": a clear problem, a tiny first version, disciplined learning, and partnerships that multiply your effort.</p>
+
+<h4>Women and youth entrepreneurship <span class="pg">pp. 118–119</span></h4>
+<ul>
+  <li>They "live closest to daily frictions" (food, mobility, payments, childcare, learning), so their ventures often combine <strong>inclusion and innovation</strong>: smaller pack sizes, WhatsApp sales for low-data buyers, safe after-dark delivery, offline learning.</li>
+  <li><strong>Constraints:</strong> funding gaps, social expectations, safety and mobility limits, uneven digital skills.</li>
+  <li><strong>How to lower the barriers:</strong> start micro, test in your circle, use effectual logic (who you are, what you know, whom you know), run rapid loops, and keep the one-page plan alive.</li>
+</ul>
+
+<h4>Support institutions you can use now <span class="pg">p. 119</span></h4>
+<div class="tbl"><table>
+<tr><th>Institution</th><th>What it offers</th><th>When to use it</th></tr>
+<tr><td><strong>SMEDAN</strong></td><td>A "one-stop interface for MSMEs": training, advisory, market linkages, access pathways to finance and formalisation</td><td>To understand formalisation and find programmes; registration connects you to clinics and conditional grants</td></tr>
+<tr><td><strong>Bank of Industry (BOI)</strong></td><td>Tailored lending to MSMEs plus advisory tools (including simplified accounting support)</td><td>Once you have a lean plan, unit economics and records showing how the loan will be repaid</td></tr>
+<tr><td><strong>Tony Elumelu Foundation (TEF)</strong></td><td>Pan-African programme with training, mentorship and seed funding, through a structured application</td><td>Very early stage. Show problem–solution fit, customer lessons and small traction</td></tr>
+<tr><td><strong>Nigeria Start-up Act &amp; Portal</strong></td><td>"Start-up labelling" for tech-enabled ventures that meet criteria: recognised benefits and visibility to investors</td><td>Check eligibility early so your path is compliant</td></tr>
+</table></div>
+<p><strong>Hubs and enablers</strong> <span class="pg">p. 119</span>: <strong>CcHub</strong> (Lagos: incubation, strong on education and social impact); <strong>Impact Hub Lagos</strong> (impact and sustainability); <strong>Innovation Support Network (ISN)</strong> (a national network of 200+ hubs); <strong>Ventures Platform</strong> (accelerator and early-stage investor); <strong>Hebron Startup Lab</strong> ("The first University-based incubation centre in West Africa", at Covenant University).</p>
+<p><strong>A strong application</strong> <span class="pg">p. 120</span> shows problem clarity, evidence (10–20 interviews, a small pilot such as five paid orders), a solution sketch (MVP), unit economics, the team, and ethics &amp; inclusion.</p>
+
+<h4>Youth enterprise networks <span class="pg">pp. 120–121</span></h4>
+<p>Map your <strong>near networks</strong> (classmates, alumni, church/mosque groups, clubs) and <strong>far networks</strong> (hubs, developer and design communities, cooperatives). "<strong>Weak ties</strong>, people who know different people, often trigger breakthroughs." Build bridges with local SMEs: a bookshop as a pick-up point, a salon as a micro-fulfilment spot.</p>
+
+<h4>Barriers in context <span class="pg">p. 121</span></h4>
+<div class="tbl"><table>
+<tr><th>Barrier</th><th>What to do</th></tr>
+<tr><td>Power &amp; logistics</td><td>Portable power, batch work during supply windows, smart delivery windows, sturdy packaging</td></tr>
+<tr><td>FX &amp; payment frictions</td><td>Multiple payment options; clear refund/return policies</td></tr>
+<tr><td>Cyber-risks &amp; fraud</td><td>Two-factor authentication; don't share admin access; keep receipts and chat logs</td></tr>
+<tr><td>Trust gaps</td><td>Show faces, behind-the-scenes content, testimonials, no-surprises pricing</td></tr>
+<tr><td>Gender norms &amp; safety</td><td>Daytime meetings, safe venues, trusted riders, remote demos</td></tr>
+<tr><td>Family expectations &amp; fear of failure</td><td>Start part-time; clear learning goals; show small wins and tidy records</td></tr>
+</table></div>
+
+<h4>Practical playbook and the 90-day sprint <span class="pg">pp. 122–123</span></h4>
+<ul>
+  <li><strong>Problem interviews (Days 1–7):</strong> 10–20 people; "Tell me about the last time…"</li>
+  <li><strong>Value proposition testing (Days 8–14):</strong> "For [who], who struggle with [pain], we offer [solution] that [benefit], unlike [alternative]."</li>
+  <li><strong>One-page business model (Day 15)</strong> → <strong>MVP prototyping (Days 16–45)</strong>, tracking conversations → trials → paid → repeat rate.</li>
+  <li><strong>Frugal finance:</strong> bootstrapping, micro-grants (TEF or a hub challenge <em>once</em> you have evidence), revenue-first offers, crowd support.</li>
+  <li><strong>Regulatory basics:</strong> start with a business name, keep tax records, check names and logos early.</li>
+  <li><strong>The 90-day plan:</strong> Days 1–7 (15 interviews) · 8–14 (value proposition; 30 sign-ups or 5 pre-orders) · 15–30 (MVP to 5–10 users) · 31–45 (second iteration; unit economics) · 46–60 (formalise; register with SMEDAN; a hub event; a mentor) · 61–75 (apply to one programme; 5-slide deck) · 76–90 (tighten operations; 5-minute pitch).</li>
+</ul>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>SMEDAN</dt><dd>"(Small and Medium Enterprises Development Agency of Nigeria): A government body that helps small businesses with training, registration, and access to finance and markets." <span class="pg">Glossary p. 159</span></dd></div>
+  <div><dt>Tony Elumelu Foundation (TEF)</dt><dd>"A pan-African organisation offering seed capital, mentoring, and training to thousands of young entrepreneurs every year." <span class="pg">Glossary p. 159</span></dd></div>
+  <div><dt>Youth Enterprise Network</dt><dd>"A community where young people collaborate, share knowledge, and co-create ventures—online or in person." <span class="pg">Glossary p. 159</span></dd></div>
+  <div><dt>Women Entrepreneurship</dt><dd>"Businesses started and run by women, often with unique challenges such as limited access to finance, cultural expectations, and mobility issues." <span class="pg">Glossary p. 159</span></dd></div>
+  <div><dt>Environmental and Cultural Barriers</dt><dd>"The external challenges that make entrepreneurship difficult, such as erratic electricity, poor internet, restrictive norms, or family pressure." <span class="pg">Glossary p. 156</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li><strong>Vignettes</strong> <span class="pg">p. 121</span>. <em>Logistics fix:</em> pre-dawn baking and 8–10 am deliveries cut spoilage. <em>Trust fix:</em> live unboxings and a 48-hour exchange window improved conversions. <em>Safety fix:</em> a female founder moved to scheduled pickups at a well-lit hub reception.</li>
+  <li><strong>ITQ: healthy snacks team with 15 interviews</strong> <span class="pg">p. 120</span>. Register with <strong>SMEDAN while applying to a relevant hub</strong>. SMEDAN formalises and links to markets, and the hub gives mentors and a structured MVP sprint "before chasing grants".</li>
+  <li><strong>ITQ: TEF vs BOI for a laundry MVP</strong> <span class="pg">p. 120</span>. <strong>TEF</strong> suits very early ventures proving problem–solution fit. A <strong>BOI micro-loan</strong> fits once you show repeat customers, records and a repayment plan.</li>
+  <li><strong>ITQ: a woman founder with evening mobility limits</strong> <span class="pg">p. 124</span>. Shift to daytime pickups, use trusted riders, sell via a WhatsApp catalogue with pre-payment, and share a safety plan with family.</li>
+  <li><strong>SAQ: campus food delivery barriers</strong> <span class="pg">p. 152</span>. For power outages, use power banks and low-data tools like WhatsApp. For limited funds, start with a WhatsApp catalogue or Instagram page as the MVP.</li>
+  <li><strong>SAQ: youth vs women contributions</strong> <span class="pg">pp. 152–153</span>. Youth are early adopters of technology with fresh digital solutions. Women often run community-strengthening enterprises (food, fashion, health, education). Institutions like SMEDAN and TEF can tailor training and access to seed grants.</li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's learning outcomes, SAQs and TMA</p>
+<ul>
+  <li>Summarising a Nigerian founder's journey: spark, problem, MVP, funding path, lessons <span class="pg">p. 128</span>.</li>
+  <li>The role of women and youth, their challenges, and strategies to support them <span class="pg">p. 128</span>.</li>
+  <li>At least three support institutions (SMEDAN, BOI, TEF, hubs): purpose, who benefits, what a strong application includes <span class="pg">pp. 128–129</span>.</li>
+  <li>Youth networks and weak ties <span class="pg">p. 129</span>.</li>
+  <li>Three barriers (cultural, infrastructural, regulatory) and how lean experimentation, effectuation or frugal innovation help overcome them <span class="pg">p. 129</span>.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>Nigerian entrepreneurship is driven by the ingenuity of young people and women in technology, retail, agriculture and the creative industries. They face barriers such as limited finance, social expectations, unreliable infrastructure and regulatory hurdles. SMEDAN, the Bank of Industry, the Tony Elumelu Foundation and innovation hubs provide training, mentorship and funding. Youth networks and campus collaborations help test ideas and build partnerships <span class="pg">p. 125</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Module 3 Unit 2 main text pp. 116–124 · Conclusion p. 125 · Summary p. 125 · SAQs p. 126 (answers pp. 152–153) · TMA pp. 128–129.</div>
+</section>
+
+<!-- ============ M3 U3 ============ -->
+<section class="unit" id="m3u3" data-toc="M3 U3 · E-Commerce, Prototyping &amp; Presentation" data-mod="Module Three">
+<header>
+  <div class="kicker">Module 3 · Unit 3</div>
+  <h2>Basic Principles of E-Commerce, Prototyping and Presentation of Groups</h2>
+  <div class="meta"><span class="pg">pp. 130–143</span><label class="studied"><input type="checkbox" data-unit="m3u3"> Studied</label></div>
+</header>
+
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>In the final unit everything comes together. You learn how to sell online (where to sell, how people pay, how goods get delivered and how to earn trust), how to build a cheap test version of your idea, how to learn from customer feedback, and how to pitch your prototype as a team <span class="pg">pp. 130–139</span>.</p>
+
+<h3><span class="ic">🔑</span>Key points</h3>
+<h4>Storefront choices: marketplace vs standalone <span class="pg">p. 131</span></h4>
+<div class="tbl"><table>
+<tr><th></th><th>Marketplace (e.g., Jumia, Konga, social marketplaces)</th><th>Standalone store (your own site or landing page)</th></tr>
+<tr><td><strong>Pros</strong></td><td>Traffic already exists; built-in trust signals (ratings, escrow-like processes); basic logistics and returns; low setup effort</td><td>Full control of branding, data and experience; you set your policies; portable across channels</td></tr>
+<tr><td><strong>Cons</strong></td><td>Fees; less control over branding; harder to collect customer data; rules can change; competitors on the same page</td><td>You must drive traffic yourself; you handle trust, payments and delivery; you maintain compliance and security</td></tr>
+</table></div>
+<p><strong>Mobile-first tip:</strong> fast pages, large tap targets, WhatsApp contact buttons. <strong>Page essentials:</strong> one strong photo, a short benefit-led description, the price in naira, options, and delivery time by location; show the <em>total cost (item + delivery) early</em>, because "learners drop off when fees appear late"; mobile SEO (clear page titles, alt text, quick loading) <span class="pg">pp. 131–132</span>.</p>
+
+<h4>Payments in Nigeria <span class="pg">p. 132</span></h4>
+<p>"Offer more than one way to pay so no one is blocked by network or card issues."</p>
+<ul>
+  <li><strong>Cards</strong> (debit/credit): familiar to many buyers.</li>
+  <li><strong>Bank transfer</strong> (pay-with-transfer): reliable and popular with low-data users.</li>
+  <li><strong>USSD</strong>: helpful where data is patchy.</li>
+  <li><strong>QR (NQR)</strong>: scan-to-pay from bank apps, with quick settlement.</li>
+  <li><strong>Wallets</strong>: stored value for repeat buyers.</li>
+</ul>
+<p><strong>Settlement:</strong> local online payments typically settle by the <strong>next business day</strong>; international card payments often take a few business days. <strong>Refunds &amp; chargebacks:</strong> keep a clear refund policy, respond quickly to disputes, and upload proof (delivery slips, chat logs, refund receipts) <span class="pg">p. 132</span>.</p>
+<p><strong>Fulfilment</strong> <span class="pg">p. 132</span>: delivery by partner couriers, campus pick-up points or self-delivery; packaging with a waterproof inner wrap, a sturdy outer bag or box and a clear label; spelled-out return conditions. <strong>Cash on delivery</strong> can increase orders but raises failed deliveries, so verify by WhatsApp and limit it to low-risk zones first.</p>
+<p><strong>Compliance sidebar</strong> <span class="pg">p. 133</span>: register the business; basic tax awareness; consumer protection (a fair refund policy, honoured); data privacy (a national data protection law now sets expectations for lawful processing).</p>
+
+<h4>Building trust online: the "trust stack" <span class="pg">pp. 133–134</span></h4>
+<ul>
+  <li><strong>SSL/HTTPS</strong> (the lock icon) on checkout and forms; clear pricing and delivery times; visible contact channels.</li>
+  <li><strong>Transparent policies</strong> (delivery, returns, privacy, terms); <strong>testimonials and user-generated content</strong>; <strong>guarantees</strong> (e.g., "7-day repair or replace"); simple returns; professional branding.</li>
+  <li><strong>WhatsApp etiquette:</strong> greet by name, confirm the item and location, summarise the order and cost, follow up.</li>
+  <li><strong>Scam avoidance:</strong> <em>never ask for card PINs/OTP</em>, use verified payment links, and confirm payments inside your dashboard only.</li>
+</ul>
+<p><strong>Three trust messages before delivery</strong> (ITA) <span class="pg">p. 134</span>: (1) a summary with item, price, delivery fee and timeframe; (2) a secure payment link or transfer instructions; (3) a confirmation with a receipt and the expected delivery day or slot.</p>
+
+<h4>Low-cost prototyping <span class="pg">pp. 134–135</span></h4>
+<ul>
+  <li><strong>Sketches and paper wireframes</strong> (home, product and checkout pages on A4).</li>
+  <li><strong>Fast digital mock-ups</strong> (Canva or Figma; a clickable two-page demo).</li>
+  <li><strong>No-code landing pages and forms</strong>: headline, hero image, three benefits, price, a pre-order or waitlist form, WhatsApp and payment buttons.</li>
+  <li><strong>WhatsApp catalogues and status selling.</strong></li>
+  <li><strong>"Concierge" &amp; "Wizard-of-Oz" trials</strong>: offer the service manually behind the scenes while the front looks automated. You learn where it breaks before investing in software.</li>
+  <li><strong>Physical mock-ups</strong>: food-safe packaging with a label; one or two units in key sizes; a one-page curriculum with a free 30-minute session.</li>
+  <li><strong>Fake door test</strong>: a landing page whose "Buy" button leads to a short form. Aim for 20 visits and 3 sign-ups in 48 hours.</li>
+</ul>
+
+<h4>Gathering and using customer feedback <span class="pg">pp. 136–137</span></h4>
+<div class="flow"><span>Build</span><i>→</i><span>Measure</span><i>→</i><span>Learn</span></div>
+<p>Keep cycles weekly or faster, and end each with one decision: continue, tweak or change direction. Methods: customer interviews (avoid pitching), micro-surveys (3–5 questions), <strong>A/B tests</strong> (two headlines or prices for a day each), pre-orders (small deposits test intent) and simple analytics.</p>
+<div class="tbl"><table>
+<tr><th>Metric <span class="pg">p. 136</span></th><th>Formula / meaning</th><th>If it's bad… <span class="pg">p. 137</span></th></tr>
+<tr><td>Funnel</td><td>traffic → add-to-cart → checkout start → purchase</td><td></td></tr>
+<tr><td>Conversion rate (CR)</td><td>purchases ÷ visits</td><td>Low CR → improve trust signals or simplify the page</td></tr>
+<tr><td>Repeat rate</td><td>second-time buyers ÷ all buyers</td><td></td></tr>
+<tr><td>Customer acquisition cost (CAC)</td><td>promo spend ÷ new customers</td><td>High CAC → test organic channels (WhatsApp groups, campus ambassadors)</td></tr>
+<tr><td>Contribution margin</td><td>price − variable costs (product, packaging, delivery, transaction fee)</td><td></td></tr>
+<tr><td>Cash gap</td><td>days between paying suppliers and receiving settlement</td><td>Prefer faster-settling payment methods; keep inventory light</td></tr>
+</table></div>
+<p><strong>Pivot or persevere</strong> <span class="pg">p. 137</span>: strong interest but delivery is the bottleneck → <strong>persevere</strong> with process tweaks. Weak interest after multiple tests → <strong>pivot</strong> (change segment, channel or offer), making a change small enough to test within a week.</p>
+
+<h4>Team presentation skills <span class="pg">pp. 137–138</span></h4>
+<p><strong>Story arc (5–7 slides, 6–8 minutes):</strong></p>
+<div class="flow"><span>Problem</span><i>→</i><span>Insight</span><i>→</i><span>Solution / Prototype</span><i>→</i><span>How it works</span><i>→</i><span>Who benefits</span><i>→</i><span>Route to market</span><i>→</i><span>Evidence &amp; early feedback</span><i>→</i><span>Next steps &amp; asks</span></div>
+<ul>
+  <li><strong>Slide discipline:</strong> fewer words, bigger fonts, one graphic per slide. <strong>Demo tips:</strong> pre-load pages and keep a backup video.</li>
+  <li><strong>Q&amp;A:</strong> listen fully, repeat the question, answer briefly, and note risks (delivery, quality control, refunds) and how you mitigate them.</li>
+  <li><strong>10-point pitch rubric</strong>, each worth 10%: problem clarity, customer insight, solution fit, e-commerce readiness, trust &amp; compliance, experimentation, feasibility, impact &amp; differentiation, teamwork &amp; delivery, clarity &amp; visuals.</li>
+  <li><strong>"Small numbers beat big promises."</strong></li>
+</ul>
+<p><strong>Final lab</strong> <span class="pg">pp. 138–139</span>: a one-week timeline (Day 1 publish the page → Days 2–3 one experiment → Day 4 adjust and record a 60–90 second demo → Day 5 slides → Day 6 peer review → Day 7 present). Team roles: lead narrator, demo driver, customer lead, ops/finance lead, tech/design lead, QA/support lead. Required artefacts: a live link, a demo video, a one-page Lean Canvas, an experiment log with 3–5 data points, and a policy snapshot.</p>
+
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+  <div><dt>E-commerce</dt><dd>"E-commerce, or electronic commerce, refers to buying and selling goods and services over the internet. It allows businesses to reach a wider audience, increase sales, and provide customers with convenient shopping experiences." <span class="pg">p. 131</span></dd></div>
+  <div><dt>Chargeback</dt><dd>"A refund process where money is returned to the buyer after a dispute, often because of fraud or unsatisfactory service." <span class="pg">Glossary p. 155</span></dd></div>
+  <div><dt>Settlement time</dt><dd>"The number of hours or days it takes for money paid online to actually reach the seller's bank account." <span class="pg">Glossary p. 158</span></dd></div>
+  <div><dt>Conversion rate</dt><dd>"The percentage of people who visit a store or page and actually make a purchase." <span class="pg">Glossary p. 155</span></dd></div>
+  <div><dt>Customer Acquisition Cost (CAC)</dt><dd>"The average amount of money a business spends to get one new customer." <span class="pg">Glossary p. 156</span></dd></div>
+  <div><dt>Prototype</dt><dd>"A simple model or draft version of a product or service, created to test ideas before investing heavily." <span class="pg">Glossary p. 158</span></dd></div>
+  <div><dt>Marketplace platform / standalone store</dt><dd>"A shared online shopping site (like Jumia or Konga) where many sellers list their products under one roof." / "A separate website or app owned by one seller, giving full control over design, pricing, and branding." <span class="pg">Glossary pp. 157, 159</span></dd></div>
+</dl>
+
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+  <li><strong>ITQ / SAQ: low-ticket learner purchases with limited data</strong> <span class="pg">pp. 133, 153</span>. Use <strong>bank transfer or USSD</strong>. They work on basic phones and low data, keep fees predictable and are common among learners. Cards and wallets often need stronger internet or app downloads.</li>
+  <li><strong>ITQ: hair accessories with ₦7,000</strong> <span class="pg">p. 136</span>. Make two sample designs in popular colours, a one-page order form, natural-light photos and a WhatsApp catalogue, then offer 24-hour campus pick-up.</li>
+  <li><strong>SAQ: snacks via WhatsApp groups + Google Form</strong> <span class="pg">pp. 153–154</span>. This is a <strong>concierge / "Wizard-of-Oz" prototype</strong>. It saves money and time (no coding), lets you observe real customers quickly and is easy to change as feedback arrives.</li>
+  <li><strong>Same-day notes printing</strong> <span class="pg">p. 135</span>: orders come in by form while printers and riders are coordinated manually for the first week, which is a Wizard-of-Oz trial.</li>
+  <li><strong>TMA calculation</strong> <span class="pg">p. 143</span>: 20 shared, 10 click through, 6 ask questions, 3 buy. Conversion from click-through to purchase = 3 ÷ 10 = <strong>30%</strong>. <span class="extra">Calculated by me using the textbook's formula; the book does not print the answer</span></li>
+</ul>
+
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3>
+<p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on this unit's learning outcomes, SAQs and TMA</p>
+<ul>
+  <li>Marketplace vs standalone: three advantages and three disadvantages of each <span class="pg">p. 142</span>.</li>
+  <li>Three Nigerian payment options and which suits a campus snack start-up <span class="pg">p. 142</span>.</li>
+  <li>A trust checklist of at least five actions <span class="pg">p. 142</span>.</li>
+  <li>Low-cost prototyping without code; concierge / Wizard-of-Oz; the materials list <span class="pg">pp. 142–143</span>.</li>
+  <li>Calculating conversion rate, CAC and contribution margin <span class="pg">p. 143</span>.</li>
+  <li>The pitch story arc (Problem → Insight → Solution → How it works → Who benefits → Route to market → Evidence → Next steps) <span class="pg">p. 143</span>.</li>
+</ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3>
+<p>E-commerce success "is not about big budgets but about clarity, transparency, and consistency". Choose a storefront, offer several payment options, plan fulfilment, and build trust through security, transparency and testimonials. Prototype cheaply, gather feedback in fast build–measure–learn loops, and present your prototype as a team with a clear story, evidence and confident Q&amp;A <span class="pg">pp. 139–140</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>
+Module 3 Unit 3 main text pp. 131–139 · Conclusion p. 139 · Summary p. 140 · SAQs p. 140 (answers pp. 153–154) · TMA pp. 142–143.</div>
+</section>
+
+<footer>From the ENT211 course manual (CCODeL, Covenant University, 2026).</footer>
+</main>
+</div>
+
+<button class="btn totop" id="toTop" aria-label="Back to top">↑ Top</button>
+
+<script>
+(function(){
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  // Tables with 4+ columns scroll sideways on small screens
+  document.querySelectorAll('.tbl').forEach(w=>{ const r=w.querySelector('tr'); if(r && r.children.length>=4) w.classList.add('wide'); });
+  // Table of contents
+  const list = document.getElementById('tocList');
+  let lastMod = null;
+  document.querySelectorAll('section.unit[data-toc]').forEach(sec=>{
+    const mod = sec.dataset.mod || null;
+    if (mod && mod !== lastMod){
+      const m = document.createElement('li'); m.className='mod'; m.textContent = mod; list.appendChild(m); lastMod = mod;
+    } else if (!mod && lastMod){ lastMod = null; const m=document.createElement('li'); m.className='mod'; m.textContent='Extras'; list.appendChild(m); }
+    const li = document.createElement('li');
+    const a = document.createElement('a'); a.href = '#'+sec.id;
+    const tick = document.createElement('span'); tick.className='tick'; tick.dataset.for = sec.id;
+    const label = document.createElement('span'); label.innerHTML = sec.dataset.toc;
+    a.append(tick,label); li.appendChild(a); list.appendChild(li);
+  });
+  // Mobile toggle
+  const toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  tg.addEventListener('click',()=>{ const o = toc.classList.toggle('open'); tg.setAttribute('aria-expanded', o); });
+  toc.addEventListener('click',e=>{ if(e.target.closest('a')){ toc.classList.remove('open'); tg.setAttribute('aria-expanded', false);} });
+  // Studied checkboxes
+  const boxes = [...document.querySelectorAll('input[data-unit]')];
+  function refresh(){
+    let n=0;
+    boxes.forEach(b=>{ const t=document.querySelector('.tick[data-for="'+b.dataset.unit+'"]'); if(t) t.textContent = b.checked ? '✓' : ''; if(b.checked) n++; });
+    document.getElementById('progText').textContent = n+' of '+boxes.length+' units marked as studied';
+    document.getElementById('progBar').style.width = (100*n/boxes.length)+'%';
+  }
+  boxes.forEach(b=>{ b.checked = store.get('ent211-studied-'+b.dataset.unit)==='1'; b.addEventListener('change',()=>{ store.set('ent211-studied-'+b.dataset.unit, b.checked?'1':'0'); refresh(); }); });
+  refresh();
+  // Scroll spy
+  const links = [...list.querySelectorAll('a')];
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+en.target.id)); } });
+  },{rootMargin:'-30% 0px -65% 0px'});
+  document.querySelectorAll('section.unit[data-toc]').forEach(s=>obs.observe(s));
+  // Back to top
+  const tt=document.getElementById('toTop');
+  addEventListener('scroll',()=>tt.classList.toggle('show', scrollY>800),{passive:true});
+  tt.addEventListener('click',()=>scrollTo({top:0}));
+})();
+</script>
+</body>
+</html>

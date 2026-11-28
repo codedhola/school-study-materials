@@ -1,0 +1,168 @@
+<!-- ================= MODULE ONE ================= -->
+<div class="module-banner" id="m1"><div class="kicker">Module One · p. 14</div><h2>Programming Paradigms</h2></div>
+
+<section class="unit" id="m1u1" data-toc="M1 U1 · Programming Paradigms" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 1</div><h2>Introduction to Programming Paradigms</h2>
+<div class="meta"><span class="pg">pp. 15–19</span><label class="studied"><input type="checkbox" data-unit="m1u1"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>A programming paradigm is a <em>style</em> of programming: a way of organising code to solve problems. Some languages follow one style, and others (like C++ and Python) support several <span class="pg">pp. 16–17</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<div class="tbl"><table>
+<tr><th>Paradigm <span class="pg">p. 16</span></th><th>Idea</th><th>Example languages</th></tr>
+<tr><td>Imperative</td><td>A sequence of tasks in order; focuses on <em>how</em> to execute</td><td>C</td></tr>
+<tr><td>Procedural</td><td>A subtype of imperative; code organised into procedures/functions</td><td>C, Pascal</td></tr>
+<tr><td>Declarative</td><td>Declare <em>what</em> you want, not how</td><td>SQL, Prolog</td></tr>
+<tr><td>Structured</td><td>A clear flow of control with loops, conditionals and subroutines; avoids <code>goto</code></td><td>C, Ada</td></tr>
+<tr><td>Functional</td><td>Based on mathematical functions; what to solve, not how</td><td>Haskell, Lisp</td></tr>
+<tr><td>Object-oriented</td><td>Organises design around data (objects) rather than functions and logic</td><td>Java, Python, C++</td></tr>
+<tr><td>Event-driven</td><td>Responds to events or user actions</td><td>JavaScript, Visual Basic</td></tr>
+<tr><td>Logic-based</td><td>Uses formal logic to express computations</td><td>Prolog</td></tr>
+</table></div>
+<p><strong>Multi-paradigm languages (ITA)</strong> <span class="pg">p. 17</span>: Python (OOP, procedural, functional); JavaScript (OOP, functional, event-driven); Scala (OOP, functional); <strong>C++ (procedural and object-oriented)</strong>; Ruby.</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Programming paradigm</dt><dd>"Programming paradigms are ways to classify programming languages based on their style and approach to problem solving." <span class="pg">p. 16</span></dd></div></dl>
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul><li>Writing SQL to "get all students with CGPA above 4.5" is declarative: you state what you want, and the database decides how to get it.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction, based on the SAQs and TMA</p>
+<ul><li>Defining a paradigm; imperative vs declarative; matching paradigms to languages.</li><li>Two paradigms that C++ supports (procedural and OOP) <span class="pg">p. 19</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Paradigms are styles of writing and organising programs. Imperative and procedural give step-by-step instructions, structured emphasises orderly control flow, functional avoids changing state, event-driven reacts to actions, and OOP is based on objects <span class="pg">p. 18</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 16–18 · SAQs p. 18 · TMA p. 19 · Answers from p. 260.</div>
+</section>
+
+<section class="unit" id="m1u2" data-toc="M1 U2 · Imperative Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 2</div><h2>Imperative Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 20–24</span><label class="studied"><input type="checkbox" data-unit="m1u2"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Imperative programming means telling the computer <strong>exactly how</strong> to do a task, one step after another, like a cake recipe: preheat, mix, pour, bake <span class="pg">pp. 21–22</span>. Variables hold the program's state, which changes as the steps run.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Features</strong> <span class="pg">p. 21</span>: (1) a <strong>sequence of instructions</strong> executed step by step; (2) <strong>state changes</strong>, meaning variable values update as the program runs; (3) <strong>control structures</strong>: loops to repeat and conditionals to decide.</li>
+<li>It is "the most common way to program", is supported by C, Java and Python, and "gives the programmer complete control" <span class="pg">pp. 21–22</span>.</li>
+<li>In an imperative program the computer "follows the first instruction given and continues step-by-step" (ITA) <span class="pg">p. 22</span>.</li>
+</ul>
+<pre><code>int x = 5;       // declare x, set to 5
+x = x + 2;       // change state: x is now 7
+if (x &gt; 5) {     // control structure
+    printf("x is greater than 5");
+}</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 21</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Imperative programming</dt><dd>"It is focused on how to perform tasks through a sequence of steps." <span class="pg">p. 21</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>The three features; what loops and conditionals do; writing a short imperative program (e.g., adding two numbers, or a teenager check for ages 13–19) <span class="pg">pp. 23–24</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Imperative programming focuses on how a task is done: a sequence of instructions using variables, loops and conditionals. It is the most widely used style <span class="pg">p. 23</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 21–23 · SAQs p. 23 · TMA p. 24.</div>
+</section>
+
+<section class="unit" id="m1u3" data-toc="M1 U3 · Procedural Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 3</div><h2>Procedural Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 25–28</span><label class="studied"><input type="checkbox" data-unit="m1u3"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Procedural programming is imperative programming organised into <strong>procedures (functions)</strong>: small, named blocks that each do one job and can be called whenever needed <span class="pg">p. 26</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li>"Imperative programming is the bigger idea… Procedural programming is a type of imperative programming that organises the instructions into reusable procedures or functions." <span class="pg">p. 26</span></li>
+<li><strong>Key features</strong> <span class="pg">p. 26</span>: functions/procedures; step-by-step execution; code reuse; <strong>top-down design</strong> (start from the main idea and break it into small steps).</li>
+<li><strong>Advantages</strong> <span class="pg">p. 26</span>: easy to read; easy to test and fix (find the problem in one function); reusable code; good for beginners.</li>
+</ul>
+<pre><code>void greet() { cout &lt;&lt; "Hello!" &lt;&lt; endl; }
+int main() { greet(); return 0; }   // greet() is a procedure</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 26</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Procedural programming</dt><dd>"Procedural programming is a way of writing programs using procedures or functions." <span class="pg">p. 26</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>Procedural vs imperative; features and advantages; writing a simple C++ function that prints your name <span class="pg">p. 27</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Procedural programming is a type of imperative programming that breaks a program into procedures or functions, making code easier to read, reuse and fix. C++ supports it <span class="pg">p. 27</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 26–27 · SAQs p. 27.</div>
+</section>
+
+<section class="unit" id="m1u4" data-toc="M1 U4 · Structure-Oriented Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 4</div><h2>Structure-Oriented Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 29–34</span><label class="studied"><input type="checkbox" data-unit="m1u4"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>Structured programming breaks a big problem into smaller and smaller pieces, like solving a puzzle or building with LEGO. It uses clean building blocks instead of jumping around the code with <code>goto</code> <span class="pg">pp. 29–30</span>. It works well, but becomes hard to manage in very large programs.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Building blocks</strong> <span class="pg">p. 30</span>: <strong>sequence</strong> (steps one after another), <strong>selection</strong> (<code>if</code>, <code>switch</code>), <strong>loops</strong> (<code>for</code>, <code>while</code>) and <strong>modularisation</strong> (small functions). The ITA names the three basic ones: <strong>sequence, selection and loop</strong> <span class="pg">p. 32</span>.</li>
+<li><strong>Features</strong> <span class="pg">p. 30</span>: code in blocks following a clear path; loops, conditions and functions instead of <code>goto</code>; tasks broken into simple functions; easy to test, debug and maintain.</li>
+<li><code>goto</code> is discouraged because it "can make the code messy and hard to follow" (ITA) <span class="pg">p. 32</span>.</li>
+<li><strong>Problems with structured programming</strong> <span class="pg">p. 31</span>: (a) large programs still get too complicated; (b) methods don't match real life, because data and actions are separated (a car has colour <em>and</em> drives); (c) it's hard to create your own data types (not extensible); (d) too many functions can change the same shared (global) data. Figure 1.1 <span class="pg">p. 32</span> shows every procedure reaching every global data item freely.</li>
+</ul>
+<p><strong>Example</strong> <span class="pg">pp. 30–31</span>: a shop sells an item for N7.99. <code>getCustomerDetails(); calculateBill(); printInvoice();</code> Each function does one task.</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Structure-oriented programming</dt><dd>"focuses on breaking big problems into smaller problems, and then into even smaller ones, until the final steps are so simple they're easy to code." <span class="pg">p. 30</span></dd></div></dl>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>The three control structures; why <code>goto</code> is avoided; two limitations for large projects; the N7.99 billing program (TMA) <span class="pg">p. 33</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Structured programming breaks problems into smaller tasks using sequence, selection and loops. It keeps code neat, but has downsides with large programs and real-life objects, which leads to OOP <span class="pg">p. 33</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 30–32 · Figure 1.1 p. 32 · SAQs and TMA p. 33.</div>
+</section>
+
+<section class="unit" id="m1u5" data-toc="M1 U5 · Event-Driven Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 5</div><h2>Event-Driven Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 35–38</span><label class="studied"><input type="checkbox" data-unit="m1u5"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>An event-driven program waits for something to happen (a click, a key press, a message) and then reacts, like a vending machine that does nothing until you insert a coin <span class="pg">p. 35</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li>Used in GUIs, mobile apps and games. Code is organised into <strong>event handlers</strong> <span class="pg">p. 36</span>.</li>
+<li><strong>Three parts</strong> <span class="pg">p. 36</span>: the <strong>event source</strong> (generates the event, e.g., a button); the <strong>event listener</strong> (waits for a specific event); the <strong>event handler</strong> (code that runs when it happens).</li>
+<li><strong>Examples of events</strong>: clicking a button, moving the mouse, typing, receiving a message from another program.</li>
+<li><em>Note:</em> the answer key <span class="pg">p. 266</span> gives the three components differently: <strong>events</strong>, <strong>event handlers</strong> and the <strong>main event loop</strong>, which keeps the program running and listening. Know both versions.</li>
+<li><strong>Challenges</strong> <span class="pg">p. 36</span>: hard to follow, because events can happen in any order; debugging is tricky across many handlers.</li>
+<li><strong>Main distinguishing feature (ITA)</strong>: "centred around reacting to events, rather than following a fixed sequence of instructions" <span class="pg">p. 37</span>.</li>
+</ul>
+<p class="note-extra">Textbook slip: the "Benefits" list on p. 36 gives the right headings (Responsive, Modular, Flexible) but explanations copied from the procedural unit. The summary gives the real point: event-driven programming "improves responsiveness and flexibility but can be harder to debug" <span class="pg">p. 37</span>.</p>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs"><div><dt>Event-driven programming</dt><dd>"a style of programming where the flow of the program is determined by events." <span class="pg">p. 35</span></dd></div></dl>
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul><li>In a calculator app, clicking "Add" is an event. The program listens for it, adds the numbers and shows the result <span class="pg">p. 36</span>.</li><li>A messaging app (the TMA asks about WhatsApp) shows a new message the moment the "message received" event fires <span class="pg">p. 38</span>.</li></ul>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The three components; the role of an event handler; two disadvantages; real-world examples.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>Event-driven programs respond to events like clicks and key presses through an event source, listener and handler. They are used in apps, GUIs and games <span class="pg">p. 37</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 35–37 · SAQs p. 37 · TMA p. 38.</div>
+</section>
+
+<section class="unit" id="m1u6" data-toc="M1 U6 · Object-Oriented Paradigm" data-mod="Module One">
+<header><div class="kicker">Module 1 · Unit 6</div><h2>Object-Oriented Programming Paradigm</h2>
+<div class="meta"><span class="pg">pp. 39–45</span><label class="studied"><input type="checkbox" data-unit="m1u6"> Studied</label></div></header>
+<h3><span class="ic">💡</span>In simple English</h3>
+<p>OOP models a program as <strong>objects</strong>, things with data (attributes) and actions (behaviours), like a car with a colour that can drive. A <strong>class</strong> is the blueprint, and objects are the things built from it <span class="pg">pp. 39–40</span>.</p>
+<h3><span class="ic">🔑</span>Key points</h3>
+<ul>
+<li><strong>Fundamental idea</strong> <span class="pg">pp. 41–42</span>: combine data and the functions that operate on it into one unit, an <strong>object</strong>. Its member functions are "the only way to access its data", so the data is hidden and safe (<strong>encapsulation and data hiding</strong>). Calling a member function is "sending a message to the object".</li>
+<li><strong>Four building blocks</strong> <span class="pg">p. 42</span>: <strong>objects</strong> (attributes and behaviours), <strong>classes</strong> (the blueprint), <strong>instance variables</strong> (each object's own data, e.g., <code>car1.colour = "red"</code>), and <strong>methods</strong> (actions such as <code>bark()</code>).</li>
+<li><strong>Advantages</strong> <span class="pg">p. 43</span>: reusability (through inheritance), modularity, scalability, maintainability. <strong>Limitations</strong> <span class="pg">pp. 43–44</span>: complex at first, may over-design simple programs, more memory for objects.</li>
+<li>The summary's key terms <span class="pg">p. 45</span>: <strong>encapsulation</strong> hides details; <strong>inheritance</strong> reuses existing code; <strong>polymorphism</strong> lets functions work flexibly across different objects.</li>
+</ul>
+<h4>Procedure-oriented (POP) vs object-oriented (OOP): the table on p. 43</h4>
+<div class="tbl wide"><table>
+<tr><th></th><th>POP</th><th>OOP</th></tr>
+<tr><td>Divided into</td><td>Functions</td><td>Objects</td></tr>
+<tr><td>Importance</td><td>Functions and sequence of actions, not data</td><td>Data, because it works like the real world</td></tr>
+<tr><td>Approach</td><td><strong>Top-down</strong></td><td><strong>Bottom-up</strong></td></tr>
+<tr><td>Access specifiers</td><td>None</td><td>Public, Private, Protected</td></tr>
+<tr><td>Data moving</td><td>Moves freely from function to function</td><td>Objects communicate through member functions</td></tr>
+<tr><td>Expansion</td><td>Adding new data and functions is not easy</td><td>Easy to add new data and functions</td></tr>
+<tr><td>Data access</td><td>Most functions share global data freely</td><td>Data can be kept public or private</td></tr>
+<tr><td>Data hiding</td><td>No proper way, so less secure</td><td>Provides data hiding, so more secure</td></tr>
+<tr><td>Overloading</td><td>Not possible</td><td>Function and operator overloading</td></tr>
+<tr><td>Examples</td><td>C, VB, FORTRAN, Pascal</td><td>C++, Java, VB.NET, C#.NET</td></tr>
+</table></div>
+<h3><span class="ic">📖</span>Important definitions</h3>
+<dl class="defs">
+<div><dt>Object-oriented programming</dt><dd>"a programming paradigm that organises software design around data, or objects, rather than functions and logic." <span class="pg">p. 39</span></dd></div>
+<div><dt>Class</dt><dd>"A class is like a blueprint for an object." <span class="pg">p. 40</span></dd></div>
+</dl>
+<h3><span class="ic">🌍</span>Examples and real-life applications</h3>
+<ul>
+<li><strong>Hockey game</strong> <span class="pg">p. 43</span>: the object is a hockey player. Characteristics: position, height, weight, salary, goals. Responsibilities: pass, shoot, skate.</li>
+<li><strong>Virus simulation (ITA)</strong> <span class="pg">p. 44</span>: the object is a patient. Characteristics: virus population, immunity (%). Responsibility: take drugs.</li>
+</ul>
+<pre><code>class Car { public: string colour; int speed;
+  void drive() { cout &lt;&lt; "The car is driving." &lt;&lt; endl; } };
+Car myCar; myCar.colour = "Red"; myCar.drive();</code></pre>
+<p class="hint" style="font-size:13px;color:var(--muted)">Code from p. 40</p>
+<div class="box exam"><h3><span class="ic">🎓</span>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p>
+<ul><li>Class vs object; encapsulation, inheritance, polymorphism; the POP vs OOP table (top-down vs bottom-up, access specifiers); a simple <code>Book</code> class (TMA) <span class="pg">p. 45</span>.</li></ul></div>
+<div class="box recap"><h3><span class="ic">🔁</span>Recap</h3><p>OOP focuses on objects that hold both data and behaviour. Classes are blueprints and objects are instances. Encapsulation hides details, inheritance reuses code, and polymorphism adds flexibility <span class="pg">p. 45</span>.</p></div>
+<div class="box src"><h3><span class="ic">📍</span>Where this came from</h3>pp. 39–44 · Figures 1.2 p. 41 and POP/OOP table p. 43 (images) · SAQs and TMA p. 45.</div>
+</section>

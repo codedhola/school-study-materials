@@ -1,0 +1,161 @@
+<!-- ================= MODULE TWO ================= -->
+<div class="module-banner" id="m2"><div class="kicker">Module Two · p. 68</div><h2>Requirements and System Design</h2></div>
+
+<section class="unit" id="m2u1" data-toc="M2 U1 · Requirements and Specifications" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 1</div><h2>Software Requirements and Specifications</h2>
+<div class="meta"><span class="pg">pp. 69–76</span><label class="studied"><input type="checkbox" data-unit="m2u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Requirements are the blueprint. <strong>Functional</strong> requirements say <em>what</em> the system does (log in, generate reports). <strong>Non-functional</strong> requirements say <em>how well</em> it does it (loads in 2 seconds, 99.9% uptime). Requirements engineering gathers, analyses, documents and checks them <span class="pg">pp. 70–71</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Functional requirement examples</strong> <span class="pg">p. 70</span>: "The system shall allow users to log in using a username and password"; generate monthly sales reports; calculate the checkout total with discounts and taxes.</li>
+<li><strong>Non-functional requirement examples</strong> <span class="pg">p. 70</span>: load within 2 seconds; available 99.9% of the time; support 10,000 concurrent users. These cover performance, usability, reliability, scalability and security.</li>
+<li><strong>The four RE activities</strong> <span class="pg">pp. 70–71</span>:
+  <ul>
+    <li><strong>Elicitation:</strong> gathering requirements.</li>
+    <li><strong>Analysis:</strong> removing inconsistencies, ambiguities and overlaps.</li>
+    <li><strong>Specification:</strong> documenting them in a structured format.</li>
+    <li><strong>Validation:</strong> checking they are correct, through reviews, walkthroughs and prototyping.</li>
+  </ul></li>
+<li><strong>Good requirements are</strong> <span class="pg">p. 71</span>: clear, consistent, complete, feasible and <strong>testable</strong>. A good example: "send an email confirmation within 30 seconds". A poor example: "The system should be fast and efficient" (vague and untestable).</li>
+<li><strong>Specification formats</strong> <span class="pg">p. 71</span>:
+  <ul>
+    <li><strong>Natural language:</strong> the most common, but prone to misinterpretation.</li>
+    <li><strong>Structured language:</strong> templates such as "The system shall …".</li>
+    <li><strong>Use cases</strong> and <strong>UML diagrams</strong>.</li>
+    <li><strong>Formal specifications:</strong> mathematically precise but hard for non-technical stakeholders.</li>
+  </ul></li>
+<li><strong>Elicitation methods</strong> <span class="pg">p. 72</span>: interviews, workshops, surveys and questionnaires (for large user groups), observation, document analysis, brainstorming and mind mapping.</li>
+<li><strong>Prioritisation techniques</strong> <span class="pg">p. 72</span>:
+  <ul>
+    <li><strong>MoSCoW:</strong> Must have, Should have, Could have, Won't have.</li>
+    <li><strong>Kano model:</strong> basic, performance and excitement attributes.</li>
+    <li><strong>100-point method:</strong> stakeholders share out points by value.</li>
+    <li><strong>Weighted scoring:</strong> weights by business value, effort and risk.</li>
+  </ul>
+  Example: secure login is a Must have; dashboard analytics a Should have; a voice assistant a Could have <span class="pg">pp. 72–73</span>.</li>
+<li><strong>Challenges</strong> <span class="pg">p. 73</span>: changing requirements, vague input, conflicting goals, poor communication, inadequate domain knowledge. <strong>Solutions:</strong> iterative models, tools (JIRA, Trello, Figma), regular validation, personas and user stories.</li>
+<li><strong>Case studies</strong> <span class="pg">p. 73</span>: a CRM failed because a stakeholder was left out of elicitation. An e-learning startup spent three weeks on interviews and mock-ups, and its MVP met 90% of user needs.</li>
+</ul>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Requirements</dt><dd>"Requirements describe what a software system should do and how it should behave." <span class="pg">p. 70</span></dd></div>
+<div><dt>Requirements Engineering (RE)</dt><dd>"Requirements Engineering (RE) is a systematic process of defining, documenting, and maintaining software requirements." <span class="pg">p. 70</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Functional vs non-functional, with examples; the four RE activities; characteristics of good requirements; elicitation techniques; MoSCoW <span class="pg">p. 75</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Requirements define what a system does and how it behaves. RE covers elicitation, analysis, specification and validation. Good requirements are clear, complete, feasible, consistent and testable, and prioritisation delivers key features first <span class="pg">pp. 74–75</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 70–75.</div>
+</section>
+
+<section class="unit" id="m2u2" data-toc="M2 U2 · Design and Architecture" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 2</div><h2>Software Design and Architecture</h2>
+<div class="meta"><span class="pg">pp. 77–83</span><label class="studied"><input type="checkbox" data-unit="m2u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Design turns requirements into a plan for how to build the system. <strong>Design patterns</strong> are reusable answers to common problems. <strong>Architecture</strong> is the big-picture structure (layers, client-server, microservices), and <strong>views</strong> show it from different angles <span class="pg">pp. 78–80</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Design principles</strong> <span class="pg">p. 78</span>: modularity, abstraction, encapsulation, separation of concerns, SRP, DRY, Open/Closed.</li>
+<li><strong>Design methods</strong> <span class="pg">p. 78</span>:
+  <ul>
+    <li><strong>Top-down:</strong> from a high-level overview into smaller modules.</li>
+    <li><strong>Bottom-up:</strong> from detailed components up to the whole system.</li>
+    <li><strong>Structured design:</strong> uses data flow diagrams.</li>
+    <li><strong>Object-oriented design:</strong> objects and their interactions (Java, C++, Python).</li>
+  </ul></li>
+<li><strong>Design patterns</strong> <span class="pg">pp. 78–79</span>:
+  <ul>
+    <li><strong>Creational</strong> (object creation): Singleton, Factory.</li>
+    <li><strong>Structural</strong> (object composition): Adapter, Decorator.</li>
+    <li><strong>Behavioural</strong> (communication between objects): Observer, Strategy.</li>
+    <li><strong>Singleton</strong> ensures one instance with a global access point, useful for logging, configuration and connection pooling.</li>
+    <li>Patterns are guidelines, not code, and they aren't language-specific.</li>
+  </ul></li>
+<li><strong>Benefits of patterns</strong> <span class="pg">p. 79</span>: faster development, better communication, best practices, fewer errors.</li>
+<li><strong>Architectural views</strong> <span class="pg">p. 80</span>:
+  <ul>
+    <li><strong>Logical:</strong> functionality (use case and class diagrams).</li>
+    <li><strong>Development:</strong> software organisation in the development environment.</li>
+    <li><strong>Process:</strong> processes and their interactions (threads, communication).</li>
+    <li><strong>Physical:</strong> maps software to hardware.</li>
+  </ul></li>
+<li><strong>Design document contents</strong> <span class="pg">p. 80</span>: overview and objectives; architecture and diagrams; component descriptions; interfaces and dependencies; design decisions and trade-offs. Keep it updated.</li>
+<li><strong>Case study</strong> <span class="pg">p. 81</span>: a university portal uses a three-tier layered architecture (Web UI, application logic, MySQL data layer) and the <strong>Factory</strong> pattern.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Style</th><th>Use case</th><th>Pros</th><th>Cons</th></tr>
+<tr><td>Layered</td><td>Web and enterprise apps</td><td>Clear separation of concerns</td><td>Can be rigid and slow</td></tr>
+<tr><td>Client-Server</td><td>Email, web browsing</td><td>Centralised control</td><td>Server overload</td></tr>
+<tr><td>Microservices</td><td>Scalable cloud apps</td><td>Flexibility, scalability</td><td>Complex management</td></tr>
+<tr><td>Event-Driven</td><td>Real-time apps (IoT, trading)</td><td>Highly responsive, loosely coupled</td><td>Hard to debug</td></tr>
+<tr><td>SOA</td><td>Business systems integration</td><td>Reusable services</td><td>Performance overhead</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 79–80</span></p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Software design</dt><dd>"Software design is the process of defining the structure, components, interfaces, and behavior of a system." <span class="pg">p. 78</span></dd></div>
+<div><dt>Design patterns</dt><dd>"Design patterns are proven solutions to common software design problems." <span class="pg">p. 78</span></dd></div>
+<div><dt>Software architecture</dt><dd>"Architecture defines the high-level structure of a software system." <span class="pg">p. 79</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Five design principles; top-down vs bottom-up; the three pattern categories with examples; four architectural styles; the four views <span class="pg">p. 83</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Design bridges requirements and implementation. Principles guide good design, patterns give reusable solutions, and architecture defines the high-level structure, with different styles for different needs <span class="pg">p. 82</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 78–83.</div>
+</section>
+
+<section class="unit" id="m2u3" data-toc="M2 U3 · Software Metrics" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 3</div><h2>Software Metrics</h2>
+<div class="meta"><span class="pg">pp. 84–89</span><label class="studied"><input type="checkbox" data-unit="m2u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Metrics are measurements of the software (size, complexity, defects), the process (how well we test) and the project (cost, schedule). They guide decisions, but they mislead if used carelessly <span class="pg">pp. 85–87</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Three categories</strong> <span class="pg">p. 85</span>:
+  <ul>
+    <li><strong>Product metrics:</strong> size (LOC, function points), complexity (cyclomatic complexity), quality (defect density, reliability).</li>
+    <li><strong>Process metrics:</strong> error detection rate, review efficiency, test coverage, DRE.</li>
+    <li><strong>Project metrics:</strong> cost performance index (CPI), schedule variance (SV), effort estimation accuracy, team velocity.</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Metric</th><th>Measures</th></tr>
+<tr><td>Lines of Code (LOC)</td><td>Size of the codebase; varies by language</td></tr>
+<tr><td>Function Points (FP)</td><td>Functionality from inputs, outputs, files and interfaces; language-independent</td></tr>
+<tr><td>Cyclomatic complexity</td><td>Number of independent paths through code logic</td></tr>
+<tr><td>Defect density</td><td>Defects per thousand lines of code (KLOC)</td></tr>
+<tr><td>MTTF</td><td>Average operational time before a failure</td></tr>
+<tr><td>Test coverage</td><td>Percentage of code executed during testing</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 85–86</span></p>
+<ul>
+<li><strong>Quality metrics</strong> <span class="pg">p. 86</span>:
+  <ul>
+    <li><strong>Reliability:</strong> failure rate, MTTF.</li>
+    <li><strong>Maintainability:</strong> change-request frequency, complexity.</li>
+    <li><strong>Usability:</strong> feedback scores, task completion rates.</li>
+    <li><strong>Performance:</strong> response time, throughput, resource utilisation.</li>
+  </ul></li>
+<li><strong>Collection</strong> <span class="pg">p. 86</span>:
+  <ul>
+    <li><strong>Manual:</strong> error-prone.</li>
+    <li><strong>Automated tools:</strong> SonarQube, JIRA, Git, Jenkins, Azure DevOps.</li>
+    <li><strong>Dashboards:</strong> Grafana, Power BI.</li>
+  </ul>
+  Define clear KPIs before selecting metrics.</li>
+<li><strong>Agile metrics</strong> <span class="pg">p. 87</span>:
+  <ul>
+    <li><strong>Velocity:</strong> work completed per sprint.</li>
+    <li><strong>Burndown chart:</strong> remaining work over time.</li>
+    <li><strong>Lead time:</strong> from feature request to delivery.</li>
+    <li><strong>Cumulative flow diagram:</strong> shows bottlenecks.</li>
+  </ul>
+  The focus is on improvement, not punishment.</li>
+<li><strong>Pitfalls</strong> <span class="pg">p. 87</span>: using LOC as a measure of productivity; ignoring team dynamics; overemphasising test coverage without test quality; counting defects without analysing root causes.</li>
+</ul>
+<p class="note-extra">Textbook slip: the Unit Activities and TMA on p. 89 are copied from Unit 2 (architecture diagrams, design patterns). Use the SAQs on p. 88 for this unit.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Software metrics</dt><dd>"Software metrics are standard measures that help assess software characteristics like size, complexity, performance, quality, and productivity." <span class="pg">p. 85</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Product vs process vs project metrics; LOC, FP, cyclomatic complexity, defect density, MTTF; Agile metrics; limitations <span class="pg">p. 88</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Metrics quantify software development, in product, process and project categories. Common ones are LOC, FP, defect density and complexity. Agile adapts metrics for feedback, and misuse harms projects <span class="pg">p. 88</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 85–89.</div>
+</section>
