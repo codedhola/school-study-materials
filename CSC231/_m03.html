@@ -1,0 +1,164 @@
+<!-- ================= MODULE THREE ================= -->
+<div class="module-banner" id="m3"><div class="kicker">Module Three · p. 80</div><h2>Cascading Style Sheets</h2></div>
+
+<section class="unit" id="m3u1" data-toc="M3 U1 · Fundamentals of CSS" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 1</div><h2>Fundamentals of CSS</h2>
+<div class="meta"><span class="pg">pp. 81–87</span><label class="studied"><input type="checkbox" data-unit="m3u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>HTML builds the page and <strong>CSS</strong> decorates it: colours, fonts and layout. CSS can be written inside one tag (<strong>inline</strong>), in the page's head (<strong>internal</strong>), or in a separate .css file (<strong>external</strong>). When rules clash, the closest one wins <span class="pg">pp. 82–84</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Why CSS</strong> <span class="pg">p. 82</span>: it is preferred over HTML attributes because it has more properties and fewer deprecated functions.</li>
+<li><strong>History</strong> <span class="pg">p. 82</span>:
+  <ul>
+    <li><strong>CSS1</strong> was developed in <strong>1996</strong> by the W3C.</li>
+    <li><strong>CSS2</strong> came in mid-1998 and extended CSS to media such as printers.</li>
+    <li><strong>CSS2.1</strong> reflected what browsers had actually implemented.</li>
+    <li><strong>CSS3</strong> has been in development since the late 1990s.</li>
+  </ul></li>
+<li><strong>Advantages</strong> <span class="pg">p. 82</span>: easy maintenance, better accessibility, lightweight, reusable, more formatting options than HTML, works on many devices, global standards.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Level</th><th>Where it goes</th><th>Applies to</th><th>Example</th></tr>
+<tr><td>Inline</td><td>The <code>style</code> attribute in an element's opening tag</td><td>That one element</td><td><code>&lt;p style="color: red; font-size: 20px;"&gt;</code></td></tr>
+<tr><td>Internal (document-level)</td><td>A <code>&lt;style&gt;</code> element in the <strong>head</strong></td><td>The whole document</td><td><code>&lt;style&gt; p { color: blue; } &lt;/style&gt;</code></td></tr>
+<tr><td>External</td><td>A separate .css file, linked in the <strong>head</strong></td><td>Any number of documents</td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 82–84, 87</span></p>
+<ul>
+<li><strong>Precedence</strong> <span class="pg">p. 83</span>: <strong>Inline &gt; Internal &gt; External</strong>. A value from an external sheet is used until an internal or inline rule overrides it.</li>
+<li><strong>Trade-offs</strong> <span class="pg">pp. 83–84</span>:
+  <ul>
+    <li>Inline scatters style through the HTML, which is a disadvantage.</li>
+    <li>External cleanly separates CSS from HTML and is best for large projects.</li>
+  </ul></li>
+<li><strong>Rule structure</strong> <span class="pg">p. 85</span>:
+  <ul>
+    <li>A <strong>selector</strong> (which elements the rule affects) plus <strong>property: value</strong> pairs, each ended with a semicolon.</li>
+    <li>Example: in <code>h1 { color: #2b4a6f; }</code>, h1 is the selector, color the property and #2b4a6f the value.</li>
+  </ul></li>
+</ul>
+<pre><code>selector {
+  property: value;
+}</code></pre>
+<p class="note-extra">Textbook slip: p. 82 calls CSS "a markup language". <span class="extra">It is more precisely a style sheet language; HTML is the markup language.</span></p>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Advantages of CSS; the three levels and their precedence; where each is written; linking an external sheet; the two components of a rule <span class="pg">p. 86</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>CSS is the styling language for web pages. This unit covered its advantages, the three levels of style sheets and how to embed CSS in HTML <span class="pg">p. 86</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 82–87 · Figures 3.1–3.3 pp. 84–85.</div>
+</section>
+
+<section class="unit" id="m3u2" data-toc="M3 U2 · Selectors and Text Styling" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 2</div><h2>CSS Selectors and Text Styling</h2>
+<div class="meta"><span class="pg">pp. 88–99</span><label class="studied"><input type="checkbox" data-unit="m3u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p><strong>Selectors</strong> choose which elements to style: by tag, by class (<code>.</code>), by id (<code>#</code>), by position, or by state such as hover. <strong>Properties</strong> then set fonts, list bullets, alignment and colours <span class="pg">pp. 89–97</span>.</p>
+<h3>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>Selector</th><th>Form</th><th>Selects</th></tr>
+<tr><td>Generic (element/tag)</td><td><code>h1</code>, <code>h2, h3</code></td><td>Every element with that name (a comma-separated list styles several)</td></tr>
+<tr><td>Class</td><td><code>p.warning</code> or <code>.warning</code></td><td>Elements with <code>class="warning"</code>, so the same element type can be styled differently</td></tr>
+<tr><td>id</td><td><code>#main_section</code></td><td>One unique element, written with the hash</td></tr>
+<tr><td>Descendant</td><td><code>ul ol</code></td><td>An ol anywhere inside a ul (separated by white space)</td></tr>
+<tr><td>Child</td><td><code>p &gt; em</code></td><td>Directly nested children only</td></tr>
+<tr><td>Universal</td><td><code>*</code></td><td>All elements</td></tr>
+<tr><td>Pseudo classes</td><td><code>a:link</code>, <code>a:visited</code>, <code>:hover</code>, <code>:focus</code></td><td>Elements in a state: unvisited link, visited link, mouse over, has focus</td></tr>
+<tr><td>Structural</td><td><code>:first-child</code>, <code>:last-child</code>, <code>:only-child</code>, <code>:empty</code></td><td>Elements by position among siblings, or with no children</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 89–93</span></p>
+<p class="note-extra">Textbook error (pp. 91–92): it says <code>p:first-child</code> styles "the first child element of each p element", and does the same for last-child and only-child. <span class="extra">In real CSS, <code>p:first-child</code> selects a <strong>p that is itself the first child of its parent</strong> (and likewise for last-child and only-child). <code>p:empty</code>, a p with no children, is described correctly.</span> Also, <code>color: light green</code> on p. 91 is invalid; the keyword is <code>lightgreen</code>.</p>
+<ul>
+<li><strong>Property categories</strong> <span class="pg">p. 93</span>: fonts, lists, text alignment, margins, colours, backgrounds, borders.</li>
+<li><strong>Value forms</strong> <span class="pg">pp. 93–94</span>:
+  <ul>
+    <li><strong>Keywords</strong> such as small or large are not case-sensitive.</li>
+    <li><strong>Percentages</strong> are relative to the previous value (75% means 75 per cent of it).</li>
+    <li><strong>url(tetons.jpg)</strong> must have no space before the bracket.</li>
+    <li><strong>Colours</strong> can be a name, a hex value (#FF00FF) or rgb(255, 0, 255). These three are all fuchsia, and rgb( also allows no space before the bracket.</li>
+  </ul></li>
+<li><strong>Font properties</strong> <span class="pg">pp. 94–96</span>:
+  <ul>
+    <li><strong>font-family:</strong> a list, and the browser uses the first font it supports.</li>
+    <li><strong>font-size:</strong> absolute (points, pixels, or keywords xx-small to xx-large) or relative (smaller, larger, em). <code>1.2em</code> = 1.2 × the parent's size.</li>
+    <li><strong>font-variant:</strong> normal or small-caps.</li>
+    <li><strong>font-style:</strong> italic (oblique looks almost the same).</li>
+    <li><strong>font-weight:</strong> normal (default), bold, bolder, lighter.</li>
+    <li><strong>Shorthand:</strong> <code>font: bold 1.1em 'Times New Roman' Palatino</code>.</li>
+  </ul></li>
+<li><strong>Text properties</strong> <span class="pg">p. 96</span>:
+  <ul>
+    <li><strong>text-decoration:</strong> line-through, overline, underline, none (the default). It is <strong>not inherited</strong>, and none removes link underlines.</li>
+    <li><strong>letter-spacing</strong> is called <strong>tracking</strong>; word-spacing sets space between words; <strong>line-height</strong> is called <strong>leading</strong>.</li>
+  </ul></li>
+<li><strong>Lists</strong> <span class="pg">p. 96</span>:
+  <ul>
+    <li><code>list-style-type</code> on ul or ol applies to all items; on an li it applies to that item only.</li>
+    <li>ul values: <strong>disc</strong> (default, filled circle), circle (unfilled), square, none.</li>
+  </ul></li>
+<li><strong>Alignment</strong> <span class="pg">p. 97</span>:
+  <ul>
+    <li><code>text-indent</code> indents the first line.</li>
+    <li><code>text-align</code>: left (default), center, right, justify.</li>
+    <li><code>float</code>: left, right, none (default) makes text flow around an element.</li>
+  </ul></li>
+<li><strong>Colours</strong> <span class="pg">p. 97</span>:
+  <ul>
+    <li><strong>Predefined groups:</strong> the original 17 named colours, 147 widely supported names, and the 216-colour Web palette.</li>
+    <li><code>color</code> sets the foreground and <code>background-color</code> the background.</li>
+    <li><strong>Formats:</strong> <strong>RGB</strong> rgb(r, g, b), 0–255 each; <strong>HEX</strong> #rrggbb, 00–FF; <strong>HSL</strong> hsl(hue, saturation, lightness), where hue 0 = red, 120 = green, 240 = blue.</li>
+  </ul></li>
+</ul>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Selector</dt><dd>"A selector specifies the elements to which the following style information applies." <span class="pg">p. 89</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Generic vs class vs id selectors; first-child vs only-child; writing rules (e.g., div:empty); absolute vs relative font sizes; universal vs generic; RGB, HEX and HSL; list-style-type values <span class="pg">pp. 98–99</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Selectors target elements in HTML, and text-styling properties (fonts, lists, alignment, colours) form the foundation of visual design in CSS <span class="pg">p. 98</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 89–99.</div>
+</section>
+
+<section class="unit" id="m3u3" data-toc="M3 U3 · Layout and Design" data-mod="Module Three">
+<header><div class="kicker">Module 3 · Unit 3</div><h2>CSS Layout and Design</h2>
+<div class="meta"><span class="pg">pp. 100–109</span><label class="studied"><input type="checkbox" data-unit="m3u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Every element is a <strong>box</strong>: content, then <strong>padding</strong>, then a <strong>border</strong>, then a <strong>margin</strong> outside it. Controlling these four layers, plus backgrounds and the <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> containers, is how you lay out a page <span class="pg">pp. 101–103</span>.</p>
+<h3>Key points</h3>
+<div class="flow"><span>Content</span><i>→</i><span>Padding</span><i>→</i><span>Border</span><i>→</i><span>Margin</span></div>
+<ul>
+<li><strong>Margin</strong> <span class="pg">p. 101</span>: the transparent space between an element's border and its neighbours. Set it with <code>margin</code> (all four sides) or margin-left, margin-right, margin-top and margin-bottom.</li>
+<li><strong>Padding</strong> <span class="pg">p. 102</span>:
+  <ul>
+    <li>The space between the content and its border, with the same four sides and shorthand as margin.</li>
+    <li><strong>Key difference:</strong> "The background extends into the padding, but not into the margin."</li>
+  </ul></li>
+<li><strong>Borders</strong> <span class="pg">pp. 102–103</span>:
+  <ul>
+    <li><code>border-style</code> (per side: border-top-style, and so on).</li>
+    <li><code>border-width</code>: thin, medium (the default), thick, or pixels.</li>
+    <li><code>border-color</code>.</li>
+    <li><strong>Shorthand:</strong> <code>border: 5px solid blue;</code> sets width, style and colour together. For table cells: <code>td, th { border: thin solid black; }</code>.</li>
+  </ul></li>
+<li><strong>Backgrounds</strong> <span class="pg">p. 103</span>:
+  <ul>
+    <li><code>background-image</code>: choose images with care so text stays readable.</li>
+    <li><strong>Placement keywords:</strong> e.g., top left. If only one keyword is given, the other is center.</li>
+    <li>Also: background-repeat, background-color, background-attachment, background-position.</li>
+  </ul></li>
+<li><strong>span vs div</strong> <span class="pg">p. 103</span>:
+  <ul>
+    <li><code>&lt;span&gt;</code> styles part of a line (a word or phrase).</li>
+    <li><code>&lt;div&gt;</code> styles a whole section or division of a document.</li>
+    <li>Neither has a default layout.</li>
+  </ul></li>
+<li><strong>Styling the form (activity)</strong> <span class="pg">pp. 104–107</span>:
+  <ul>
+    <li>body: background #F2F6FA. Form: max-width 700px, margin auto, border-radius 10px.</li>
+    <li>Attribute selectors such as <code>input[type="text"]</code>.</li>
+    <li>The submit button gets <code>cursor: pointer</code>.</li>
+  </ul></li>
+<li><strong>Compound selector</strong> <span class="pg">p. 107</span>: an element plus an attribute plus a pseudo class, e.g., <code>input[type="submit"]:hover</code>, so the Register button changes colour on hover.</li>
+</ul>
+<p class="note-extra">Textbook slips: the activity on p. 105 gives the form background as "#fffff" (5 digits). A hex colour needs 3 or 6 digits, e.g., #ffffff. The margin and padding shorthand syntax is shown only in figures.</p>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The box model order; padding vs margin (background); the border shorthand; span vs div; background images; link pseudo classes; the attributes needed in a stylesheet link <span class="pg">p. 109</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>This unit introduced the box model and its components, background properties, and span and div for structuring content. Together they give developers well-structured, attractive layouts <span class="pg">pp. 108–109</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 101–109 · Box model and form figures pp. 101–108.</div>
+</section>

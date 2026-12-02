@@ -13,6 +13,7 @@ Study notes and practice quizzes for my courses. Everything is built from the co
 | ENT211 | Entrepreneurship and Innovation | [Open notes](https://claude.ai/artifact/QYc12Bj3D1mKcrXh5H6Wp8) | [Take quiz](https://claude.ai/artifact/Hbj9rgMpvEky6q2JeGxjCz) |
 | TMC211 | Success Parameters | [Open notes](https://claude.ai/artifact/KLSrFWeLjTkzACPCfB1P9t) | [Take quiz](https://claude.ai/artifact/K2DnPxhtMMoyAfqRDSfPhv) |
 | GST211 | Philosophy, Logic and Human Existence | [Open notes](https://claude.ai/artifact/RuT95FjWHeuTAkE3rmxYUP) | [Take quiz](https://claude.ai/artifact/SaBPB6aUZJSaRVdVYyFmXP) |
+| CSC231 | Internet Programming | [Open notes](https://claude.ai/artifact/BzTgJoqJCvhc83BUdxgsSh) | [Take quiz](https://claude.ai/artifact/5WW2zsfWSKyNEekaayY8jn) |
 | CSC233 | Programming with C++ | [Open notes](https://claude.ai/artifact/5bPLRS2juYi8Ap5BfqH5yd) | [Take quiz](https://claude.ai/artifact/2fZx7Z9TR4wZRbLxNrScBJ) |
 | CYB211 | Introduction to Cybersecurity and Strategy | [Open notes](https://claude.ai/artifact/ES4GNYRqL73ScfLYMoqxH1) | [Take quiz](https://claude.ai/artifact/SNxj7heZSm5ZssnNAquhgy) |
 | SEN211 | Introduction to Software Engineering | [Open notes](https://claude.ai/artifact/ErbEheRCeKZcCJSPdaSKdp) | [Take quiz](https://claude.ai/artifact/HFvkYQSPkgMCAkUovBcLkT) |

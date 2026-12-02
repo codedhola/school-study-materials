@@ -1,0 +1,342 @@
+<!-- ================= MODULE FIVE ================= -->
+<div class="module-banner" id="m5"><div class="kicker">Module Five · p. 186</div><h2>Intermediate JavaScript and Development Tools</h2></div>
+
+<section class="unit" id="m5u1" data-toc="M5 U1 · Classes and Modules" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 1</div><h2>Classes and Modules</h2>
+<div class="meta"><span class="pg">pp. 187–203</span><label class="studied"><input type="checkbox" data-unit="m5u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>A <strong>class</strong> is a blueprint: describe a dish or a cart once, with its data and its rules, then make as many <strong>instances</strong> as you like with <code>new</code>. <strong>Modules</strong> split a program into files that share only what they <code>export</code>. Together they keep Canaan Kitchen organised as it grows <span class="pg">pp. 188–197</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Why reusable code</strong> <span class="pg">p. 188</span>:
+  <ul>
+    <li>It connects behaviour to its data.</li>
+    <li>It protects data: a plain cart array lets any line run <code>cart.length = 0</code>.</li>
+  </ul></li>
+<li><strong>Factory function</strong> <span class="pg">p. 188</span>: a function that returns an object. Its drawbacks: each object gets its own copy of every function, there's no easy way to check whether a value is a dish, and there's no built-in way to share behaviour.</li>
+<li><strong>Constructor function</strong> <span class="pg">p. 189</span>:
+  <ul>
+    <li>The pre-2015 style, called with <code>new</code>.</li>
+    <li>new creates an empty object, sets <code>this</code> to it, links it to <code>Dish.prototype</code> and returns it. Methods on the prototype are shared.</li>
+    <li>Forgetting new is a silent disaster.</li>
+  </ul></li>
+<li><strong>ES2015 class</strong> <span class="pg">pp. 189–190</span>: not a new object system. It still produces a constructor function and a prototype (<code>typeof Dish</code> is "function").</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Feature</th><th>Constructor function</th><th>ES class</th></tr>
+<tr><td>Where methods go</td><td>Separately, on Dish.prototype</td><td>Inside the class body</td></tr>
+<tr><td>Calling without new</td><td>Runs anyway, with confusing results</td><td>Throws a TypeError immediately</td></tr>
+<tr><td>Strict mode</td><td>Only if you ask for it</td><td>Always on</td></tr>
+<tr><td>Inheritance</td><td>Manual prototype wiring</td><td>extends and super</td></tr>
+<tr><td>Private data</td><td>Only by convention or closures</td><td>#private fields</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 190</span></p>
+<ul>
+<li><strong>Class members</strong> <span class="pg">pp. 190–191</span>:
+  <ul>
+    <li>The <strong>constructor</strong> runs once per instance and should leave the object valid, so it is the place to check arguments.</li>
+    <li><strong>Fields</strong> are declared in the body and created before the constructor runs. A field with no value is undefined.</li>
+    <li><strong>Methods</strong> are written without the function keyword and shared through the prototype.</li>
+    <li>A <strong>getter</strong> (<code>get priceText()</code>) is read like a property, without brackets. Use one for computed values.</li>
+    <li>A <strong>static method</strong> (<code>static fromData()</code>) belongs to the class and is called as <code>Dish.fromData(...)</code>.</li>
+    <li>A <strong>private field</strong> (<code>#price</code>) is usable only inside the class. Touching it from outside is a syntax error.</li>
+  </ul></li>
+<li><strong>Getter without setter</strong> <span class="pg">p. 191</span>: the value is read-only. <code>dish.price = 0</code> is ignored, or throws a TypeError in strict mode (which includes modules).</li>
+<li><strong>Use private fields sparingly</strong> <span class="pg">p. 191</span>: subclasses can't see them, and JSON.stringify skips them.</li>
+<li><strong>this</strong> <span class="pg">pp. 191–192</span>:
+  <ul>
+    <li>Inside a method, this is "the object before the dot" at call time.</li>
+    <li><strong>Detaching</strong> a method loses it: <code>const f = menu.showAll; f()</code> or <code>addEventListener("click", cart.clear)</code>.</li>
+    <li>Fix: wrap it, <code>() =&gt; cart.clear()</code>. Arrow functions have no own this.</li>
+  </ul></li>
+<li><strong>Inheritance</strong> <span class="pg">p. 193</span>:
+  <ul>
+    <li><code>class Drink extends Dish</code>.</li>
+    <li>In the constructor, <code>super(...)</code> must run <strong>before</strong> using this, or you get a ReferenceError.</li>
+    <li><code>super.priceText</code> reaches the parent's version. Replacing a parent method is <strong>overriding</strong>.</li>
+    <li>A subclass can't read the parent's #private fields.</li>
+  </ul></li>
+<li><strong>When not to use classes</strong> <span class="pg">p. 193</span>:
+  <ul>
+    <li>Avoid deep inheritance chains.</li>
+    <li>Use the <strong>"is a"</strong> test: a drink <em>is a</em> dish, so extends fits; a cart <em>has</em> dishes, so it holds them.</li>
+    <li>Use plain objects for plain data and plain functions for one-off helpers.</li>
+  </ul></li>
+<li><strong>Cart class</strong> <span class="pg">pp. 194–195</span>:
+  <ul>
+    <li>A private <code>#lines</code> of <code>{ dish, qty }</code>, changed only by <code>addItem</code>, <code>removeItem</code> and <code>clear</code>. Adding an existing dish raises its qty.</li>
+    <li>Getters <code>total</code> and <code>count</code> use reduce. <code>lines</code> returns <strong>copies</strong>, so outside code can't change the real list.</li>
+    <li>Example: 3 Jollof + 1 Chapman gives count 4 and total 8500. Removing Chapman leaves 7500.</li>
+  </ul></li>
+<li><strong>ES modules</strong> <span class="pg">p. 196</span>: each file has its own private scope. Nothing is visible unless <code>export</code>ed, and other files must <code>import</code> it by name.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th></th><th>Named export</th><th>Default export</th></tr>
+<tr><td>How many per module</td><td>Any number</td><td>At most one</td></tr>
+<tr><td>Export syntax</td><td><code>export function formatNaira</code></td><td><code>export default class Cart</code></td></tr>
+<tr><td>Import syntax</td><td><code>import { Dish } from "./dish.js"</code></td><td><code>import Cart from "./cart.js"</code></td></tr>
+<tr><td>Name when importing</td><td>Must match (rename with <code>as</code>)</td><td>Chosen by the importer</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 197</span> · Both together: <code>import OrderList, { STATUSES } from "./orders.js";</code> <span class="pg">p. 200</span></p>
+<ul>
+<li><strong>Loading a module</strong> <span class="pg">pp. 197–198</span>: <code>&lt;script type="module" src="main.js"&gt;</code>. Load only the entry file, and the browser fetches its imports itself.</li>
+<li><strong>How modules behave</strong> <span class="pg">p. 198</span>:
+  <ul>
+    <li><strong>Private by default:</strong> typing a module's variable in the console gives a ReferenceError.</li>
+    <li><strong>Deferred automatically:</strong> no DOMContentLoaded needed.</li>
+    <li><strong>Always strict.</strong></li>
+    <li><strong>Run once</strong>, even if imported twice.</li>
+    <li><strong>Exact paths</strong> with ./ and the .js extension.</li>
+  </ul></li>
+<li><strong>Serve over HTTP</strong> <span class="pg">pp. 198–199</span>:
+  <ul>
+    <li>Opening a module page from <code>file:///</code> fails with a <strong>CORS</strong> error, because the page has no proper origin.</li>
+    <li>Use the VS Code <strong>Live Server</strong> extension (http://127.0.0.1:5500) or <code>npx serve</code> (http://localhost:3000).</li>
+  </ul></li>
+<li><strong>Project layout</strong> <span class="pg">p. 199</span>: one file per responsibility: index.html, styles.css, dish.js, cart.js, main.js. A class that never touches the DOM can be tested without a browser.</li>
+<li><strong>Common mistake</strong> <span class="pg">p. 200</span>: braces on a default import, or no braces on a named one, gives "does not provide an export named…".</li>
+</ul>
+<p class="note-extra">Textbook gap: p. 199 says you will learn what <code>npx</code> does "in Module Five, Unit 3", but in this PDF Unit 3 is Git. The "Packages and the npm Ecosystem" unit listed on p. 10 is missing.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Origin</dt><dd>"the combination of scheme, host and port that the browser uses to decide which resources a page may load" <span class="pg">p. 198</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Class vs instance; class vs constructor function; getters, static and private fields; this and detached methods; extends and super; "is a" vs "has a"; the Cart class design; named vs default exports; module behaviour; serving over HTTP <span class="pg">pp. 201–202</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Classes bundle data with rules, and inheritance suits genuine "is a" relationships. The Cart guards its lines with private fields and computes its total with getters. ES modules share only what they export and must be served over HTTP <span class="pg">pp. 200–201</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 188–203 · Listings 5.1–5.13.</div>
+</section>
+
+<section class="unit" id="m5u2" data-toc="M5 U2 · JSON and HTTP Requests" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 2</div><h2>External Data, JSON and HTTP Requests</h2>
+<div class="meta"><span class="pg">pp. 204–220</span><label class="studied"><input type="checkbox" data-unit="m5u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Real pages fetch their data instead of hard-coding it. Data travels as <strong>JSON</strong> text. Because fetching takes time, JavaScript works <strong>asynchronously</strong> (Promises, async/await) so the page never freezes. <code>fetch</code> makes the HTTP request, and the browser's <strong>same-origin policy</strong> and <strong>CORS</strong> decide which responses a page may read <span class="pg">pp. 205–216</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Why external data</strong> <span class="pg">p. 205</span>: separating data from code lets either change on its own, and one data source can feed several front ends. Data comes from files (menu.json) or <strong>APIs</strong>.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Rule</th><th>JSON</th><th>JavaScript object literal</th></tr>
+<tr><td>Property names</td><td>Must be in double quotes: "price"</td><td>Quotes optional</td></tr>
+<tr><td>Strings</td><td>Double quotes only</td><td>Single, double or backticks</td></tr>
+<tr><td>Trailing commas</td><td>Not allowed</td><td>Allowed</td></tr>
+<tr><td>Comments</td><td>Not allowed</td><td>Allowed</td></tr>
+<tr><td>Value types</td><td>string, number, boolean, null, object, array</td><td>Anything, including functions, undefined, dates</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 206</span> · Dates travel as ISO 8601 strings ("2026-10-21T12:30:00Z") and are rebuilt with <code>new Date(...)</code>.</p>
+<ul>
+<li><strong>JSON.parse and JSON.stringify</strong> <span class="pg">pp. 206–207</span>:
+  <ul>
+    <li><code>JSON.parse(text)</code> turns text into a value. It throws a <strong>SyntaxError</strong> on invalid JSON (e.g., single quotes).</li>
+    <li><code>JSON.stringify(value)</code> turns a value into text. <code>JSON.stringify(x, null, 2)</code> indents it.</li>
+    <li>stringify drops functions, undefined, #private fields and getters. "JSON carries data, never behaviour", which is why <code>Dish.fromData</code> exists.</li>
+    <li>A JS object in memory is <strong>not</strong> JSON; JSON is always a string.</li>
+  </ul></li>
+<li><strong>The event loop</strong> <span class="pg">pp. 207–208</span>:
+  <ul>
+    <li>JS runs on <strong>one thread</strong>, like a single cook. Slow jobs (timers, network) go to the browser.</li>
+    <li>When a job finishes, its <strong>callback</strong> joins a queue, and the event loop runs it once the current code has finished.</li>
+    <li>So <code>setTimeout(..., 0)</code> still prints last. A, then setTimeout B, then C prints <strong>A, C, B</strong>.</li>
+  </ul></li>
+<li><strong>Callbacks</strong> <span class="pg">p. 208</span>: dependent steps nest inside each other, which is called <strong>callback hell</strong>.</li>
+<li><strong>Promises</strong> <span class="pg">p. 208</span>:
+  <ul>
+    <li>A Promise is like an order ticket for a result that isn't ready yet.</li>
+    <li>Its states: <strong>pending, fulfilled, rejected</strong>.</li>
+    <li><code>.then()</code> handles success and <code>.catch()</code> failure, and chains stay flat.</li>
+  </ul></li>
+<li><strong>async/await</strong> <span class="pg">pp. 208–209</span>:
+  <ul>
+    <li><code>await</code> pauses only the async function, not the page, until the Promise settles.</li>
+    <li>A rejection is <strong>thrown</strong>, so handle it with try/catch/finally.</li>
+    <li>An async function always returns a Promise.</li>
+    <li>Top-level await is allowed in ES modules.</li>
+  </ul></li>
+<li><strong>fetch</strong> <span class="pg">pp. 209–210</span>:
+  <ul>
+    <li><code>fetch(url)</code> makes a GET request and returns a Promise of a Response.</li>
+    <li>It reads in two awaits: first the headers, then <code>await response.json()</code> for the body.</li>
+  </ul></li>
+<li><strong>Always check response.ok</strong> <span class="pg">p. 210</span>:
+  <ul>
+    <li>fetch rejects <strong>only</strong> on network failure or a blocked request. A 404 or 500 still fulfils.</li>
+    <li><code>response.ok</code> is true only for status <strong>200–299</strong>.</li>
+    <li>A body can be read <strong>only once</strong>.</li>
+  </ul></li>
+<li><strong>AJAX</strong> <span class="pg">pp. 210–211</span>: the <em>technique</em> of updating part of a page with background requests ("Asynchronous JavaScript and XML"). <strong>XMLHttpRequest</strong> is the older, event-based tool with no Promises. Use fetch in new code.</li>
+<li><strong>Loading states</strong> <span class="pg">pp. 211–212</span>:
+  <ul>
+    <li>The menu request moves through <strong>loading → success | error</strong>, and the page renders each state. A retry button calls loadMenu again.</li>
+    <li>Network errors, 404s and invalid JSON all land in one catch block.</li>
+    <li>Insert outside data with textContent to prevent XSS.</li>
+  </ul></li>
+<li><strong>Public API</strong> <span class="pg">pp. 213–214</span>:
+  <ul>
+    <li><strong>JSONPlaceholder</strong> is a free fake REST API (/users, /posts, /todos). It needs no key and doesn't really store data.</li>
+    <li>Open the URL in the browser first to see the JSON's shape.</li>
+    <li>Build query strings with <code>URLSearchParams</code>.</li>
+  </ul></li>
+<li><strong>POST</strong> <span class="pg">pp. 214–215</span>:
+  <ul>
+    <li>Pass the options object: <code>method: "POST"</code>, <code>headers: { "Content-Type": "application/json" }</code>, <code>body: JSON.stringify(order)</code>. The body must be text.</li>
+    <li>JSONPlaceholder replies <strong>201 Created</strong> with id 101.</li>
+    <li><strong>Never trust the client:</strong> send dish IDs and quantities, never prices, so the server looks up the real prices.</li>
+  </ul></li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Compared with http://localhost:3000/index.html</th><th>Same origin?</th><th>Reason</th></tr>
+<tr><td>http://localhost:3000/menu.json</td><td>Yes</td><td>Only the path differs</td></tr>
+<tr><td>https://localhost:3000/menu.json</td><td>No</td><td>Different scheme</td></tr>
+<tr><td>http://localhost:5500/menu.json</td><td>No</td><td>Different port</td></tr>
+<tr><td>http://127.0.0.1:3000/menu.json</td><td>No</td><td>Different host name</td></tr>
+</table></div>
+<p class="small">Origin = scheme + host + port <span class="pg">pp. 215–216</span></p>
+<ul>
+<li><strong>Same-origin policy</strong> <span class="pg">p. 216</span>:
+  <ul>
+    <li>By default, scripts may read responses only from their own origin. This stops a malicious tab reading your bank's pages.</li>
+    <li>The browser may send the request but refuses to hand the response to the script.</li>
+  </ul></li>
+<li><strong>CORS</strong> <span class="pg">p. 216</span>:
+  <ul>
+    <li>The server grants permission with <code>Access-Control-Allow-Origin</code> (<code>*</code> means any origin).</li>
+    <li>For a JSON POST the browser first sends a <strong>preflight OPTIONS</strong> request.</li>
+    <li>CORS is fixed <strong>on the server</strong>, never in front-end JS. <code>mode: "no-cors"</code> gives an unreadable opaque response.</li>
+    <li>A failed check shows as "Failed to fetch". Look in the console and the Network tab <span class="pg">p. 217</span>.</li>
+  </ul></li>
+</ul>
+<pre><code>async function getMenu() {
+  const response = await fetch("./menu.json");
+  if (!response.ok) {
+    throw new Error(`Request failed: HTTP ${response.status}`);
+  }
+  const dishes = await response.json();
+  return dishes;
+}</code></pre>
+<p class="small"><span class="pg">p. 210</span></p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Promise</dt><dd>"A Promise is an object that stands for a result that is not ready yet" <span class="pg">p. 208</span></dd></div>
+<div><dt>Same-origin policy</dt><dd>"by default, JavaScript on a page may read responses only from its own origin." <span class="pg">p. 216</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>JSON rules and spotting errors; parse vs stringify; the event-loop output order; callbacks vs Promises vs async/await; why response.ok is checked; loading states; POST options; origin, same-origin policy and CORS <span class="pg">pp. 218–219</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>JSON is the strict text format for web data. The event loop lets one thread wait without freezing, and Promises with async/await express that waiting. fetch must check response.ok. Origins are scheme + host + port, and CORS is granted by the server <span class="pg">p. 218</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 205–220 · Listings 5.14–5.26.</div>
+</section>
+
+<section class="unit" id="m5u3" data-toc="M5 U3 · Git and GitHub" data-mod="Module Five">
+<header><div class="kicker">Module 5 · Unit 3</div><h2>Version Control with Git and GitHub</h2>
+<div class="meta"><span class="pg">pp. 220–235</span><label class="studied"><input type="checkbox" data-unit="m5u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p><strong>Git</strong> records every change to your project, so you can go back in time, try ideas on <strong>branches</strong>, and combine teammates' work safely. <strong>GitHub</strong> is the website that hosts Git projects online and adds teamwork tools such as <strong>pull requests</strong> <span class="pg">pp. 222–230</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Why version control</strong> <span class="pg">p. 222</span>: history, safety, collaboration and a portfolio. Git is <strong>distributed</strong>: everyone has the full history, so most operations are instant and work offline.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th></th><th>Git</th><th>GitHub</th></tr>
+<tr><td>What it is</td><td>A version control program</td><td>A hosting service for Git repositories</td></tr>
+<tr><td>Where it runs</td><td>On your computer</td><td>On the web (github.com)</td></tr>
+<tr><td>Needs internet?</td><td>No, except to sync with a remote</td><td>Yes</td></tr>
+<tr><td>Main jobs</td><td>Commits, branches, merges, history</td><td>Sharing, pull requests, reviews, issues</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 222</span> · Alternatives to GitHub: GitLab, Bitbucket.</p>
+<ul>
+<li><strong>Setup</strong> <span class="pg">pp. 222–223</span>:
+  <ul>
+    <li><code>git config --global user.name "…"</code></li>
+    <li><code>git config --global user.email "…"</code> (the same email as GitHub)</li>
+    <li><code>git config --global init.defaultBranch main</code></li>
+    <li><code>git config --list</code> shows your settings.</li>
+  </ul></li>
+<li><strong>Repository</strong> <span class="pg">p. 223</span>: the history lives in a hidden <code>.git</code> folder. Deleting it deletes the history.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Area</th><th>What it holds</th><th>How files get there</th></tr>
+<tr><td>Working tree</td><td>The files you see and edit</td><td>You edit them in VS Code</td></tr>
+<tr><td>Staging area</td><td>The changes chosen for the next commit</td><td><code>git add</code></td></tr>
+<tr><td>Repository</td><td>Permanent snapshots called commits</td><td><code>git commit</code></td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 223</span> · A <strong>commit</strong> is a snapshot with a message, author, date and a unique <strong>hash</strong> (e.g., 3f9c2a1).</p>
+<div class="tbl wide"><table>
+<tr><th>Command</th><th>Effect</th></tr>
+<tr><td><code>git init</code></td><td>Create the repository (.git folder)</td></tr>
+<tr><td><code>git status</code></td><td>Show untracked, modified and staged files (the command you'll use most)</td></tr>
+<tr><td><code>git add .</code></td><td>Stage every change</td></tr>
+<tr><td><code>git commit -m "msg"</code></td><td>Record a snapshot</td></tr>
+<tr><td><code>git log --oneline</code></td><td>List commits, newest first</td></tr>
+<tr><td><code>git diff</code> / <code>git diff --staged</code></td><td>Show unstaged / staged changes</td></tr>
+<tr><td><code>git restore file</code></td><td>Discard unstaged changes (can't be undone)</td></tr>
+<tr><td><code>git restore --staged file</code></td><td>Unstage but keep the edits</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 224–225</span></p>
+<ul>
+<li><strong>.gitignore</strong> <span class="pg">p. 224</span>:
+  <ul>
+    <li>List <code>node_modules</code> (rebuilt by npm install), <code>dist</code> (rebuilt by npm run build) and <code>.env</code> (secrets).</li>
+    <li>It affects only untracked files. If already committed, remove them with <code>git rm -r --cached node_modules</code>.</li>
+    <li>A secret that was ever committed is <strong>compromised</strong>: change it, because deleting it later doesn't remove it from history.</li>
+  </ul></li>
+<li><strong>Commit messages</strong> <span class="pg">p. 225</span>: about 50 characters or fewer, in the <strong>imperative mood</strong> ("Add cart total…", not "Added"), with one logical change per commit. Poor examples: "changes", "fixed bug".</li>
+<li><strong>Branches</strong> <span class="pg">p. 226</span>:
+  <ul>
+    <li>A movable label pointing to a commit. Keep <code>main</code> working and build features on feature branches.</li>
+    <li><code>HEAD</code> records the current branch.</li>
+    <li><code>git switch -c feature/cart</code> (or <code>git checkout -b</code>) creates and switches. <code>git branch</code> lists branches, starring the current one.</li>
+  </ul></li>
+<li><strong>Merging</strong> <span class="pg">p. 227</span>:
+  <ul>
+    <li><code>git switch main</code> → <code>git merge feature/cart</code> → <code>git branch -d feature/cart</code>.</li>
+    <li>A <strong>fast-forward</strong> happens when main hasn't moved: the label just moves forward, with no new commit.</li>
+    <li>If the histories diverged, Git makes a <strong>merge commit</strong> with two parents. <code>--no-ff</code> forces a merge commit.</li>
+  </ul></li>
+<li><strong>Merge conflicts</strong> <span class="pg">pp. 227–228</span>:
+  <ul>
+    <li>A conflict happens when both branches change the <strong>same lines</strong>.</li>
+    <li>Between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code> is your branch's version; between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> is the incoming one.</li>
+    <li><strong>To resolve:</strong> run git status → edit the file to the final text → delete all three marker lines → <code>git add</code> → <code>git commit</code> → test.</li>
+    <li><code>git merge --abort</code> cancels the merge.</li>
+  </ul></li>
+<li><strong>Remote</strong> <span class="pg">pp. 228–229</span>: a hosted copy of the repository (off-site backup, team meeting point, deployment source). Create an <em>empty</em> GitHub repository, with no README.</li>
+<li><strong>Authentication</strong> <span class="pg">p. 229</span>:
+  <ul>
+    <li>GitHub doesn't accept account passwords for Git.</li>
+    <li>Use a <strong>personal access token</strong> over HTTPS, or <strong>SSH keys</strong> (<code>ssh-keygen -t ed25519</code>; add the .pub key to GitHub).</li>
+    <li>Tokens and keys can be scoped, given expiry dates and revoked <span class="pg">p. 232</span>.</li>
+  </ul></li>
+<li><strong>Remote commands</strong> <span class="pg">pp. 229–230</span>:
+  <ul>
+    <li><code>git remote add origin &lt;url&gt;</code> → <code>git branch -M main</code> → <code>git push -u origin main</code>.</li>
+    <li><code>-u</code> sets the upstream, so later a plain push or pull is enough.</li>
+    <li><code>git pull</code> fetches and merges; <code>git clone &lt;url&gt;</code> copies a repository with its history (then run npm install); <code>git remote -v</code> lists remotes.</li>
+  </ul></li>
+<li><strong>Pull-request workflow</strong> <span class="pg">p. 230</span>:
+  <ol>
+    <li>Pull main.</li>
+    <li>Create a feature branch.</li>
+    <li>Make small commits.</li>
+    <li>Push the branch.</li>
+    <li>Open a PR with a description and a reviewer.</li>
+    <li>Fix any review comments with more commits.</li>
+    <li>Merge on GitHub.</li>
+    <li>Pull and delete the branch locally.</li>
+  </ol>
+  Nobody pushes directly to main.</li>
+<li><strong>README.md</strong> <span class="pg">pp. 230–231</span>: shown on the repository's front page and written in Markdown (# heading, - bullet, back-ticks for code). It says what the project is, how to run it and who made it.</li>
+<li><strong>VS Code</strong> <span class="pg">p. 231</span>:
+  <ul>
+    <li>The Source Control view (Ctrl+Shift+G) marks files M (modified), U (untracked) and D (deleted).</li>
+    <li>Use + to stage and Commit to commit. Sync Changes pulls, then pushes.</li>
+    <li>Learn the commands first.</li>
+  </ul></li>
+</ul>
+<p class="note-extra">Textbook gap: this unit begins "In Module Five, Unit 3 Canaan Kitchen became a proper Vite project", but that unit (Packages and the npm Ecosystem, listed on p. 10) isn't in this PDF, and this Git unit is itself numbered Unit 3. Vite and npm commands are mentioned without being taught.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Version control system</dt><dd>"A version control system records every change to a project's files: who made it, when, and why." <span class="pg">p. 222</span></dd></div>
+<div><dt>Branch</dt><dd>"A branch is an independent line of development: a movable label pointing to a commit, which moves forward as you commit on it." <span class="pg">p. 226</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Git vs GitHub; the three areas and their commands; the config, init, add, commit and log sequence; .gitignore entries; branch and merge commands; fast-forward vs merge commit; resolving conflicts; push -u; token vs SSH; the PR workflow <span class="pg">p. 233</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Git records history through the working tree, staging area and commits. Branches isolate features and merge by fast-forward or merge commit, and conflicts are resolved by editing out the markers. GitHub hosts remotes with token or SSH authentication, and teams use pull requests <span class="pg">pp. 232–233</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 221–235 · Listings 5.42–5.52.</div>
+</section>

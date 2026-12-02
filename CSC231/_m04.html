@@ -1,0 +1,195 @@
+<!-- ================= MODULE FOUR ================= -->
+<div class="module-banner" id="m4"><div class="kicker">Module Four · p. 110</div><h2>JavaScript</h2></div>
+
+<section class="unit" id="m4u1" data-toc="M4 U1 · Introduction to JavaScript" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 1</div><h2>Introduction to JavaScript</h2>
+<div class="meta"><span class="pg">pp. 111–131</span><label class="studied"><input type="checkbox" data-unit="m4u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>If HTML is the building's blocks and CSS the paint, <strong>JavaScript</strong> is the electricity and plumbing that make the house work. It responds to clicks, handles input, talks to servers and does calculations. This unit covers where to put JS, its data types, variables, and how to get input and show output <span class="pg">pp. 112–122</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Origins</strong> <span class="pg">p. 113</span>:
+  <ul>
+    <li>Created at <strong>Netscape</strong> by <strong>Brendan Eich</strong>. It was named <strong>Mocha</strong>, then <strong>LiveScript</strong>, then <strong>JavaScript</strong> in late 1995 (a joint venture with Sun Microsystems).</li>
+    <li>It was standardised by <strong>ECMA</strong> as <strong>ECMA-262</strong>, which ISO approved as ISO-16262.</li>
+  </ul></li>
+<li><strong>Three parts</strong> <span class="pg">p. 113</span>:
+  <ul>
+    <li>The <strong>core</strong>: operators, expressions, statements, subprograms.</li>
+    <li><strong>Client-side:</strong> objects that control the browser and user interaction.</li>
+    <li><strong>Server-side:</strong> objects for the web server, e.g., talking to a database.</li>
+  </ul>
+  Every collection of JS code is called a <strong>script</strong>.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Embedding</th><th>How</th><th>Notes</th></tr>
+<tr><td>Explicit</td><td><code>&lt;script&gt;…&lt;/script&gt;</code> in the head or body of the HTML</td><td>Mixing notations makes the document hard to read, and causes problems when different people maintain the HTML and the JS</td></tr>
+<tr><td>Implicit</td><td>A separate <strong>.js</strong> file linked with <code>&lt;script src="index.js"&gt;&lt;/script&gt;</code></td><td>Solves those problems and hides the script from the browser user</td></tr>
+<tr><td>Inline</td><td>JS inside an element's attribute, e.g., <code>onclick="greet()"</code></td><td>Only for very short, simple scripts</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 113–116</span></p>
+<pre><code>function greet() {
+  alert("Hello World!");
+}</code></pre>
+<p class="small">Called by a button with <code>onclick="greet()"</code>. <code>alert</code> shows a dialogue box <span class="pg">pp. 116–117</span>.</p>
+<ul>
+<li><strong>Five primitive data types</strong> <span class="pg">p. 117</span>:
+  <ul>
+    <li><strong>Number:</strong> whole numbers and decimals.</li>
+    <li><strong>String:</strong> characters in single or double quotes.</li>
+    <li><strong>Boolean:</strong> true or false.</li>
+    <li><strong>Undefined:</strong> declared but not assigned.</li>
+    <li><strong>Null.</strong></li>
+  </ul></li>
+<li><strong>Variables</strong> <span class="pg">p. 118</span>:
+  <ul>
+    <li>Variables are containers for data, declared with <strong>const</strong>, <strong>let</strong> or <strong>var</strong>.</li>
+    <li>A <strong>const</strong> can't be reassigned.</li>
+    <li>End each statement with a semicolon.</li>
+  </ul></li>
+<li><strong>Naming rules</strong> <span class="pg">pp. 118–119</span>:
+  <ul>
+    <li>Use descriptive names.</li>
+    <li>Start with a letter, an underscore or a dollar sign, never a number.</li>
+    <li>Names are <strong>case-sensitive</strong>.</li>
+    <li>Use <strong>camelCase</strong> (schoolFeesReceipt).</li>
+    <li>Don't use reserved words (let, const, function, return…).</li>
+    <li>Avoid special characters (!, @, /, &amp;).</li>
+  </ul></li>
+<li><strong>Comments</strong> <span class="pg">p. 119</span>: <code>//</code> for a single line, <code>/* */</code> for several lines.</li>
+<li><strong>Declare vs initialise</strong> <span class="pg">p. 120</span>: declaring names a variable; initialising assigns it a value with <code>=</code>.</li>
+<li><strong>String concatenation</strong> <span class="pg">pp. 124–125</span>: joins strings with <strong>+</strong>, adding <code>' '</code> for spaces, e.g., <code>'Your name is ' + firstName + ' ' + lastName</code>.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Method</th><th>Kind</th><th>What it does</th></tr>
+<tr><td><code>alert()</code></td><td>Output</td><td>A dialogue box with an OK button; the script waits until the user clicks it</td></tr>
+<tr><td><code>document.write()</code></td><td>Output</td><td>Writes into the web document</td></tr>
+<tr><td><code>confirm()</code></td><td>Input</td><td>OK and Cancel buttons; returns <strong>true</strong> for OK and <strong>false</strong> for Cancel</td></tr>
+<tr><td><code>console.log()</code></td><td>Output</td><td>Writes to the browser console (right-click → Inspect); useful for finding errors; shows nothing on the page</td></tr>
+<tr><td><code>prompt()</code></td><td>Input</td><td>A text box; returns the typed string. Two parameters: the message and a default string</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 122</span></p>
+<p class="note-extra">Textbook errors: p. 117 says null is "for variables that have neither been declared nor assigned a value". <span class="extra">In JavaScript, null is a value you assign on purpose to mean "no value", and using an undeclared variable is an error.</span> On p. 120, <code>const price;</code> is shown as a valid declaration, <span class="extra">but a const must be initialised when declared, so this is a SyntaxError.</span> Smaller slips: the dollar sign is printed as "(#)" on p. 118; <code>var x = false</code> is described as holding "true"; the ECMA-262 "version 5" remark on p. 113 is out of date. <span class="extra">Modern JavaScript also has Symbol and BigInt primitives.</span></p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Variables</dt><dd>"In Javascript, variables act as containers for storing data that you can access and modify throughout your program" <span class="pg">p. 118</span></dd></div>
+<div><dt>String concatenation</dt><dd>"String concatenation is a means of joining strings in order to form sentences to be output or stored." <span class="pg">p. 124</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>JS vs HTML and CSS; explicit vs implicit vs inline embedding; the script tag; client-side vs server-side; the five primitive types; const, let and var; naming rules; the five I/O methods; writing alert and prompt programs <span class="pg">pp. 130–131</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>This unit covered JavaScript's role and origin, how to embed it in web pages, and the basics: variables, data types and input/output <span class="pg">p. 130</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 112–131 · Figures pp. 112–129.</div>
+</section>
+
+<section class="unit" id="m4u2" data-toc="M4 U2 · Control Structures and Functions" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 2</div><h2>Control Structures and Functions</h2>
+<div class="meta"><span class="pg">pp. 132–141</span><label class="studied"><input type="checkbox" data-unit="m4u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Programs make decisions (<strong>if…else</strong>) and repeat work (<strong>loops</strong>). <strong>Functions</strong> package code so you can reuse it: you define it once and call it with different values <span class="pg">pp. 133–139</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Flow</strong> <span class="pg">p. 133</span>: JS runs top to bottom. Flow is controlled by operators, selection statements (if…else) and loops (while, for).</li>
+<li><strong>if / else if / else</strong> <span class="pg">pp. 133–134</span>: the interpreter checks each condition in turn, runs the first one that is true, and ignores the rest.</li>
+<li><strong>for loop</strong> <span class="pg">pp. 134–135</span>:
+  <ul>
+    <li>Best when you know in advance how many times to repeat.</li>
+    <li>Form: <code>for (expression1; expression2; expression3)</code>.</li>
+    <li><strong>Expression 1</strong> is the <strong>initialisation</strong> (runs once).</li>
+    <li><strong>Expression 2</strong> is the <strong>condition</strong>.</li>
+    <li><strong>Expression 3</strong> is the <strong>increment</strong> (runs after every pass).</li>
+  </ul></li>
+<li><strong>Zero-indexed</strong> <span class="pg">p. 135</span>: JS counts from 0, so loops usually start at <code>i = 0</code>. i is short for index or iterator.</li>
+<li><strong>while loop</strong> <span class="pg">pp. 136–137</span>: repeats while a condition stays true. Use it when you don't know the number of iterations in advance. Initialise before the loop and increment inside it.</li>
+</ul>
+<pre><code>for (i = 0; i &lt;= 5; i++) {
+  console.log('The first five numbers from index point are: ' + i)
+}
+
+let i = 0;               // Initialization
+while (i &lt;= 5) {         // Condition
+  console.log("The first five numbers from index point are: " + i);
+  i++;                   // Increment
+}</code></pre>
+<p class="small">Both print 0 to 5 <span class="pg">pp. 136–137</span></p>
+<ul>
+<li><strong>Functions</strong> <span class="pg">p. 137</span>:
+  <ul>
+    <li>Defined with <code>function name(parameters) { … }</code> and invoked with <code>name(arguments)</code>.</li>
+    <li>Names may contain letters, digits, underscores and dollar signs.</li>
+  </ul></li>
+<li><strong>Parameters vs arguments</strong> <span class="pg">p. 137</span>: <strong>parameters</strong> are listed in the definition's parentheses; <strong>arguments</strong> are the values passed when the function is called.</li>
+<li><strong>return</strong> <span class="pg">pp. 138–139</span>: sends a value back to the code that called the function.</li>
+</ul>
+<pre><code>function subNumbers (num1, num2) {
+  const subtractedNumbers = num2 - num1;
+  return subtractedNumbers;
+}
+const finalAnswer = subNumbers(12, 50);   // 50 - 12 = 38</code></pre>
+<p class="small"><span class="pg">p. 139</span></p>
+<p class="note-extra">Textbook slips: p. 138 says to subtract "num2 from num1", but the code computes <code>num2 - num1</code> (num1 from num2), so subNumbers(12, 50) gives 38. On p. 135, after the first pass i becomes 1, not 2. The operators table on p. 133 is only an image.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Function</dt><dd>"Essentially, a function is a block of reusable code." <span class="pg">p. 137</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>The three for-loop expressions; for vs while (rewriting one as the other); why loops start at 0; parameters vs arguments; built-in vs user-defined functions; writing calculateSquare and even-number loops <span class="pg">pp. 140–141</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Conditional and looping statements manage the flow of execution, and functions organise code into reusable, efficient modules <span class="pg">p. 140</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 133–141.</div>
+</section>
+
+<section class="unit" id="m4u3" data-toc="M4 U3 · Arrays and Data Handling" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 3</div><h2>Arrays and Data Handling</h2>
+<div class="meta"><span class="pg">pp. 142–152</span><label class="studied"><input type="checkbox" data-unit="m4u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>An <strong>array</strong> stores many values under one name, e.g., all 100 student names, and you reach each one by its position, starting at 0. Built-in methods join, add, remove, sort and reverse items. The unit ends by using the <strong>DOM</strong> and events to make the registration form respond when it is submitted <span class="pg">pp. 143–150</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Creating an array</strong> <span class="pg">p. 143</span>: <code>const arrayName = [item1, item2, …];</code>, with square brackets. <code>names[0]</code> is the first element (zero index).</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Method or property</th><th>Effect</th></tr>
+<tr><td><code>.join(delimiter)</code></td><td>Converts the elements to strings and joins them into one string. With no argument, commas separate them; <code>' '</code> uses spaces</td></tr>
+<tr><td><code>.length</code></td><td>The size of the array</td></tr>
+<tr><td><code>.push(x)</code></td><td>Adds x to the <strong>end</strong></td></tr>
+<tr><td><code>.pop()</code></td><td>Removes the <strong>last</strong> element</td></tr>
+<tr><td><code>.unshift(x)</code> / <code>.shift()</code></td><td>Add to / remove from the <strong>beginning</strong></td></tr>
+<tr><td><code>.sort()</code> / <code>.reverse()</code></td><td>Sorts (e.g., alphabetically) / reverses the order</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 144–147</span></p>
+<ul>
+<li><strong>DOM</strong> <span class="pg">pp. 148–149</span>:
+  <ul>
+    <li>Lets code create, navigate, change, add and delete elements without a full page reload.</li>
+    <li>It was designed so scripts would be portable across browsers.</li>
+  </ul></li>
+<li><strong>Events</strong> <span class="pg">p. 149</span>:
+  <ul>
+    <li>An <strong>event</strong> is a notification that something happened (a page finished loading, a button was clicked).</li>
+    <li>An <strong>event handler</strong> is the script that runs in response.</li>
+    <li><strong>Registration</strong> is connecting a handler to an event.</li>
+    <li>This style is called <strong>event-driven programming</strong>.</li>
+  </ul></li>
+<li><strong>addEventListener(event, handler)</strong> <span class="pg">p. 149</span>:
+  <ul>
+    <li>The first argument is the event name as a string, e.g., <code>"DOMContentLoaded"</code> (the whole page has loaded) or <code>"submit"</code>.</li>
+    <li>The second is a function (anonymous or named), <strong>not</strong> quoted.</li>
+  </ul></li>
+<li><strong>getElementById</strong> <span class="pg">p. 150</span>: targets one element by its id, e.g., <code>document.getElementById("fullname").value</code> reads what the user typed.</li>
+</ul>
+<pre><code>document.addEventListener("DOMContentLoaded", function() {
+  const form = document.getElementById("regForm");
+  form.addEventListener("submit", function (event) {
+    const getFullName = document.getElementById("fullname").value;
+    alert('Thank you, ' + getFullName + '. Registration successful!');
+  });
+});</code></pre>
+<p class="small"><span class="pg">pp. 149–150</span> · <span class="extra">The alert wording is my example.</span></p>
+<p class="note-extra">Textbook errors: p. 145 calls <code>.length</code> a "method" and writes ".length()", but it is a property, used without brackets (as the textbook's own format line shows). p. 143 says const ensures "the values of the array cannot be changed". <span class="extra">const only stops the variable being reassigned; the textbook itself then uses push to change the array.</span> p. 146 says push "creates a copy of the array". <span class="extra">push changes the original array and returns the new length.</span> The "In-Text Answers" on p. 147 are another exercise, not answers.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>DOM</dt><dd>"The DOM is an Application Programming Interface (API) that defines an interface between HTML documents and application programs." <span class="pg">p. 148</span></dd></div>
+<div><dt>Event</dt><dd>"An event is a notification that something specific has occurred" <span class="pg">p. 149</span></dd></div>
+<div><dt>Event handler</dt><dd>"An event handler is a script that is executed in response to the appearance of an event." <span class="pg">p. 149</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Declaring and indexing arrays; join, length, push, pop, shift and unshift; event, handler and registration; addEventListener parameters; getElementById; the two forms of comment; while vs for <span class="pg">p. 151</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>This unit covered declaring and accessing arrays and using built-in methods to manipulate data. Arrays are a key tool for structured data in JavaScript <span class="pg">p. 151</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 143–152.</div>
+</section>

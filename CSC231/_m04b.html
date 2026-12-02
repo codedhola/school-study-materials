@@ -1,0 +1,252 @@
+
+<section class="unit" id="m4u4" data-toc="M4 U4 · Objects, DOM and Events" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 4</div><h2>Objects, the DOM and Events</h2>
+<div class="meta"><span class="pg">pp. 153–169</span><label class="studied"><input type="checkbox" data-unit="m4u4"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Real apps keep <strong>records</strong> (a dish has a name, category and price), so JavaScript uses <strong>objects</strong> and <strong>arrays of objects</strong>. The browser turns your HTML into a live <strong>tree</strong> (the DOM): change the tree and the page changes. <strong>Events</strong> tell your code when the user does something. Together these build the first Canaan Kitchen menu page <span class="pg">pp. 153–166</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Objects</strong> <span class="pg">pp. 154–155</span>:
+  <ul>
+    <li>An object literal is <code>{ key: value, … }</code>.</li>
+    <li>Read properties with <strong>dot</strong> notation (<code>dish.name</code>) or <strong>bracket</strong> notation (<code>dish["price"]</code>).</li>
+    <li>Brackets are needed when the key is in a variable or isn't a valid identifier (it contains a space or hyphen).</li>
+    <li>A missing property gives <strong>undefined</strong>, not an error.</li>
+  </ul></li>
+<li><strong>const and objects</strong> <span class="pg">p. 154</span>:
+  <ul>
+    <li>const stops the variable being pointed at a different value; it doesn't freeze the object.</li>
+    <li>You may change, add (<code>dish.spicy = true</code>) and <code>delete</code> properties.</li>
+    <li><code>dish = {}</code> throws a <strong>TypeError</strong>.</li>
+  </ul></li>
+<li><strong>Methods and this</strong> <span class="pg">p. 155</span>:
+  <ul>
+    <li>A function stored as a property is a <strong>method</strong>, and inside it <code>this</code> is the object it was called on.</li>
+    <li><strong>Arrow functions have no own this</strong>, so don't use them as methods; keep them for callbacks.</li>
+  </ul></li>
+<li><strong>Nesting</strong> <span class="pg">p. 155</span>: <code>order.items[0].qty</code> reads left to right. An <strong>array of objects</strong> is the standard shape for real data from databases, JSON and APIs.</li>
+<li><strong>for…of</strong> <span class="pg">p. 156</span>: visits each element, and reads more easily than a counting loop when you don't need the index.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Method</th><th>Question it answers</th><th>Returns</th></tr>
+<tr><td><code>map</code></td><td>What does each item become?</td><td>New array, same length</td></tr>
+<tr><td><code>filter</code></td><td>Which items pass a test?</td><td>New array, same or shorter</td></tr>
+<tr><td><code>find</code></td><td>Which is the first item that passes?</td><td>One item or undefined</td></tr>
+<tr><td><code>reduce</code></td><td>What single value do all items combine into?</td><td>Any single value</td></tr>
+<tr><td><code>forEach</code></td><td>Do something with each item</td><td>undefined</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 157</span> · None of these change the original array <span class="pg">p. 156</span>.</p>
+<pre><code>const names = dishes.map(d =&gt; d.name);
+const drinks = dishes.filter(d =&gt; d.category === "Drinks");
+const moiMoi = dishes.find(d =&gt; d.id === 6);
+const totalOfAll = dishes.reduce((sum, d) =&gt; sum + d.price, 0);   // 13300</code></pre>
+<ul>
+<li><strong>reduce</strong> <span class="pg">p. 157</span>:
+  <ul>
+    <li>It carries an <strong>accumulator</strong> (sum), and the second argument (0) is the starting value.</li>
+    <li><strong>Always supply the starting value</strong>; without it, the first element (a whole dish object) becomes the accumulator.</li>
+  </ul></li>
+<li><strong>Destructuring and spread</strong> <span class="pg">p. 157</span>:
+  <ul>
+    <li><code>const { name, price } = dishes[0];</code> unpacks properties into variables.</li>
+    <li><code>{ ...dishes[0], price: 2250 }</code> makes an updated <strong>copy</strong> and leaves the original unchanged. Spread works on arrays too.</li>
+  </ul></li>
+<li><strong>The DOM as a tree</strong> <span class="pg">p. 158</span>:
+  <ul>
+    <li>The browser parses HTML into a tree of objects: element nodes and text nodes, all hanging from <code>document</code>.</li>
+    <li>The screen is drawn from the tree, not the file.</li>
+    <li>Nodes are related as parent, child and sibling.</li>
+  </ul></li>
+<li><strong>Selecting elements</strong> <span class="pg">pp. 158–159</span>:
+  <ul>
+    <li><code>querySelector(css)</code> returns the first match, or <strong>null</strong>.</li>
+    <li><code>querySelectorAll(css)</code> returns a <strong>NodeList</strong>. It has length and forEach but not map or filter; convert it with <code>Array.from()</code> or <code>[...list]</code>. If nothing matches, the NodeList is empty (length 0).</li>
+  </ul></li>
+<li><strong>"Cannot read properties of null"</strong> <span class="pg">p. 159</span>:
+  <ul>
+    <li>Usually the script ran before the element existed.</li>
+    <li><strong>Fixes:</strong> put scripts just before &lt;/body&gt;, add <code>defer</code>, or use DOMContentLoaded.</li>
+    <li>Otherwise it may be a selector typo (a missing # or .).</li>
+  </ul></li>
+<li><strong>Changing the page</strong> <span class="pg">pp. 159–160</span>:
+  <ul>
+    <li><code>createElement</code>; a new node exists only in memory until it is attached.</li>
+    <li><code>append</code> (end), <code>prepend</code> (start), <code>before</code> and <code>after</code> insert nodes.</li>
+    <li><code>remove</code> detaches a node; <code>replaceChildren()</code> empties an element.</li>
+  </ul></li>
+<li><strong>Classes and attributes</strong> <span class="pg">p. 160</span>:
+  <ul>
+    <li><code>classList.add / remove / toggle / contains</code>.</li>
+    <li><code>setAttribute</code> and <code>getAttribute</code>.</li>
+    <li><code>style.borderColor</code>: hyphenated CSS names become camelCase.</li>
+    <li>Better habit: define the look in a CSS class and let JavaScript only toggle the class.</li>
+  </ul></li>
+<li><strong>textContent, not innerHTML</strong> <span class="pg">p. 160</span>:
+  <ul>
+    <li>innerHTML parses its string as HTML, so user-typed markup becomes live elements. This is a <strong>cross-site scripting (XSS)</strong> attack.</li>
+    <li>textContent never parses HTML.</li>
+    <li>The rule: build structure with createElement and put data in with textContent.</li>
+  </ul></li>
+<li><strong>data-* attributes</strong> <span class="pg">p. 162</span>:
+  <ul>
+    <li>Custom attributes are read through <code>dataset</code>. <code>data-dish-id</code> becomes <code>dataset.dishId</code>.</li>
+    <li>dataset values are <strong>always strings</strong>, so use <code>Number()</code> before comparing with a numeric id (<code>"3" === 3</code> is false).</li>
+  </ul></li>
+<li><strong>Rendering from data</strong> <span class="pg">pp. 161–162</span>:
+  <ul>
+    <li><code>createCard(dish)</code> returns one card element.</li>
+    <li><code>renderMenu(list)</code> clears the menu and appends a card for each dish.</li>
+    <li>The idea: "the screen is a function of the data".</li>
+  </ul></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Event</th><th>Fires when</th></tr>
+<tr><td>click</td><td>An element is clicked or activated by keyboard</td></tr>
+<tr><td>input</td><td>A text field's value changes, on every keystroke (live search)</td></tr>
+<tr><td>change</td><td>A select, checkbox or radio changes, or a text field loses focus after editing</td></tr>
+<tr><td>submit</td><td>A form is submitted</td></tr>
+<tr><td>keydown</td><td>A key is pressed</td></tr>
+<tr><td>DOMContentLoaded</td><td>The HTML has been parsed into the DOM</td></tr>
+</table></div>
+<p class="small"><span class="pg">p. 163</span></p>
+<ul>
+<li><strong>The event object</strong> <span class="pg">pp. 163–164</span>:
+  <ul>
+    <li>Properties: <code>type</code>, <code>target</code> (where the event started), <code>key</code>.</li>
+    <li><code>preventDefault()</code> cancels the browser's default reaction. For a form, call it first, or the page reloads and your message vanishes.</li>
+  </ul></li>
+<li><strong>Bubbling</strong> <span class="pg">p. 164</span>: an event goes to the target, then up through each ancestor to document, and <code>event.target</code> stays the clicked element.</li>
+<li><strong>Event delegation</strong> <span class="pg">p. 164</span>:
+  <ul>
+    <li>Put one listener on the parent and find the child with <code>event.target.closest(".add-btn")</code>.</li>
+    <li>It needs only one listener, and it keeps working for elements created later, such as after re-rendering.</li>
+    <li><code>closest</code> is safer than checking target directly, in case a click lands on an icon inside the button.</li>
+  </ul></li>
+<li><strong>Toggle with force and stopPropagation</strong> <span class="pg">p. 165</span>: <code>classList.toggle(name, force)</code> adds the class when force is true and removes it when false. <code>stopPropagation()</code> exists, but use it sparingly.</li>
+<li><strong>Division of work</strong> <span class="pg">pp. 165–166</span>:
+  <ul>
+    <li>HTML is the skeleton, CSS reacts to classes, and JS holds the data and decides the classes and content.</li>
+    <li>The remaining weakness is scattered information, which Unit 5 fixes with a single application state.</li>
+  </ul></li>
+</ul>
+<p class="note-extra">Textbook slip: p. 160 says XSS is something "you met in Module One", but Module One doesn't mention it.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Object</dt><dd>"JavaScript's answer is the object: a collection of named values called properties." <span class="pg">p. 154</span></dd></div>
+<div><dt>Event delegation</dt><dd>"instead of attaching a listener to each of many child elements, you attach one listener to their common parent and use event.target to work out which child was involved." <span class="pg">p. 164</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Dot vs bracket notation; const with objects; arrow functions and this; map, filter, find and reduce on the dishes array; querySelector vs querySelectorAll; textContent vs innerHTML (XSS); preventDefault; bubbling and delegation; dataset strings <span class="pg">pp. 167–169</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Objects group properties, and arrays of objects hold records processed with for…of, map, filter, find and reduce. The DOM is a live tree you query and reshape, using textContent for data. Events bubble, which makes delegation possible, and data-* values are always strings <span class="pg">p. 167</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 154–169 · Listings 4.1–4.19.</div>
+</section>
+
+<section class="unit" id="m4u5" data-toc="M4 U5 · Application State" data-mod="Module Four">
+<header><div class="kicker">Module 4 · Unit 5</div><h2>Interactive Pages and Application State</h2>
+<div class="meta"><span class="pg">pp. 169–185</span><label class="studied"><input type="checkbox" data-unit="m4u5"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Keep everything the screen depends on in <strong>one state object</strong>, change it only through <strong>setState</strong>, and redraw the page from it with <strong>render</strong>. Then the screen can't contradict itself. Save the cart in <strong>localStorage</strong> so it survives a reload, and model an order's journey (pending → preparing → ready → collected) as a <strong>finite state machine</strong> that refuses illegal moves <span class="pg">pp. 170–178</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Single source of truth</strong> <span class="pg">pp. 170–171</span>:
+  <ul>
+    <li>The state object (<code>category</code>, <code>search</code>, <code>cart</code>, <code>order</code>) is the only place facts live. The DOM is "only a picture of the state".</li>
+    <li>The menu (dishes) is ordinary data, not state, because it doesn't change while the page is open.</li>
+  </ul></li>
+<li><strong>Derived values</strong> <span class="pg">p. 171</span>:
+  <ul>
+    <li>The cart total, item count and visible dishes are <strong>derived</strong>: calculated when needed, never stored.</li>
+    <li>Rule: "store the minimum, compute the rest".</li>
+  </ul></li>
+<li><strong>Render-from-state, "UI = f(state)"</strong> <span class="pg">p. 171</span>:
+  <ol>
+    <li>An event happens.</li>
+    <li>The handler updates the state, and nothing else.</li>
+    <li>One render function redraws the page from the whole state.</li>
+  </ol>
+  There is only one path from data to screen.</li>
+<li><strong>setState</strong> <span class="pg">p. 172</span>: <code>state = { ...state, ...changes }; render();</code>. It is also the one place to add saving or logging later.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th></th><th>Ad-hoc DOM edits</th><th>Render from state</th></tr>
+<tr><td>Where data lives</td><td>Scattered across the DOM and variables</td><td>One state object</td></tr>
+<tr><td>Handlers do</td><td>Change data and patch the DOM</td><td>Change state only</td></tr>
+<tr><td>Risk of inconsistency</td><td>High, and grows with every feature</td><td>Low; one path to the screen</td></tr>
+<tr><td>Cost</td><td>Touches only what changed</td><td>Redraws more than strictly needed</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 172–173</span> · Render never rebuilds the search box, or the user would lose their cursor while typing. React later finds the smallest set of DOM changes for you <span class="pg">p. 173</span>.</p>
+<ul>
+<li><strong>Cart state</strong> <span class="pg">p. 173</span>:
+  <ul>
+    <li>Each entry is <code>{ dishId, qty }</code>, which avoids duplicating menu data. Adding an existing dish raises its qty.</li>
+    <li>Updates <strong>don't mutate</strong>: they use map, filter and spread rather than push. This makes changes easy to detect, enables undo, and is required by React.</li>
+    <li><code>{ dishId, qty: 1 }</code> is shorthand for <code>dishId: dishId</code>.</li>
+  </ul></li>
+<li><strong>Total</strong> <span class="pg">p. 174</span>:
+  <ul>
+    <li><code>cart.reduce(...)</code> over price × qty, displayed with <code>toLocaleString("en-NG")</code>.</li>
+    <li>Example: 2 Jollof + 1 Zobo + 3 Moi Moi = 5000 + 500 + 2400 = <strong>₦7,900</strong>.</li>
+  </ul></li>
+<li><strong>localStorage</strong> <span class="pg">p. 175</span>:
+  <ul>
+    <li>A key-value store per <strong>origin</strong> that survives reloads and browser restarts.</li>
+    <li>It stores <strong>strings only</strong>: save with <code>JSON.stringify</code> and load with <code>JSON.parse</code>.</li>
+    <li>Wrap the load in <code>try…catch</code>, because parse throws on bad text and private modes may block storage.</li>
+    <li>Calling saveCart() inside setState saves after every change.</li>
+  </ul></li>
+<li><strong>localStorage limits</strong> <span class="pg">pp. 175–176</span>:
+  <ul>
+    <li>Strings only, and small (about <strong>5 MB</strong> per origin).</li>
+    <li>One browser on one device.</li>
+    <li><strong>Not secure:</strong> any script can read it, so never store passwords or tokens.</li>
+    <li>The user can clear it at any time.</li>
+    <li>It is synchronous.</li>
+  </ul></li>
+<li><strong>Finite state machine</strong> <span class="pg">p. 176</span>: a finite set of states, exactly one current state, and explicit allowed transitions. Anything not listed is illegal.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Current state</th><th>Allowed next states</th></tr>
+<tr><td>pending</td><td>preparing, cancelled</td></tr>
+<tr><td>preparing</td><td>ready, cancelled</td></tr>
+<tr><td>ready</td><td>collected</td></tr>
+<tr><td>collected</td><td>(none, final)</td></tr>
+<tr><td>cancelled</td><td>(none, final)</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 176–177</span> · <code>canTransition("ready", "cancelled")</code> is <strong>false</strong> <span class="pg">p. 182</span>.</p>
+<pre><code>function transition(order, to) {
+  if (!canTransition(order.status, to)) {
+    throw new Error(`Cannot move order ${order.id} from ${order.status} to ${to}`);
+  }
+  return { ...order, status: to };
+}</code></pre>
+<ul>
+<li><strong>Why a machine</strong> <span class="pg">pp. 177–178</span>:
+  <ul>
+    <li>The rules live in one place, and an illegal move "fails loudly".</li>
+    <li>Changing a rule means editing only the <code>transitions</code> object.</li>
+    <li>The UI shows buttons only for <code>transitions[order.status]</code>, so it can never offer an illegal move.</li>
+  </ul></li>
+<li><strong>Form UI states</strong> <span class="pg">p. 179</span>:
+  <ul>
+    <li>The four states: <strong>idle, submitting, success, error</strong>.</li>
+    <li>The button is disabled while submitting, so a double-click can't place two orders.</li>
+    <li>One status string beats two Booleans (isLoading, isError), which allow the impossible "loading and failed" combination.</li>
+    <li>formStatus is <strong>not</strong> saved, so a reload never leaves the button stuck disabled <span class="pg">p. 180</span>.</li>
+  </ul></li>
+<li><strong>CSS transitions</strong> <span class="pg">p. 180</span>: JS only toggles a class (e.g., <code>.toast.show</code>), and the CSS <code>transition</code> property animates the change.</li>
+<li><strong>Timers</strong> <span class="pg">pp. 181–182</span>:
+  <ul>
+    <li><code>setTimeout</code> runs once after a delay; <code>clearTimeout</code> cancels it.</li>
+    <li><code>setInterval</code> repeats until <code>clearInterval</code>.</li>
+    <li>Timers aren't precise (the delay is a minimum) and slow down in background tabs.</li>
+    <li>Always clear intervals, and respect <code>prefers-reduced-motion</code>.</li>
+  </ul></li>
+</ul>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>State</dt><dd>"the data that describes what the user interface should show at a given moment." <span class="pg">p. 171</span></dd></div>
+<div><dt>localStorage</dt><dd>"a small key-value store that belongs to your site's origin and survives reloads and browser restarts." <span class="pg">p. 175</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>State, single source of truth and derived values; the render-from-state loop and setState; non-mutating cart updates; localStorage with JSON and its limits; FSM states, final states and transitions; the four form UI states; setTimeout vs setInterval <span class="pg">pp. 183–184</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>State is one object and the single source of truth, and derived values are computed. Handlers change state only through setState, and render turns state into DOM. The cart persists in localStorage, the order and form are finite state machines, and CSS transitions and timers give feedback <span class="pg">p. 182</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 170–185 · Listings 4.20–4.34.</div>
+</section>

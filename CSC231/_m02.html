@@ -1,0 +1,184 @@
+<!-- ================= MODULE TWO ================= -->
+<div class="module-banner" id="m2"><div class="kicker">Module Two · p. 35</div><h2>Introduction to HTML</h2></div>
+
+<section class="unit" id="m2u1" data-toc="M2 U1 · Fundamentals of HTML" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 1</div><h2>Fundamentals of HTML</h2>
+<div class="meta"><span class="pg">pp. 36–40</span><label class="studied"><input type="checkbox" data-unit="m2u1"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p><strong>HTML</strong> gives a web page its structure: headings, paragraphs, images, links. It is a <em>markup</em> language, not a programming language, because it can't calculate or make decisions. CSS adds the style and JavaScript adds the behaviour <span class="pg">p. 37</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>The name</strong> <span class="pg">p. 37</span>:
+  <ul>
+    <li><strong>HyperText:</strong> text documents transmitted between machines.</li>
+    <li><strong>Markup:</strong> defines the structure and look of the text.</li>
+    <li><strong>Language:</strong> it has language-like properties.</li>
+  </ul></li>
+<li><strong>Not a programming language</strong> <span class="pg">pp. 37–38</span>: HTML "cannot be used to perform calculations or logical computations". JavaScript is an example of a programming language.</li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Version</th><th>Year</th><th>What it added</th></tr>
+<tr><td>HTML (1.0)</td><td>1991</td><td>Created by <strong>Tim Berners-Lee at CERN</strong>; text and links only, with no real standard</td></tr>
+<tr><td>HTML 2.0</td><td>1995</td><td>The first official standard, by the <strong>IETF</strong>; added <strong>forms</strong></td></tr>
+<tr><td>HTML 3.2</td><td>1997</td><td>Published by the <strong>W3C</strong>; tables, applets, JavaScript, text aligned with images</td></tr>
+<tr><td>HTML 4.01</td><td>1999</td><td>Support for <strong>CSS</strong>, separating design from structure</td></tr>
+<tr><td>XHTML</td><td>Early 2000s</td><td>A stricter XML-based version; little adopted because it was too rigid</td></tr>
+<tr><td>HTML5</td><td>2014</td><td>The current standard: native audio and video (no plugins), offline storage, geolocation and graphics APIs</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 37–38</span></p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>HTML</dt><dd>"It is the standard language used to create and structure content on the World Wide Web." <span class="pg">p. 37</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Define HTML; HTML vs CSS vs JavaScript; why HTML isn't a programming language; the version timeline; why XHTML was less adopted; what HTML5 improved <span class="pg">p. 39</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>HTML structures web pages and has evolved from the text-only HTML 1.0 to the feature-rich HTML5. CSS handles presentation and JavaScript handles interactivity; together they are the backbone of web development <span class="pg">p. 39</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 37–40.</div>
+</section>
+
+<section class="unit" id="m2u2" data-toc="M2 U2 · HTML Document Structure" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 2</div><h2>HTML Document Structure</h2>
+<div class="meta"><span class="pg">pp. 41–46</span><label class="studied"><input type="checkbox" data-unit="m2u2"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>Every page follows the same skeleton. A <strong>DOCTYPE</strong> line comes first, then <strong>&lt;html&gt;</strong> wraps everything. The <strong>&lt;head&gt;</strong> holds information about the page (title, character set), and the <strong>&lt;body&gt;</strong> holds what you actually see <span class="pg">pp. 43–44</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>Tags and elements</strong> <span class="pg">p. 42</span>:
+  <ul>
+    <li>Tags are written in angle brackets, and a closing tag has a forward slash: <code>&lt;p&gt;…&lt;/p&gt;</code>.</li>
+    <li>The tag together with its content is called an <strong>element</strong>.</li>
+  </ul></li>
+<li><strong>Rules</strong> <span class="pg">p. 42</span>:
+  <ul>
+    <li>HTML isn't case-sensitive, but write tags in lowercase.</li>
+    <li>Close every opening tag.</li>
+    <li>Opening and closing tags must match.</li>
+  </ul></li>
+<li><strong>Attributes</strong> <span class="pg">pp. 42–43</span>: extra information about an element, written <code>&lt;tagname attribute="value"&gt;</code>. Names are lowercase and values go in quotes. Example: <code>class="first-paragraph"</code>.</li>
+<li><strong>Required parts</strong> <span class="pg">p. 43</span>:
+  <ul>
+    <li><code>&lt;!DOCTYPE html&gt;</code> comes first and tells the browser it is reading HTML.</li>
+    <li>Every document needs four tags: <strong>html, head, title, body</strong>.</li>
+    <li><code>&lt;html lang="en"&gt;</code> declares English.</li>
+  </ul></li>
+<li><strong>Head vs body</strong> <span class="pg">pp. 43, 45</span>:
+  <ul>
+    <li>The <strong>head</strong> gives information about the document, not its content. It contains <code>&lt;title&gt;</code> (shown in the browser tab) and <code>&lt;meta&gt;</code> (extra information given only through attributes, e.g., <code>charset="utf-8"</code>).</li>
+    <li>The <strong>body</strong> holds all the visible content.</li>
+  </ul></li>
+<li><strong>Self-closing tags</strong> <span class="pg">p. 44</span>: tags such as meta have no separate closing tag; the slash shows this (<code>&lt;meta charset="utf-8" /&gt;</code>).</li>
+<li><strong>Text editors</strong> <span class="pg">p. 44</span>: Notepad++, Sublime Text, VS Code, PHPStorm, Brackets. The course uses <strong>VS Code</strong>. Indent your code for readability.</li>
+</ul>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;title&gt;This is my document&lt;/title&gt;
+    &lt;meta charset="utf-8" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    (All other tags and content are written here)
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="small">Skeleton <span class="pg">p. 44</span></p>
+<p class="note-extra">Textbook slip: p. 43 says attribute values "must be delimited by double quotes", but its own examples use single curly quotes (‘en’, ‘utf-8’). Code copied with curly quotes won't work, so type straight quotes " or '.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Attributes</dt><dd>"In HTML, attributes are special properties used to provide additional information (or specify alternative meanings of a tag) about elements." <span class="pg">p. 42</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Tag vs element vs attribute; the purpose of DOCTYPE; head vs body; self-closing tags; writing the skeleton from memory <span class="pg">pp. 45–46</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>A valid page starts with &lt;!DOCTYPE html&gt;. &lt;html&gt; is the root element, &lt;head&gt; holds metadata (title, encoding, viewport), and &lt;body&gt; holds the visible content <span class="pg">p. 45</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 42–46.</div>
+</section>
+
+<section class="unit" id="m2u3" data-toc="M2 U3 · Development Environment" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 3</div><h2>Setting Up the Development Environment</h2>
+<div class="meta"><span class="pg">pp. 47–56</span><label class="studied"><input type="checkbox" data-unit="m2u3"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>You write web code in a <strong>code editor</strong>. This course uses <strong>Visual Studio Code</strong>: you install it, make a project folder, and create your first file, <code>index.html</code> <span class="pg">pp. 48–53</span>.</p>
+<h3>Key points</h3>
+<ul>
+<li><strong>VS Code</strong> <span class="pg">p. 48</span>: a free, lightweight, easy-to-configure editor that supports almost all programming languages.</li>
+<li><strong>Features</strong> <span class="pg">p. 54</span>: syntax highlighting, debugging, version control integration, an extension marketplace. It runs on Windows, macOS and Linux.</li>
+<li><strong>Installing</strong> <span class="pg">pp. 48–51</span>:
+  <ol>
+    <li>Download from code.visualstudio.com.</li>
+    <li>Run the .exe and accept the agreement.</li>
+    <li>Click Next.</li>
+    <li>Tick "Create a desktop icon".</li>
+    <li>Install, then Finish.</li>
+  </ol></li>
+<li><strong>First project</strong> <span class="pg">pp. 51–53</span>:
+  <ol>
+    <li>Open Folder and create a new folder (on the Desktop for beginners).</li>
+    <li>Click Select Folder.</li>
+    <li>Click New File and name it <code>index.html</code>.</li>
+  </ol>
+  The name shows it is the first HTML document, and <strong>.html</strong> is the extension HTML files are saved with.</li>
+</ul>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Why VS Code is widely used; why to keep a dedicated project folder; the significance of index.html; VS Code vs Notepad <span class="pg">pp. 54–55</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>VS Code is a lightweight but powerful editor with syntax highlighting, debugging, version control and extensions. It installs easily on all major operating systems <span class="pg">p. 54</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 48–56 · Installation screenshots pp. 48–53.</div>
+</section>
+
+<section class="unit" id="m2u4" data-toc="M2 U4 · Elements and Text Markup" data-mod="Module Two">
+<header><div class="kicker">Module 2 · Unit 4</div><h2>HTML Elements and Text Markup</h2>
+<div class="meta"><span class="pg">pp. 57–79</span><label class="studied"><input type="checkbox" data-unit="m2u4"> Studied</label></div></header>
+<h3>In simple English</h3>
+<p>This unit is the HTML toolkit: paragraphs, headings, line breaks, links, images, lists, tables, and <strong>forms</strong> that collect information from users. A summer-school registration form is built step by step <span class="pg">pp. 58–77</span>.</p>
+<h3>Key points</h3>
+<div class="tbl wide"><table>
+<tr><th>Element</th><th>What it does</th><th>Notes</th></tr>
+<tr><td><code>&lt;p&gt;</code></td><td>Paragraph</td><td>The browser adds space before and after, and ignores line breaks inside the text</td></tr>
+<tr><td><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code></td><td>Six levels of heading</td><td>h1 is the most important (the page title); size and boldness decrease to h6</td></tr>
+<tr><td><code>&lt;br /&gt;</code></td><td>Line break</td><td>No content and no closing tag; unlike &lt;p&gt;, it starts no new block</td></tr>
+<tr><td><code>&lt;a href="" target=""&gt;</code></td><td>Hyperlink</td><td><strong>href</strong> (hypertext reference) is where to go. <strong>target</strong>: <code>_blank</code> opens a new tab; <code>_self</code> (the default) opens in the same tab</td></tr>
+<tr><td><code>&lt;img src="" alt="" /&gt;</code></td><td>Image</td><td><strong>src</strong> (source) is the image URL; <strong>alt</strong> is text shown if the image fails; height and width scale it; self-closing</td></tr>
+<tr><td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> + <code>&lt;li&gt;</code></td><td>Unordered (bullets) / ordered (numbers from 1) lists</td><td>Both are block elements; each item is an <strong>li</strong></td></tr>
+<tr><td><code>&lt;hr /&gt;</code></td><td>Horizontal rule</td><td>Self-closing line separator</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 58–68</span> · The self-closing tags covered by p. 66 are meta, br and img <span class="pg">p. 66</span>.</p>
+<ul>
+<li><strong>Tables</strong> <span class="pg">pp. 67–69</span>:
+  <ul>
+    <li><code>&lt;table&gt;</code> wraps everything; <code>&lt;caption&gt;</code> is the title.</li>
+    <li><code>&lt;tr&gt;</code> is a table row, <code>&lt;th&gt;</code> a header cell, <code>&lt;td&gt;</code> a data cell.</li>
+    <li>A temporary border: <code>&lt;table border="2"&gt;</code> (CSS is the proper way).</li>
+  </ul></li>
+<li><strong>Forms</strong> <span class="pg">pp. 69–71</span>:
+  <ul>
+    <li>Form controls (also called widgets or components) are all inline elements. The values of all the controls make up the <strong>form data</strong>.</li>
+    <li>A <strong>Submit</strong> button encodes the data and sends it to the server.</li>
+  </ul></li>
+</ul>
+<div class="tbl wide"><table>
+<tr><th>Form part</th><th>Purpose</th></tr>
+<tr><td><code>&lt;form action="" method="post"&gt;</code></td><td><strong>action</strong>: the URL the data is submitted to. <strong>method</strong>: GET or POST. GET is not secure for passwords, so the course uses POST.</td></tr>
+<tr><td><code>&lt;input type="…"&gt;</code></td><td>type tells the user and the server what data to expect: text, number, email (auto-validated), file, radio, checkbox, submit, reset</td></tr>
+<tr><td><code>&lt;label for="id"&gt;</code></td><td>Labels a control and binds it to the input</td></tr>
+<tr><td>Checkbox</td><td>On or off. Needs a name and a value, and adds nothing to the form data unless checked</td></tr>
+<tr><td>Radio button</td><td>Like a checkbox, but only one in a group can be on</td></tr>
+<tr><td><code>&lt;textarea&gt;</code></td><td>Multi-line typed text (rows, cols), e.g., a personal statement</td></tr>
+<tr><td><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code></td><td>Drop-down menu for long lists; <code>value=""</code> on the first option makes it a placeholder</td></tr>
+<tr><td><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code></td><td>Group a form into labelled sections</td></tr>
+<tr><td>Submit / Reset</td><td>Submit sends the data and runs the action program; Reset clears every control</td></tr>
+</table></div>
+<p class="small"><span class="pg">pp. 70–77</span></p>
+<ul>
+<li><strong>Useful input attributes</strong> <span class="pg">pp. 70–74</span>:
+  <ul>
+    <li><code>id</code> and <code>name</code> target the data for CSS, JavaScript and the server.</li>
+    <li><code>placeholder</code> is hint text that disappears as you type.</li>
+    <li><code>required</code> forces a value before submitting.</li>
+    <li><code>min</code> and <code>max</code> set a range (age 10–30).</li>
+    <li>Also: size, maxlength, minlength.</li>
+  </ul></li>
+</ul>
+<p class="note-extra">Textbook slips: the fieldset template on p. 72 shows three &lt;legend&gt;s in one fieldset, but each fieldset normally has one legend, which is how the textbook's own form uses it. The ordered-list example on p. 66 labels its items "Unordered list item". The ITA on p. 66 says "lone break tag" for line break tag.</p>
+<h3>Important definitions</h3>
+<dl class="defs">
+<div><dt>Text markup</dt><dd>"In HTML, text markup refers to the use of tags to structure, format, and organize textual content on a webpage." <span class="pg">p. 58</span></dd></div>
+<div><dt>Self-closing tag</dt><dd>"A self-closing tag is one that does not have a separate closing tag." <span class="pg">p. 66</span></dd></div>
+</dl>
+<div class="box exam"><h3>Likely exam areas</h3><p class="extra" style="display:inline-block;margin-bottom:6px">My prediction</p><ul><li>Heading levels; br vs p; anchor href and target; img src and alt; ul vs ol; table tags; form controls and attributes; GET vs POST; radio vs checkbox; building a form (e.g., bank account opening) <span class="pg">p. 79</span>.</li></ul></div>
+<div class="box recap"><h3>Recap</h3><p>Links support hypertext, ul and ol create lists with li items, and table, tr, th and td build tables. Forms use controls, mostly created with input, to collect user input, and Submit sends it to the server <span class="pg">pp. 78–79</span>.</p></div>
+<div class="box src"><h3>Where this came from</h3>pp. 58–79 · Figures pp. 59–77.</div>
+</section>

@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSC231 Practice Quiz</title>
+<meta name="description" content="50-question CSC231 Internet Programming quiz with instant feedback and explanations from the course textbook.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f1efe8; --text:#1d1f23; --muted:#5d6470; --border:#e2dfd6;
+  --accent:#0f6b5c; --accent-soft:#e3f1ee; --accent-text:#0b5548;
+  --good:#16794a; --good-soft:#e2f4ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a5b00; --warn-soft:#fdf1dc;
+  --extra:#a3361f; --extra-soft:#fbe9e4;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+    --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+    --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+    --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d; --text:#e8e6e1; --muted:#a3a9b3; --border:#33383f;
+  --accent:#4fc2ad; --accent-soft:#183a35; --accent-text:#7fd9c8;
+  --good:#5fd39a; --good-soft:#173527; --bad:#f2867d; --bad-soft:#3c1f1d; --warn:#f0b35a; --warn-soft:#3a2d17;
+  --extra:#f29b85; --extra-soft:#3d2420; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font)}
+a{color:var(--accent-text)}
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.topbar .spacer{flex:1}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:0 0 6px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:11px 18px;border-radius:999px;font:600 15px var(--font);cursor:pointer;text-decoration:none;min-height:44px}
+.btn.small{padding:6px 12px;font-size:14px;min-height:34px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1f1c}}
+:root[data-theme="dark"] .btn.primary{color:#0d1f1c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
+.tag.type{background:var(--surface-2);color:var(--muted)}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.score .s{background:var(--surface-2);border-radius:10px;padding:7px 6px;text-align:center;min-width:0}
+.score .s b{display:block;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.score .s span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.score .s.right b{color:var(--good)} .score .s.wrong b{color:var(--bad)}
+.score .s.pct b.ok{color:var(--good)} .score .s.pct b.low{color:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border)}
+.dot.r{background:var(--good);border-color:var(--good)}
+.dot.w{background:var(--bad);border-color:var(--bad)}
+.dot.cur{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:-10px 0 16px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.hist{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.hist th,.hist td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+.hist th{color:var(--muted);font-weight:600;font-size:13px}
+.histwrap{overflow-x:auto;margin-top:6px}
+.qtext{font-size:18.5px;font-weight:600;line-height:1.45;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:12px;padding:12px 14px;font:16px/1.45 var(--font);cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--surface-2);font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;border:2px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);color:var(--text);font:16px/1.5 var(--font)}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.neutral{background:var(--surface-2)}
+.fb h3{margin:0 0 6px;font-size:17px}
+.fb.good h3{color:var(--good)} .fb.bad h3{color:var(--bad)}
+.fb h4{margin:14px 0 4px;font-size:15px}
+.fb ul{margin:4px 0;padding-left:20px}
+.fb li{margin:4px 0}
+.src{font-size:13.5px;color:var(--muted);margin-top:10px}
+.pg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text)}
+.extra{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--extra-soft);color:var(--extra)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result-big{font-size:46px;font-weight:800;line-height:1;margin:8px 0}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.units{display:grid;gap:8px;margin:12px 0}
+.urow{display:grid;grid-template-columns:1fr 54px;gap:4px 10px;align-items:center;font-size:14.5px}
+.urow .ub{grid-column:1/-1;height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.urow .ub span{display:block;height:100%}
+.revise{margin:8px 0;padding-left:20px}
+.revise li{margin:6px 0}
+.hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+kbd{font:12px var(--font);border:1px solid var(--border);border-radius:5px;padding:0 5px;background:var(--surface-2)}
+@media (max-width:520px){ .card{padding:18px 16px} .qtext{font-size:17.5px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="home" href="../index.html">← Home</a>
+  <span class="spacer"></span>
+  <a class="btn small" href="summary.html">Study notes</a>
+</div></div>
+<div class="wrap"><div class="card" id="app" aria-live="polite"></div></div>
+
+<script>
+/* ===== Question bank: every answer is checked against the CSC231 textbook ===== */
+const UNITS = {
+  m1u1:"M1 U1 · Internet Fundamentals",
+  m1u2:"M1 U2 · Protocols, Security, Toolbox",
+  m2u1:"M2 U1 · Fundamentals of HTML",
+  m2u2:"M2 U2 · Document Structure",
+  m2u3:"M2 U3 · Development Environment",
+  m2u4:"M2 U4 · Elements and Forms",
+  m3u1:"M3 U1 · Fundamentals of CSS",
+  m3u2:"M3 U2 · Selectors and Text",
+  m3u3:"M3 U3 · Layout and Box Model",
+  m4u1:"M4 U1 · Intro to JavaScript",
+  m4u2:"M4 U2 · Control and Functions",
+  m4u3:"M4 U3 · Arrays and the DOM",
+  m4u4:"M4 U4 · Objects, DOM, Events",
+  m4u5:"M4 U5 · Application State",
+  m5u1:"M5 U1 · Classes and Modules",
+  m5u2:"M5 U2 · JSON and fetch",
+  m5u3:"M5 U3 · Git and GitHub"
+};
+const Q = [/* M1 U1 */
+{id:1,unit:"m1u1",type:"mcq",
+ q:"Which statement correctly distinguishes the Internet from the World Wide Web?",
+ options:[
+  {t:"The Internet is the underlying network infrastructure using TCP/IP; the Web is a service running on top of it using HTTP/HTTPS",ok:true},
+  {t:"The Web is the physical network; the Internet is a service that runs on it",why:"This reverses them."},
+  {t:"They are two names for the same thing",why:"The textbook stresses their differences."},
+  {t:"The Internet uses HTTP only, while the Web uses TCP/IP only",why:"The Internet uses the TCP/IP suite. The Web uses HTTP/HTTPS on top of it."}],
+ explain:"“Unlike the World Wide Web, which is an application running on the internet, the Internet functions as the underlying infrastructure”. The Web “operates on top of the Internet using protocols such as HTTP and HTTPS”.",
+ src:"M1 U1, pp. 18–19"},
+{id:2,unit:"m1u1",type:"mcq",
+ q:"On which port does a web server commonly listen for HTTPS requests?",
+ options:[
+  {t:"443",ok:true},
+  {t:"80",why:"Port 80 is the default for plain HTTP."},
+  {t:"25",why:"Port 25 isn't mentioned for web servers. It is an email port."},
+  {t:"8080",why:"Not the textbook’s answer."}],
+ explain:"“a web server listens on a specific port (commonly port 80 for HTTP and port 443 for HTTPS)”.",
+ src:"M1 U1, p. 21"},
+{id:3,unit:"m1u1",type:"mcq",
+ q:"In the URL https://example.com/docs/index.html?id=25#section2, what is “#section2”?",
+ options:[
+  {t:"The fragment, which refers to a subsection within the resource",ok:true},
+  {t:"The query",why:"The query is ?id=25, the key-value parameters."},
+  {t:"The path",why:"The path is /docs/index.html."},
+  {t:"The scheme",why:"The scheme is https."}],
+ explain:"URL structure: scheme://hostname:port/path?query#fragment. “Fragment (optional) – refers to a subsection within the resource, often used for navigation (e.g., #section2).”",
+ src:"M1 U1, p. 22"},
+{id:4,unit:"m1u1",type:"fill",
+ q:"Fill in the gap: The browser uses a piece of software called a ________ engine to translate fetched HTML data into text and images.",
+ answers:["rendering"],
+ rejects:["render"],
+ explain:"“When the web browser fetches data from an internet connected server, it uses a piece of software called a rendering engine to translate that data into text and images.”",
+ src:"M1 U1, p. 20"},
+/* M1 U2 */
+{id:5,unit:"m1u2",type:"mcq",
+ q:"Which HTTP method asks the server to create a new resource?",
+ options:[
+  {t:"POST",ok:true},
+  {t:"GET",why:"GET asks the server to retrieve a resource."},
+  {t:"PUT",why:"PUT asks the server to edit or update an existing resource."},
+  {t:"HEAD",why:"HEAD asks for the status (size, availability) of a resource."}],
+ explain:"Table 1.1: HEAD = status; GET = retrieve; POST = “Asks the server to create a new resource”; PUT = edit/update; DELETE = delete.",
+ src:"M1 U2, p. 29"},
+{id:6,unit:"m1u2",type:"mcq",
+ q:"Which list gives the four things needed to create a valid HTTP request?",
+ options:[
+  {t:"A URL, the HTTP method, a list of request headers and the request body",ok:true},
+  {t:"A browser, a server, a cookie and a password",why:"Not the textbook’s list."},
+  {t:"MIME-Version, Content-Type, Content ID and Content Description",why:"Those are MIME headers."},
+  {t:"A scheme, a port, a path and a fragment",why:"Those are URL parts."}],
+ explain:"“The things required to create a valid HTTP request are a URL, the HTTP method, a list of headers (request headers) and the request body.”",
+ src:"M1 U2, pp. 29–30"},
+{id:7,unit:"m1u2",type:"mcq",
+ q:"What is the difference between a virus and a worm, according to the textbook?",
+ options:[
+  {t:"Viruses attach to other programs; worms spread on their own without being attached to other files",ok:true},
+  {t:"Worms only arrive as email attachments; viruses never do",why:"Viruses OFTEN arrive in email attachments."},
+  {t:"Viruses cannot damage memory",why:"Viruses “can overwrite memory”."},
+  {t:"Worms are a type of antivirus software",why:"Worms are malicious programs."}],
+ explain:"Viruses arrive in email attachments or free downloads, “Then they attach to other programs.” “Worms damage memory, like viruses, but spread on their own, rather than being attached to other files.” The most famous is the Blaster worm (2003).",
+ src:"M1 U2, pp. 30–31"},
+{id:8,unit:"m1u2",type:"mcq",
+ q:"RSA, the most widely used public-key algorithm, was developed in which year?",
+ options:[
+  {t:"1977",ok:true},
+  {t:"1991",why:"1991 is when MIME was proposed (and HTML created)."},
+  {t:"2003",why:"2003 is the year of the Blaster worm."},
+  {t:"1989",why:"1989 is when the Web began."}],
+ explain:"“The most widely used public-key algorithm is named RSA, developed in 1977 by three MIT professors; Ron Rivest, Adi Shamir, and Leonard Adleman”.",
+ src:"M1 U2, p. 30"},
+/* M2 U1 */
+{id:9,unit:"m2u1",type:"mcq",
+ q:"Why is HTML NOT considered a programming language?",
+ options:[
+  {t:"It cannot be used to perform calculations or logical computations",ok:true},
+  {t:"It is too new",why:"HTML dates from 1991."},
+  {t:"It only runs on servers",why:"HTML is client-side."},
+  {t:"It has no tags",why:"HTML is made of tags."}],
+ explain:"“HTML is not considered a programming language because it cannot be used to perform calculations or perform logical computations. An example of a programming language is JavaScript.”",
+ src:"M2 U1, pp. 37–38"},
+{id:10,unit:"m2u1",type:"mcq",
+ q:"Which HTML version first introduced support for Cascading Style Sheets (CSS)?",
+ options:[
+  {t:"HTML 4.01 (1999)",ok:true},
+  {t:"HTML 2.0 (1995)",why:"HTML 2.0 introduced forms."},
+  {t:"HTML 3.2 (1997)",why:"HTML 3.2 added tables, applets and JavaScript scripting."},
+  {t:"HTML5 (2014)",why:"HTML5 added native audio and video, offline storage and more."}],
+ explain:"“The release of HTML 4.01 in 1999 marked a major advancement by introducing support for Cascading Style Sheets (CSS)”.",
+ src:"M2 U1, p. 38"},
+{id:11,unit:"m2u1",type:"fill",
+ q:"Fill in the gap: HTML was first created by Tim ________-Lee in 1991 at CERN.",
+ answers:["berners"],
+ explain:"“The HTML was first created by Tim Berners-Lee in 1991 while working at Conseil Européen pour la Recherche Nucléaire (CERN).”",
+ src:"M2 U1, p. 37"},
+/* M2 U2 */
+{id:12,unit:"m2u2",type:"mcq",
+ q:"What is the purpose of the <!DOCTYPE html> declaration?",
+ options:[
+  {t:"It tells the browser that it is interpreting an HTML document",ok:true},
+  {t:"It sets the page title shown in the browser tab",why:"That is the <title> element."},
+  {t:"It declares the document’s language as English",why:"That is <html lang=\"en\">."},
+  {t:"It links an external stylesheet",why:"That is the <link> element."}],
+ explain:"“The first line of every HTML document is a DOCTYPE declaration command which tells the browser that it is interpreting an HTML document.”",
+ src:"M2 U2, p. 43"},
+{id:13,unit:"m2u2",type:"mcq",
+ q:"Which section of an HTML document holds the title and meta elements but not the visible content?",
+ options:[
+  {t:"The head",ok:true},
+  {t:"The body",why:"The body holds the visible content."},
+  {t:"The footer",why:"Not one of the two parts in the textbook."},
+  {t:"The DOCTYPE",why:"DOCTYPE is a declaration, not a section."}],
+ explain:"“The head element provides information about the document but does not provide its content. The head element always contains two simple elements, a title element and a meta element.”",
+ src:"M2 U2, p. 43"},
+{id:14,unit:"m2u2",type:"mcq",
+ q:"In <p>This is an HTML paragraph</p>, what is the whole thing (tags plus content) called?",
+ options:[
+  {t:"An element",ok:true},
+  {t:"An attribute",why:"An attribute gives extra information inside a tag, e.g., class=\"...\"."},
+  {t:"A selector",why:"Selectors are a CSS concept."},
+  {t:"A DOCTYPE",why:"Not related."}],
+ explain:"“The ‘p’ tag along with the text together is referred to as an element – in this case, the paragraph element.”",
+ src:"M2 U2, p. 42"},
+/* M2 U3 */
+{id:15,unit:"m2u3",type:"mcq",
+ q:"Why is the first HTML file in the VS Code project named index.html?",
+ options:[
+  {t:"The name shows it is the first HTML document, and .html is the extension HTML documents are saved with",ok:true},
+  {t:"VS Code refuses to open any other file name",why:"Not stated."},
+  {t:"It is required by the DOCTYPE",why:"Not stated."},
+  {t:"It makes the file a JavaScript module",why:"Modules are .js files."}],
+ explain:"“We choose this name because it shows that this is the first html document to be written and the .html extension is how html documents are saved.”",
+ src:"M2 U3, p. 53"},
+/* M2 U4 */
+{id:16,unit:"m2u4",type:"mcq",
+ q:"Which value of the anchor tag’s target attribute opens the linked document in a new tab or window?",
+ options:[
+  {t:"_blank",ok:true},
+  {t:"_self",why:"_self is the default and opens in the SAME tab."},
+  {t:"href",why:"href is a separate attribute giving the destination."},
+  {t:"_new",why:"Not the textbook’s value."}],
+ explain:"“_blank – opens the new document in a new tab/window”; “_self – this is the default method that opens the new document in the same tab”.",
+ src:"M2 U4, p. 61"},
+{id:17,unit:"m2u4",type:"mcq",
+ q:"A form asks the user to choose ONE preferred schedule (morning or afternoon). Which control allows only one choice in a group?",
+ options:[
+  {t:"Radio buttons",ok:true},
+  {t:"Checkboxes",why:"With checkboxes, several can be on at once."},
+  {t:"Textarea",why:"A textarea collects multi-line typed text."},
+  {t:"Fieldset",why:"A fieldset groups controls. It isn't a choice control."}],
+ explain:"“The difference between a group of radio buttons and a group of checkboxes is that only one radio button can be on or pressed at any time.”",
+ src:"M2 U4, p. 71"},
+{id:18,unit:"m2u4",type:"mcq",
+ q:"Which table tag defines the header cells of an HTML table?",
+ options:[
+  {t:"<th>",ok:true},
+  {t:"<td>",why:"td is table data (ordinary cells)."},
+  {t:"<tr>",why:"tr is a table row."},
+  {t:"<caption>",why:"caption gives the table a title."}],
+ explain:"“<th> </th>: This stands for table header. It defines the headers that will be used in the table”.",
+ src:"M2 U4, p. 67"},
+{id:19,unit:"m2u4",type:"fill",
+ q:"Fill in the gap: The form ________ attribute specifies the URL that the user’s form data will be submitted to.",
+ answers:["action"],
+ explain:"“The form Element… uses the action attribute to specify which URL the user’s form will be submitted to.” The method attribute chooses GET or POST.",
+ src:"M2 U4, p. 70"},
+/* M3 U1 */
+{id:20,unit:"m3u1",type:"mcq",
+ q:"An external stylesheet sets paragraphs to green, an internal <style> sets them to blue, and one paragraph has style=\"color: red\". What colour is that paragraph?",
+ options:[
+  {t:"Red, because inline has the highest precedence",ok:true},
+  {t:"Blue, because internal beats everything",why:"Inline overrides internal."},
+  {t:"Green, because external is loaded first",why:"External has the LOWEST precedence."},
+  {t:"A mix of all three",why:"CSS picks one value by precedence."}],
+ explain:"“Inline style sheets have precedence over document style sheets and document level has precedence over external style sheets.” Inline > Internal > External.",
+ src:"M3 U1, p. 83"},
+{id:21,unit:"m3u1",type:"mcq",
+ q:"What are the two components of a CSS rule?",
+ options:[
+  {t:"A selector and property-value pairs",ok:true},
+  {t:"A tag and an attribute",why:"Those are HTML concepts."},
+  {t:"A head and a body",why:"Those are HTML document sections."},
+  {t:"A class and an id",why:"These are kinds of selector, not the two components of a rule."}],
+ explain:"“CSS consists of two components”: the selector, “which specifies the element or elements affected by the rule”, and the property-value pair, where “Each property is assigned a value.”",
+ src:"M3 U1, p. 85"},
+/* M3 U2 */
+{id:22,unit:"m3u2",type:"mcq",
+ q:"Which selector applies a style to ONE specific element only, using the hash symbol?",
+ options:[
+  {t:"id selector, e.g. #main_section",ok:true},
+  {t:"Class selector, e.g. .warning",why:"Class selectors use a period and can apply to many elements."},
+  {t:"Universal selector, *",why:"The universal selector styles ALL elements."},
+  {t:"Generic selector, e.g. h1",why:"A generic selector styles every element of that name."}],
+ explain:"“An id selector allows the application of a style to one specific element alone. This is the most unique of selectors and uses the hash symbol (#) to denote an id.”",
+ src:"M3 U2, p. 90"},
+{id:23,unit:"m3u2",type:"mcq",
+ q:"Which three forms can CSS colour values take, according to the textbook?",
+ options:[
+  {t:"Colour names, six-digit hexadecimal numbers, or RGB form",ok:true},
+  {t:"Pixels, points and picas",why:"These are LENGTH units for font sizes."},
+  {t:"Bold, bolder and lighter",why:"These are font-weight values."},
+  {t:"disc, circle and square",why:"These are list-style-type values."}],
+ explain:"“Color property values can be specified as color names, as six-digit hexadecimal numbers, or in RGB form.” Fuchsia can be written fuchsia, rgb(255, 0, 255) or #FF00FF.",
+ src:"M3 U2, p. 94"},
+{id:24,unit:"m3u2",type:"mcq",
+ q:"What does font-size: 1.2em; do?",
+ options:[
+  {t:"Sets the font size to 1.2 times the font size of the parent element",ok:true},
+  {t:"Sets the font size to exactly 1.2 pixels",why:"em is relative, not a pixel value."},
+  {t:"Makes the text 1.2 times bolder",why:"Boldness is font-weight."},
+  {t:"Adds 1.2 lines of spacing",why:"Line spacing is line-height."}],
+ explain:"“A number with the unit em can be used… font-size: 1.2em; This sets the font size to 1.2 times the font size of the parent element.”",
+ src:"M3 U2, p. 95"},
+{id:25,unit:"m3u2",type:"mcq",
+ q:"Which link pseudo class styles a link that has previously been selected?",
+ options:[
+  {t:"visited",ok:true},
+  {t:"link",why:"link styles a link that has NOT been selected."},
+  {t:"hover",why:"hover applies while the mouse cursor is over the element."},
+  {t:"focus",why:"focus applies when the element has focus."}],
+ explain:"“The link pseudo class is used to style a link that has not been selected; visited is used to style a link that previously has been selected.”",
+ src:"M3 U2, p. 93"},
+/* M3 U3 */
+{id:26,unit:"m3u3",type:"mcq",
+ q:"An element has a background colour. Which part of the box model does the background extend into?",
+ options:[
+  {t:"The padding, but not the margin",ok:true},
+  {t:"The margin, but not the padding",why:"This reverses them."},
+  {t:"Both padding and margin",why:"The margin stays transparent."},
+  {t:"Neither",why:"The background does extend into the padding."}],
+ explain:"“However, there is a difference when the element has a background: The background extends into the padding, but not into the margin.”",
+ src:"M3 U3, p. 102"},
+{id:27,unit:"m3u3",type:"mcq",
+ q:"Which element is designed for styling just part of a line, such as one word or phrase?",
+ options:[
+  {t:"<span>",ok:true},
+  {t:"<div>",why:"div is for a whole section or division of a document."},
+  {t:"<p>",why:"p is a whole paragraph."},
+  {t:"<br>",why:"br is a line break."}],
+ explain:"span is for applying special font properties to “less than a whole paragraph”: “The purpose of is to change property values of part of a line of content”. A div styles a section of a document.",
+ src:"M3 U3, p. 103"},
+/* M4 U1 */
+{id:28,unit:"m4u1",type:"mcq",
+ q:"Which output method writes to the browser console and displays nothing on the page itself?",
+ options:[
+  {t:"console.log()",ok:true},
+  {t:"alert()",why:"alert shows a dialogue box with an OK button."},
+  {t:"document.write()",why:"document.write displays information in the web document."},
+  {t:"prompt()",why:"prompt is an INPUT method with a text box."}],
+ explain:"“console.log() – This is an output method that logs or sends messages to the Javascript browser control… activated in the webpage when the user right clicks and chooses inspect”. Nothing else is displayed on the main part of the browser.",
+ src:"M4 U1, pp. 122, 129"},
+{id:29,unit:"m4u1",type:"mcq",
+ q:"What does confirm() return when the user clicks Cancel?",
+ options:[
+  {t:"false",ok:true},
+  {t:"true",why:"true is returned for OK."},
+  {t:"The text the user typed",why:"That is prompt()."},
+  {t:"null always",why:"confirm returns a Boolean."}],
+ explain:"“confirm returns a Boolean value that indicates the user’s button input: true for OK and false for Cancel.”",
+ src:"M4 U1, p. 122"},
+{id:30,unit:"m4u1",type:"mcq",
+ q:"Placing JavaScript in its own .js file and linking it with <script src=\"index.js\"> is called:",
+ options:[
+  {t:"Implicit embedding",ok:true},
+  {t:"Explicit embedding",why:"Explicit embedding puts the code physically inside the HTML document in <script> tags."},
+  {t:"Inline embedding",why:"Inline embedding puts JS inside an element’s attribute, such as onclick."},
+  {t:"Concatenation",why:"That is joining strings."}],
+ explain:"“The second way is called implicit embedding. This method… placing Javascript in its own file, separate from the HTML document.” It is linked with the src attribute and saved with the .js extension.",
+ src:"M4 U1, pp. 114–115"},
+{id:31,unit:"m4u1",type:"mcq",
+ q:"Which variable name breaks the textbook’s naming rules?",
+ options:[
+  {t:"2ndPrice",ok:true},
+  {t:"schoolFeesReceipt",why:"This is valid camelCase."},
+  {t:"_total",why:"Names may begin with an underscore."},
+  {t:"amount",why:"Valid and descriptive."}],
+ explain:"Variables “must begin with a letter, an underscore (_) or a dollar sign”, and “they cannot start with a number”. Names are case-sensitive and camelCase is recommended.",
+ src:"M4 U1, pp. 118–119"},
+/* M4 U2 */
+{id:32,unit:"m4u2",type:"mcq",
+ q:"In for (expression1; expression2; expression3), what is expression 3?",
+ options:[
+  {t:"The increment, executed every time after the code block runs",ok:true},
+  {t:"The initialisation, run once before the loop",why:"That is expression 1."},
+  {t:"The condition for running the code block",why:"That is expression 2."},
+  {t:"The return value",why:"Loops don’t have return values here."}],
+ explain:"“Expression 3 is executed (every time) after the code block has been executed. It is called the increment.” Expression 1 is the initialisation point and expression 2 the condition.",
+ src:"M4 U2, pp. 134–135"},
+{id:33,unit:"m4u2",type:"mcq",
+ q:"What is the difference between function PARAMETERS and ARGUMENTS?",
+ options:[
+  {t:"Parameters are listed in the function definition’s parentheses; arguments are the values received when the function is invoked",ok:true},
+  {t:"Arguments are listed in the definition; parameters are passed when calling",why:"This reverses them."},
+  {t:"They are identical terms",why:"The textbook distinguishes them."},
+  {t:"Parameters are always strings; arguments are always numbers",why:"Not stated."}],
+ explain:"“Function parameters are listed inside the parenthesis () in the function definition. Function arguments are the values received by the function when it is invoked.”",
+ src:"M4 U2, p. 137"},
+/* M4 U3 */
+{id:34,unit:"m4u3",type:"mcq",
+ q:"Which array method removes the LAST element of an array?",
+ options:[
+  {t:"pop()",ok:true},
+  {t:"push()",why:"push ADDS an element to the end."},
+  {t:"shift()",why:"shift removes from the BEGINNING."},
+  {t:"join()",why:"join turns the elements into a single string."}],
+ explain:"“While the push method adds a new element to the end of the array, the pop method removes the last element from the array.” shift and unshift work at the beginning.",
+ src:"M4 U3, p. 146"},
+{id:35,unit:"m4u3",type:"mcq",
+ q:"What is the process of connecting an event handler to an event called?",
+ options:[
+  {t:"Registration",ok:true},
+  {t:"Concatenation",why:"That is joining strings."},
+  {t:"Initialisation",why:"That is assigning a variable its first value."},
+  {t:"Delegation",why:"Delegation (M4 U4) is attaching one listener to a parent element."}],
+ explain:"“An event handler is a script that is executed in response to the appearance of an event. The process of connecting an event handler to an event is called registration.”",
+ src:"M4 U3, p. 149"},
+/* M4 U4 */
+{id:36,unit:"m4u4",type:"mcq",
+ q:"Why should a customer’s name be put on the page with textContent rather than innerHTML?",
+ options:[
+  {t:"innerHTML parses the string as HTML, so markup or script in the name would become live elements: an XSS attack",ok:true},
+  {t:"textContent is faster to type",why:"Not the reason given."},
+  {t:"innerHTML only works on images",why:"Not true."},
+  {t:"textContent adds CSS automatically",why:"It doesn’t."}],
+ explain:"ITA: “innerHTML parses the string as HTML, so a name containing markup or script would become live elements (an XSS attack). textContent displays it as plain text.”",
+ src:"M4 U4, pp. 160–161"},
+{id:37,unit:"m4u4",type:"mcq",
+ q:"Why does the Add-to-cart handler call Number(btn.dataset.dishId) before comparing with dish ids?",
+ options:[
+  {t:"All dataset values are strings, so without conversion the strict comparison with numeric ids would always be false",ok:true},
+  {t:"Number() makes the button clickable",why:"Not related."},
+  {t:"dataset values are always arrays",why:"They are strings."},
+  {t:"To round the price",why:"It converts the id, not the price."}],
+ explain:"ITA: “All dataset values are strings; the dish ids are numbers, so without conversion the strict comparison d.id === id would always be false.”",
+ src:"M4 U4, pp. 164, 166"},
+{id:38,unit:"m4u4",type:"fill",
+ q:"Fill in the gap: Attaching one listener to a common parent and using event.target to work out which child was involved is called event ________.",
+ answers:["delegation"],
+ rejects:["bubbling"],
+ explain:"“Bubbling makes possible a powerful technique called event delegation: instead of attaching a listener to each of many child elements, you attach one listener to their common parent and use event.target to work out which child was involved.”",
+ src:"M4 U4, p. 164"},
+/* M4 U5 */
+{id:39,unit:"m4u5",type:"mcq",
+ q:"Why is the cart TOTAL not stored in the state object?",
+ options:[
+  {t:"It can be derived from the cart and the menu; storing it too would create a second copy that could disagree",ok:true},
+  {t:"localStorage cannot hold numbers",why:"Not the reason given."},
+  {t:"Totals are illegal in JavaScript",why:"Not true."},
+  {t:"The total never changes",why:"It changes whenever the cart changes."}],
+ explain:"ITA: “Because it can be derived from the cart and the menu. Storing it as well would create a second copy that could disagree with the cart.” The rule: “store the minimum, compute the rest.”",
+ src:"M4 U5, pp. 171, 176"},
+{id:40,unit:"m4u5",type:"mcq",
+ q:"Using the order state machine, what does canTransition(\"ready\", \"cancelled\") return?",
+ options:[
+  {t:"false, because transitions.ready is [\"collected\"]",ok:true},
+  {t:"true, because orders can always be cancelled",why:"Cancelling is allowed only from pending or preparing."},
+  {t:"\"collected\"",why:"canTransition returns a Boolean."},
+  {t:"It throws an error",why:"canTransition only checks; transition() throws."}],
+ explain:"ITA: “false, because transitions.ready is [\"collected\"], which does not include cancelled.”",
+ src:"M4 U5, pp. 177, 182"},
+{id:41,unit:"m4u5",type:"mcq",
+ q:"Which is a stated LIMITATION of localStorage?",
+ options:[
+  {t:"It stores only strings, about 5 MB per origin, and any script on the page can read it, so it is not secure",ok:true},
+  {t:"It is cleared on every page reload",why:"The opposite: it survives reloads and browser restarts."},
+  {t:"It is automatically shared with the server",why:"It is “One browser, one device”."},
+  {t:"It can only store numbers",why:"It stores strings only."}],
+ explain:"Limits: “Strings only, small size. Browsers typically allow about 5 MB per origin.” “Not secure. Any script running on your page can read it, so never store passwords or access tokens there”.",
+ src:"M4 U5, pp. 175–176"},
+/* M5 U1 */
+{id:42,unit:"m5u1",type:"mcq",
+ q:"In a subclass constructor, why must super(...) be called before using this?",
+ options:[
+  {t:"The parent constructor creates and initialises the object; until it has run, this does not exist and JavaScript throws a ReferenceError",ok:true},
+  {t:"super() deletes the parent class",why:"Not true."},
+  {t:"It is only a style convention with no error",why:"Skipping it throws a ReferenceError."},
+  {t:"this always refers to the button",why:"Not related."}],
+ explain:"ITA: “Because the parent constructor is what creates and initialises the object; until it has run, this does not exist and JavaScript throws a ReferenceError.”",
+ src:"M5 U1, pp. 193–194"},
+{id:43,unit:"m5u1",type:"mcq",
+ q:"Why does a page using <script type=\"module\"> fail when opened directly from the file system (file:///)?",
+ options:[
+  {t:"Module scripts are fetched under CORS rules, and a file:/// page has no proper origin, so the browser blocks the request",ok:true},
+  {t:"Modules only work in Internet Explorer",why:"Not stated."},
+  {t:"file:/// pages cannot contain HTML",why:"Not the reason."},
+  {t:"Modules need a database",why:"Not the reason."}],
+ explain:"ITA: “Module scripts are fetched under CORS rules, and a file:/// page has no proper origin (it is treated as null), so the browser blocks the request. The page must be served over HTTP.” Use Live Server or npx serve.",
+ src:"M5 U1, pp. 198, 200"},
+/* M5 U2 */
+{id:44,unit:"m5u2",type:"mcq",
+ q:"fetch() receives a 404 Not Found response. What happens?",
+ options:[
+  {t:"The Promise still fulfils, so you must check response.ok (true only for status 200–299) to turn it into an error",ok:true},
+  {t:"fetch rejects automatically",why:"fetch rejects only when the request could not be completed at all (e.g., network down)."},
+  {t:"The browser reloads the page",why:"Not stated."},
+  {t:"response.json() returns null",why:"Not the textbook’s point."}],
+ explain:"“fetch rejects its Promise only when the request could not be completed at all… A response with status 404 Not Found or 500 Internal Server Error is still a response, so fetch fulfils normally. response.ok is true only for status codes from 200 to 299”.",
+ src:"M5 U2, p. 210"},
+{id:45,unit:"m5u2",type:"mcq",
+ q:"What is the output order of: console.log(\"A\"); setTimeout(() => console.log(\"B\"), 0); console.log(\"C\");",
+ options:[
+  {t:"A, C, B",ok:true},
+  {t:"A, B, C",why:"Even with 0 ms, the timer callback waits in the queue until the current script finishes."},
+  {t:"B, A, C",why:"B can’t run before the current script."},
+  {t:"C, B, A",why:"A logs first, synchronously."}],
+ explain:"“Even with a delay of 0, \"Jollof ready\" is printed last. The timer callback must wait in the queue until the current script has finished running.”",
+ src:"M5 U2, pp. 207–208"},
+{id:46,unit:"m5u2",type:"mcq",
+ q:"A page at http://localhost:5500 fetches http://localhost:3000/api/dishes. Is this cross-origin?",
+ options:[
+  {t:"Yes, because the port differs (5500 vs 3000)",ok:true},
+  {t:"No, because both use localhost",why:"Scheme, host AND port must all match."},
+  {t:"No, because both use http",why:"The port still differs."},
+  {t:"Only if the path is different",why:"Paths don’t affect the origin."}],
+ explain:"ITA: “Yes. The scheme and host match but the port differs (5500 versus 3000), so the origins are different.” An origin is the combination of scheme, host and port.",
+ src:"M5 U2, pp. 215–217"},
+{id:47,unit:"m5u2",type:"fill",
+ q:"Fill in the gap: The response header a server uses to let other origins read its responses is Access-Control-Allow-________.",
+ answers:["origin"],
+ explain:"“The server adds headers to its response, most importantly Access-Control-Allow-Origin, stating which origins may read it.” CORS is fixed on the server, never in front-end JavaScript.",
+ src:"M5 U2, p. 216"},
+/* M5 U3 */
+{id:48,unit:"m5u3",type:"mcq",
+ q:"Which command moves changes from the working tree into the staging area?",
+ options:[
+  {t:"git add",ok:true},
+  {t:"git commit",why:"commit moves staged changes into the repository as a snapshot."},
+  {t:"git push",why:"push uploads commits to a remote."},
+  {t:"git init",why:"init creates the repository."}],
+ explain:"Table: Staging area holds “The changes chosen for the next commit”, filled with git add. The repository holds commits, made with git commit.",
+ src:"M5 U3, p. 223"},
+{id:49,unit:"m5u3",type:"mcq",
+ q:"When does git merge perform a FAST-FORWARD?",
+ options:[
+  {t:"When the receiving branch has not moved: Git just moves its label forward and creates no new commit",ok:true},
+  {t:"When both branches have new commits",why:"Then Git creates a merge commit with two parents."},
+  {t:"Only when there is a merge conflict",why:"A conflict stops the merge."},
+  {t:"Whenever --no-ff is used",why:"--no-ff FORCES a merge commit."}],
+ explain:"ITA: “A fast-forward happens when the receiving branch has not moved; Git just moves its label forward and no new commit is created. A merge commit is created when both branches have new commits; it has two parents”.",
+ src:"M5 U3, pp. 227, 231–232"},
+{id:50,unit:"m5u3",type:"fill",
+ q:"Fill in the gap: In git push -u origin main, the -u option sets the ________ branch, linking local main to origin/main.",
+ answers:["upstream"],
+ explain:"ITA: “It sets the upstream branch, linking the local main to origin/main so that later a plain git push or git pull knows where to go.”",
+ src:"M5 U3, pp. 229, 232"}
+];
+
+/* ===== Quiz engine ===== */
+const PASS = 50; // pass mark in %
+const KEY = 'csc231-quiz-v1';
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} },
+  clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+};
+const HKEY = 'csc231-quiz-history';
+const history = {
+  get(){ try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } },
+  add(r){ try{ const h=history.get(); h.unshift(r); localStorage.setItem(HKEY, JSON.stringify(h.slice(0,10))); }catch(e){} }
+};
+function historyHtml(){
+  const h = history.get(); if(!h.length) return '';
+  const best = h.filter(r=>r.total===Q.length).reduce((m,r)=>Math.max(m,r.pct), -1);
+  return `<h3 style="margin:22px 0 4px">Your attempts</h3>
+    ${best>=0?`<p class="muted" style="margin:0">Best full-quiz score: <strong>${best}%</strong></p>`:''}
+    <div class="histwrap"><table class="hist"><tr><th>When</th><th>Questions</th><th>Right</th><th>Wrong</th><th>Score</th></tr>
+    ${h.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(r.label.replace(' (shuffled)',''))}</td><td style="color:var(--good)">${r.right}</td><td style="color:var(--bad)">${r.total-r.right}</td><td><strong class="${r.pct>=PASS?'pass':'fail'}">${r.pct}%</strong></td></tr>`).join('')}
+    </table></div>`;
+}
+const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
+const app = document.getElementById('app');
+let S = null; // session: {order:[ids], i, results:{id:bool}, label, optOrder:{id:[idx]}}
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){
+  return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/[’'`"“”.,!?;:()\-_/]/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/^(the|a|an)\s+/,'');
+}
+// Edit distance where swapping two neighbouring letters counts as one typo
+function dist(a,b){
+  const m=a.length,n=b.length, d=[];
+  for(let i=0;i<=m;i++){ d[i]=[i]; } for(let j=0;j<=n;j++){ d[0][j]=j; }
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+    const c = a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function tolFor(len){ return len<=3 ? 0 : len<=7 ? 1 : len<=12 ? 2 : Math.ceil(len*0.15); }
+function fillCorrect(input, answers, rejects){
+  const x = norm(input); if(!x) return false;
+  const words = x.split(' ');
+  // words that are a small edit away but mean something different (e.g. "certainty" vs "uncertainty")
+  if ((rejects||[]).some(r=>{ const rr=norm(r); return x===rr || words.includes(rr); })) return false;
+  return answers.some(a=>{
+    const y = norm(a);
+    if (x===y) return true;
+    if (dist(x,y) <= tolFor(y.length)) return true;
+    // accept the answer inside a short phrase, e.g. "it is adopted"
+    if (words.length <= y.split(' ').length + 3){
+      const re = new RegExp('(^| )'+y.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
+      if (re.test(x)) return true;
+      if (y.indexOf(' ')<0) return words.some(w=> w.length>3 && dist(w,y) <= tolFor(y.length));
+    }
+    return false;
+  });
+}
+function save(){ if(S) store.set(S); }
+
+function startSession(ids, label){
+  S = {order: ids, i: 0, results: {}, label, optOrder: {}};
+  ids.forEach(id=>{ const q=byId[id]; if(q.type==='mcq') S.optOrder[id]=shuffle(q.options.map((_,k)=>k)); });
+  save(); renderQuestion();
+}
+
+function renderStart(){
+  const saved = store.get();
+  const canResume = saved && saved.order && saved.i < saved.order.length;
+  const counts = {mcq:0,fill:0}; Q.forEach(q=>counts[q.type]++);
+  app.innerHTML = `
+    <div class="tag">CSC231 · Internet Programming</div>
+    <h1 style="margin-top:10px">Practice quiz</h1>
+    <p class="muted">${Q.length} questions covering all 17 units of the textbook, one at a time with instant feedback.</p>
+    <div class="stats">
+      <div class="stat"><b>${counts.mcq}</b><span>Multiple choice</span></div>
+      <div class="stat"><b>${counts.fill}</b><span>Fill in the gap</span></div>
+    </div>
+    <ul>
+      <li><strong>Pass mark: ${PASS}%</strong> (${Math.ceil(Q.length*PASS/100)} of ${Q.length}).</li>
+      <li>Fill-in-the-gap answers accept small spelling, capital-letter and wording differences.</li>
+      <li>Many questions are scenarios that test how you apply the ideas. Every multiple-choice answer explains why each wrong option is wrong.</li>
+      <li>Every answer shows the textbook page it came from.</li>
+    </ul>
+    <div class="row" style="margin-top:16px">
+      ${canResume ? `<button class="btn primary" id="resume">Resume (question ${saved.i+1} of ${saved.order.length})</button><button class="btn" id="start">Start over</button>` : `<button class="btn primary" id="start">Start quiz</button>`}
+      <button class="btn" id="startShuf">Start shuffled</button>
+    </div>
+    <p class="hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> choose an option, <kbd>Enter</kbd> submits or goes to the next question.</p>
+    ${historyHtml()}`;
+  document.getElementById('start').onclick = ()=>startSession(Q.map(q=>q.id),'All questions');
+  document.getElementById('startShuf').onclick = ()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if (canResume) document.getElementById('resume').onclick = ()=>{ S = saved; renderQuestion(); };
+}
+
+function tally(){
+  const answered = S.order.filter(id=>id in S.results);
+  const right = answered.filter(id=>S.results[id]).length;
+  return {answered: answered.length, right, wrong: answered.length-right, left: S.order.length-answered.length,
+          pct: answered.length ? Math.round(100*right/answered.length) : null};
+}
+function scoreHtml(){
+  const t = tally();
+  const pctTxt = t.pct===null ? '–' : t.pct+'%';
+  const cls = t.pct===null ? '' : (t.pct>=PASS ? 'ok' : 'low');
+  const dots = S.order.map((id,k)=>{
+    const st = id in S.results ? (S.results[id] ? 'r' : 'w') : '';
+    return `<span class="dot ${st} ${k===S.i?'cur':''}" title="Question ${k+1}${st==='r'?': right':st==='w'?': wrong':''}"></span>`;
+  }).join('');
+  return `<div class="score" aria-label="Your score so far">
+      <div class="s right"><b>${t.right}</b><span>Right</span></div>
+      <div class="s wrong"><b>${t.wrong}</b><span>Wrong</span></div>
+      <div class="s"><b>${t.left}</b><span>To go</span></div>
+      <div class="s pct"><b class="${cls}">${pctTxt}</b><span>Score so far</span></div>
+    </div>
+    <div class="dots" aria-hidden="true">${dots}</div>
+    <div class="legend"><span><i style="background:var(--good)"></i>Right</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i style="background:var(--surface-2);border:1px solid var(--border)"></i>Not answered</span><span>Pass mark ${PASS}%</span></div>`;
+}
+function updateScore(){ const el=document.getElementById('score'); if(el) el.innerHTML = scoreHtml(); }
+
+function header(q){
+  const n = S.i+1, total = S.order.length;
+  const typeName = {mcq:'Multiple choice',fill:'Fill in the gap'}[q.type];
+  return `<div class="qhead"><span>Question ${n} of ${total}</span><span class="tag type">${typeName}</span></div>
+    <div id="score">${scoreHtml()}</div>
+    <div class="tag">${esc(UNITS[q.unit])}</div>
+    <div class="qtext">${esc(q.q)}</div>`;
+}
+
+function renderQuestion(){
+  if (S.i >= S.order.length) return renderResults();
+  const q = byId[S.order[S.i]];
+  if (q.type==='mcq'){
+    const order = S.optOrder[q.id] || q.options.map((_,k)=>k);
+    app.innerHTML = header(q) + `<div class="opts">${order.map((k,pos)=>`<button class="opt" data-k="${k}"><span class="k">${String.fromCharCode(65+pos)}</span><span>${esc(q.options[k].t)}</span></button>`).join('')}</div><div id="fb"></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMcq(q, +b.dataset.k));
+  } else {
+    app.innerHTML = header(q) + `<input type="text" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">
+      <div class="actions"><button class="btn primary" id="sub">Check answer</button></div><div id="fb"></div>`;
+    const inp=document.getElementById('fillIn'); inp.focus({preventScroll:true});
+    document.getElementById('sub').onclick=()=>answerFill(q, inp.value);
+  }
+  app.scrollIntoView({block:'start'});
+  scrollTo({top:0});
+}
+
+function nextBtn(){
+  const last = S.i === S.order.length-1;
+  return `<div class="actions"><button class="btn primary" id="next">${last?'See my results':'Next question →'}</button></div>`;
+}
+function bindNext(){ const b=document.getElementById('next'); b.onclick=()=>{ S.i++; save(); renderQuestion(); }; b.focus({preventScroll:true}); }
+function srcLine(q){ return `<div class="src">📍 Source: ${esc(q.src)} (CSC231 textbook page numbers)</div>`; }
+
+function answerMcq(q, k){
+  const correctK = q.options.findIndex(o=>o.ok);
+  const right = k===correctK;
+  S.results[q.id] = right; save(); updateScore();
+  app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; const bk=+b.dataset.k; if(bk===correctK) b.classList.add('correct'); else if(bk===k) b.classList.add('wrong'); });
+  const wrongs = (S.optOrder[q.id]||q.options.map((_,i)=>i)).filter(i=>i!==correctK);
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    ${right?'':`<p>You chose “${esc(q.options[k].t.replace(/\.$/,''))}”. The correct answer is <strong>“${esc(q.options[correctK].t.replace(/\.$/,''))}”</strong>.</p>`}
+    <h4>Why this is correct</h4><p>${esc(q.explain)}</p>
+    <h4>Why the other options are wrong</h4>
+    <ul>${wrongs.map(i=>`<li><strong>${esc(q.options[i].t)}</strong>: ${esc(q.options[i].why)}</li>`).join('')}</ul>
+    ${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function answerFill(q, val){
+  if(!val.trim()){ document.getElementById('fillIn').focus(); return; }
+  const right = fillCorrect(val, q.answers, q.rejects);
+  S.results[q.id] = right; save(); updateScore();
+  const inp=document.getElementById('fillIn'); inp.disabled=true; inp.style.borderColor = right?'var(--good)':'var(--bad)';
+  document.getElementById('sub').remove();
+  document.getElementById('fb').innerHTML = `<div class="fb ${right?'good':'bad'}">
+    <h3>${right?'✓ Correct':'✗ Not quite'}</h3>
+    <p>${right?'You wrote':'You wrote'} “${esc(val)}”. ${right && norm(val)!==norm(q.answers[0]) ? 'Accepted. ' : ''}The textbook answer is <strong>“${esc(q.answers[0])}”</strong>.</p>
+    <h4>Why</h4><p>${esc(q.explain)}</p>${srcLine(q)}</div>` + nextBtn();
+  bindNext();
+}
+
+function renderResults(){
+  const ids = S.order, total = ids.length;
+  const correct = ids.filter(id=>S.results[id]).length;
+  const pct = Math.round(100*correct/total);
+  const passed = pct >= PASS;
+  const per = {};
+  ids.forEach(id=>{ const u=byId[id].unit; per[u]=per[u]||{c:0,t:0}; per[u].t++; if(S.results[id]) per[u].c++; });
+  const missed = ids.filter(id=>!S.results[id]);
+  if (!S.recorded){ history.add({at: Date.now(), label: S.label, right: correct, total, pct}); S.recorded = true; }
+  const weak = Object.keys(UNITS).filter(u=>per[u] && per[u].c<per[u].t)
+    .sort((a,b)=>(per[a].c/per[a].t)-(per[b].c/per[b].t));
+  app.innerHTML = `
+    <div class="tag">${esc(S.label)} · results</div>
+    <div class="result-big ${passed?'pass':'fail'}">${pct}%</div>
+    <div class="score" style="margin-top:12px">
+      <div class="s right"><b>${correct}</b><span>Right</span></div>
+      <div class="s wrong"><b>${total-correct}</b><span>Wrong</span></div>
+      <div class="s"><b>${total}</b><span>Questions</span></div>
+      <div class="s pct"><b class="${passed?'ok':'low'}">${pct}%</b><span>Final score</span></div>
+    </div>
+    <p style="font-size:18px;margin:0"><strong>${correct} of ${total}</strong> correct · Pass mark <strong>${PASS}%</strong> · <strong class="${passed?'pass':'fail'}">${passed?'PASSED':'NOT YET PASSED'}</strong></p>
+    <h3 style="margin-top:22px">Score by unit</h3>
+    <div class="units">${Object.keys(UNITS).filter(u=>per[u]).map(u=>{ const r=per[u].c/per[u].t; const col=r>=.5?'var(--good)':'var(--bad)'; return `<div class="urow"><span>${esc(UNITS[u])}</span><b style="text-align:right">${per[u].c}/${per[u].t}</b><div class="ub"><span style="width:${(100*r).toFixed(0)}%;background:${col}"></span></div></div>`; }).join('')}</div>
+    <h3>Topics to revise</h3>
+    ${weak.length? `<ol class="revise">${weak.map(u=>`<li><a href="summary.html#${u}">${esc(UNITS[u])}</a>: ${per[u].t-per[u].c} missed<br><span class="muted" style="font-size:14px">${ids.filter(id=>byId[id].unit===u && !S.results[id]).map(id=>'Q'+(Q.indexOf(byId[id])+1)+' ('+esc(byId[id].src.split(';')[0])+')').join(' · ')}</span></li>`).join('')}</ol>` : `<p>Nothing missed. Excellent work! 🎉</p>`}
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="retryMissed" ${missed.length?'':'disabled'}>Retry the ${missed.length} I missed (shuffled)</button>
+      <button class="btn" id="retryAll">Retry all ${Q.length} (shuffled)</button>
+    </div>
+    <p class="hint">Question numbers (Q1–Q${Q.length}) refer to the quiz's original order.</p>
+    ${historyHtml()}`;
+  document.getElementById('retryAll').onclick=()=>startSession(shuffle(Q.map(q=>q.id)),'All questions (shuffled)');
+  if(missed.length) document.getElementById('retryMissed').onclick=()=>startSession(shuffle(missed),'Missed questions (shuffled)');
+  store.set(Object.assign({}, S, {i: S.order.length}));
+}
+
+document.addEventListener('keydown',e=>{
+  if (/^[1-4]$/.test(e.key)){
+    const b = app.querySelectorAll('.opt:not(:disabled)')[+e.key-1]; if (b){ b.click(); e.preventDefault(); }
+  } else if (e.key==='Enter'){
+    const nx=document.getElementById('next'); if(nx){ nx.click(); e.preventDefault(); return; }
+    const sb=document.getElementById('sub'); if(sb && e.target.id==='fillIn'){ sb.click(); e.preventDefault(); }
+  }
+});
+renderStart();
+</script>
+</body>
+</html>
